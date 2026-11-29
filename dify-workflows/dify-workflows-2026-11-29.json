@@ -1,0 +1,198 @@
+{
+  "environment": {
+    "date": "2026-11-29",
+    "workspace": "Self-hosted Dify Community 1.20.0",
+    "release": "https://github.com/langgenius/dify/releases/tag/1.20.0",
+    "plugin": "OpenAI-API-compatible by LangGenius",
+    "marketplace_url": "https://marketplace.dify.ai/plugin/langgenius/openai_api_compatible",
+    "plugin_package": "langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef",
+    "plugin_install_status": "success",
+    "plugin_installed_at_utc": "2026-11-29T08:25:55.289820Z"
+  },
+  "checks": {
+    "public_catalog": "Actual Dify HTTP request to Kunavo’s public price catalog. Output contains published unit rates.",
+    "protected_model_list": "An unauthenticated GET to the actual model-list endpoint returned HTTP 401.",
+    "chat": "The official Dify plugin validated its configuration and issued a streaming chat request to an isolated local fixture. The model name in the template is a configured label. The fixture supplied all text and token counts.",
+    "kunavo_generation_requests": 0,
+    "kunavo_inference_spend_usd": 0,
+    "unmeasured": [
+      "Completion using a funded Kunavo API key",
+      "Kunavo model output",
+      "Tool calling",
+      "Billing reconciliation"
+    ]
+  },
+  "downloads_sha256": {
+    "/examples/dify/kunavo-catalog-lookup.yml": "8a923e7eec74c7fade95faea239c014389423c0e69ddf1348078b12a88cfd2ec",
+    "/examples/dify/kunavo-chat-check.yml": "f5c9d91464e7125a4237e6b05941eab332355b48c4fe2eeda3c6aba3dbff65fa"
+  },
+  "runs": [
+    {
+      "case": "public-catalog-chat",
+      "upstream": "https://kunavo.com/pricing.json",
+      "observed_at_utc": "2026-11-29T08:24:36+00:00",
+      "workflow_run_id": "e9fb90be-edef-42ec-8654-234552b43f76",
+      "workflow_status": "succeeded",
+      "steps": 4,
+      "tokens_reported_by_dify": 0,
+      "input": {
+        "model_id": "claude-sonnet-5"
+      },
+      "output": {
+        "model_id": "claude-sonnet-5",
+        "currency": "USD",
+        "endpoint": "chat",
+        "published_pricing": {
+          "unit": "per_1m_tokens",
+          "input": 1.4,
+          "output": 7,
+          "cache_read": 0.14,
+          "cache_write": 1.75,
+          "long_context": null,
+          "per_unit": null,
+          "tiers": null,
+          "duration_seconds": null
+        }
+      }
+    },
+    {
+      "case": "public-catalog-video",
+      "upstream": "https://kunavo.com/pricing.json",
+      "observed_at_utc": "2026-11-29T08:24:37+00:00",
+      "workflow_run_id": "68264e1e-2935-4d3f-8a0e-4f90a19fbbbe",
+      "workflow_status": "succeeded",
+      "steps": 4,
+      "tokens_reported_by_dify": 0,
+      "input": {
+        "model_id": "seedance-2-mini"
+      },
+      "output": {
+        "model_id": "seedance-2-mini",
+        "currency": "USD",
+        "endpoint": "video",
+        "published_pricing": {
+          "unit": "per_second",
+          "input": null,
+          "output": null,
+          "cache_read": null,
+          "cache_write": null,
+          "long_context": null,
+          "per_unit": 0.0526,
+          "tiers": {
+            "parameter": "resolution",
+            "default": "720p",
+            "options": [
+              {
+                "id": "480p",
+                "price_usd": 0.0245
+              },
+              {
+                "id": "720p",
+                "price_usd": 0.0526
+              }
+            ]
+          },
+          "duration_seconds": {
+            "min": 4,
+            "max": 15,
+            "default": 5
+          }
+        }
+      }
+    },
+    {
+      "case": "unknown-model",
+      "upstream": "https://kunavo.com/pricing.json",
+      "observed_at_utc": "2026-11-29T08:24:37+00:00",
+      "workflow_run_id": "b20959d6-91e9-4e0b-a282-6d73676ac401",
+      "workflow_status": "failed",
+      "steps": 3,
+      "tokens_reported_by_dify": 0,
+      "input": {
+        "model_id": "unlisted-for-local-qa"
+      },
+      "output": {},
+      "error": "ValueError: Model ID was not found in the current Kunavo price catalog"
+    },
+    {
+      "case": "model-list-without-key",
+      "upstream": "https://api.kunavo.com/v1/models",
+      "observed_at_utc": "2026-11-29T08:24:38+00:00",
+      "workflow_run_id": "ce3c46c0-5d46-4a8c-9a50-9f04e84fe8f1",
+      "workflow_status": "failed",
+      "steps": 3,
+      "tokens_reported_by_dify": 0,
+      "input": {
+        "model_id": "claude-sonnet-5"
+      },
+      "output": {},
+      "error": "ValueError: Kunavo catalog returned HTTP 401"
+    },
+    {
+      "case": "connector-smoke",
+      "upstream": "isolated deterministic OpenAI-compatible test server",
+      "observed_at_utc": "2026-11-29T08:26:23+00:00",
+      "workflow_run_id": "3817e16f-1637-4d82-bfba-116ba9cc66cc",
+      "workflow_status": "succeeded",
+      "steps": 3,
+      "tokens_reported_by_dify": 14,
+      "input": {
+        "model_id": "local-dify-probe"
+      },
+      "output": {
+        "reply": "Local Dify compatibility fixture received your request."
+      },
+      "usage_source": "Fixed counters returned by the local test server. No model was run."
+    },
+    {
+      "case": "chat-template",
+      "upstream": "isolated deterministic OpenAI-compatible test server",
+      "observed_at_utc": "2026-11-29T10:56:39+00:00",
+      "workflow_run_id": "484590ca-78f3-4243-8ff5-df541bacf887",
+      "workflow_status": "succeeded",
+      "steps": 3,
+      "tokens_reported_by_dify": 14,
+      "input": {
+        "prompt": "Reply with CONNECTED."
+      },
+      "output": {
+        "reply": "Local Dify compatibility fixture received your request."
+      },
+      "usage_source": "Fixed counters returned by the local test server. No model was run."
+    }
+  ],
+  "local_fixture_requests": [
+    {
+      "path": "/v1/chat/completions",
+      "model": "local-dify-probe",
+      "stream": false,
+      "messages": 1,
+      "includes_tools": false,
+      "at_unix": 1795940783
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "local-dify-probe",
+      "stream": true,
+      "messages": 1,
+      "includes_tools": false,
+      "at_unix": 1795940783
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "claude-sonnet-5",
+      "stream": false,
+      "messages": 1,
+      "includes_tools": false,
+      "at_unix": 1795949799
+    },
+    {
+      "path": "/v1/chat/completions",
+      "model": "claude-sonnet-5",
+      "stream": true,
+      "messages": 1,
+      "includes_tools": false,
+      "at_unix": 1795949799
+    }
+  ]
+}

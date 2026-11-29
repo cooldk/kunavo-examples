@@ -1,0 +1,6 @@
+b0cd35a3022c6204105b1a039b9bc9a28af18bdf2c1b058e4ac9b58460534de0  n8n-templates/04-generate-a-product-video.json
+8a923e7eec74c7fade95faea239c014389423c0e69ddf1348078b12a88cfd2ec  dify-workflows/kunavo-catalog-lookup.yml
+f5c9d91464e7125a4237e6b05941eab332355b48c4fe2eeda3c6aba3dbff65fa  dify-workflows/kunavo-chat-check.yml
+e155331b07b476ce5ace87a4de6a2991088863b644e1bb8de19af222ec61e0e5  litellm-redis/verify-litellm-redis.py
+801d611926dfd077bb2e7d276037b89c1f1701de038225598cdaa87e5422dad3  dify-workflows/dify-workflows-2026-11-29.json
+e3c6a03c10ba856785748eb89d4ad1f24511149e86bd773c162987931214d528  litellm-redis/litellm-redis-2026-11-29.json
