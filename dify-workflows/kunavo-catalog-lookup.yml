@@ -1,0 +1,196 @@
+app:
+  name: Kunavo model price lookup
+  description: Look up a model in Kunavo’s public USD catalog. Runs without a provider key or a model call. The
+    output is a published rate, independent of any account or bill.
+  icon: 🔎
+  icon_background: '#E5F4E5'
+  mode: workflow
+  use_icon_as_answer_icon: false
+version: 0.7.0
+kind: app
+dependencies: []
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+  graph:
+    nodes:
+    - id: input
+      type: custom
+      position:
+        x: 40
+        y: 160
+      data:
+        type: start
+        title: Choose a model
+        variables:
+        - type: text-input
+          variable: model_id
+          label: Model ID
+          required: true
+          default: claude-sonnet-5
+          max_length: 128
+          options: []
+      sourcePosition: right
+      targetPosition: left
+      width: 244
+      height: 90
+    - id: catalog
+      type: custom
+      position:
+        x: 365
+        y: 160
+      data:
+        type: http-request
+        title: Get the public price catalog
+        method: GET
+        url: https://kunavo.com/pricing.json
+        authorization:
+          type: no-auth
+        headers: Accept:application/json
+        params: ''
+        body:
+          type: none
+          data: []
+        timeout:
+          connect: 10
+          read: 20
+          write: 10
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+      sourcePosition: right
+      targetPosition: left
+      width: 244
+      height: 90
+    - id: lookup
+      type: custom
+      position:
+        x: 690
+        y: 160
+      data:
+        type: code
+        title: Read the model’s published rates
+        code_language: python3
+        code: |
+          import json
+
+
+          def main(body: str, status_code: int, model_id: str) -> dict:
+              if status_code != 200:
+                  raise ValueError(f"Kunavo catalog returned HTTP {status_code}")
+              catalog = json.loads(body)
+              models = catalog["models"]
+              model = next((item for item in models if item["id"] == model_id.strip()), None)
+              if model is None:
+                  raise ValueError("Model ID was not found in the current Kunavo price catalog")
+              return {
+                  "model_id": model["id"],
+                  "currency": catalog["currency"],
+                  "endpoint": model["endpoint"],
+                  "published_pricing": model["pricing"],
+              }
+        variables:
+        - variable: body
+          value_selector:
+          - catalog
+          - body
+        - variable: status_code
+          value_selector:
+          - catalog
+          - status_code
+        - variable: model_id
+          value_selector:
+          - input
+          - model_id
+        outputs:
+          model_id:
+            type: string
+            children: null
+          currency:
+            type: string
+            children: null
+          endpoint:
+            type: string
+            children: null
+          published_pricing:
+            type: object
+            children: null
+      sourcePosition: right
+      targetPosition: left
+      width: 244
+      height: 90
+    - id: result
+      type: custom
+      position:
+        x: 1015
+        y: 160
+      data:
+        type: end
+        title: Return published pricing
+        outputs:
+        - variable: model_id
+          value_selector:
+          - lookup
+          - model_id
+          value_type: string
+        - variable: currency
+          value_selector:
+          - lookup
+          - currency
+          value_type: string
+        - variable: endpoint
+          value_selector:
+          - lookup
+          - endpoint
+          value_type: string
+        - variable: published_pricing
+          value_selector:
+          - lookup
+          - published_pricing
+          value_type: object
+      sourcePosition: right
+      targetPosition: left
+      width: 244
+      height: 90
+    edges:
+    - id: input-to-catalog
+      type: custom
+      source: input
+      sourceHandle: source
+      target: catalog
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: http-request
+        isInIteration: false
+        isInLoop: false
+    - id: catalog-to-lookup
+      type: custom
+      source: catalog
+      sourceHandle: source
+      target: lookup
+      targetHandle: target
+      data:
+        sourceType: http-request
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+    - id: lookup-to-result
+      type: custom
+      source: lookup
+      sourceHandle: source
+      target: result
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

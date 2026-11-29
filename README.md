@@ -63,9 +63,13 @@ Their offline tests validate local behavior, not live model compatibility, billi
 | [`compat-test/`](compat-test/) | Eight protocol checks for an OpenAI-compatible endpoint; one Node file, no dependencies |
 | [`agent-cost-audit/`](agent-cost-audit/) | Offline task-cost calculator: cache writes/reads, retries, rejected work and separate health checks; synthetic fixture and tests |
 | [`usage-daily/`](usage-daily/) | Daily per-key usage CSV with UTC date boundaries, decimal costs, missing-day handling and offline tests |
-| [`n8n-templates/`](n8n-templates/) | Three importable workflows: validated extraction, FAQ reply drafts and RSS drafts, with human review |
+| [n8n workflows](n8n-templates/) | Extract form data, draft FAQ replies and RSS posts, or [import the product-video workflow](n8n-templates/04-generate-a-product-video.json) to submit one clip and follow its job ID. A live video submission can incur a charge. |
+| [Dify workflows](dify-workflows/) | [Look up a public model price](dify-workflows/kunavo-catalog-lookup.yml) without a key, or [import a bounded chat check](dify-workflows/kunavo-chat-check.yml) for your configured provider. |
+| [LiteLLM with Redis](litellm-redis/) | [Run the Python cache check](litellm-redis/verify-litellm-redis.py) to see which requests reach a local counting server. |
 | [`research/task-costs-2026-10/`](research/task-costs-2026-10/) | All 270 task runs, per-request billing and the harness behind a small first-party cost study |
 | [`streaming-tool-calls/`](streaming-tool-calls/) | Offline SSE fixtures and diagnostics for streamed function calls; no API key or network |
+
+Verify the four downloads and their two example results with the [workflow checksums](workflow-checksums.sha256). From the repository root, run `shasum -a 256 -c workflow-checksums.sha256`.
 
 ## Two wire formats, one key
 
