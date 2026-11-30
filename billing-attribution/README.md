@@ -1,5 +1,7 @@
 # Moving a key must not move its booked cost
 
+[日本語の照合手順](README.ja.md)
+
 A small SQLite example for developers building usage billing. It reproduces a
 reporting mistake: joining old usage rows to a key's **current** client group.
 
