@@ -30,6 +30,8 @@ Kunavo is an independent gateway that resells access to these models. Kunavo is 
 
 ## Discover models and current prices
 
+[Watch the 31-second video price tutorial](video-price-walkthrough/). It shows how to query a specific resolution tier and estimate a five-second clip before submitting a job. The MP4, English subtitles and exact command are included.
+
 Examples show specific model IDs to make requests concrete. Before using them, check the [live model catalog](https://api.kunavo.com/v1/models) for availability, endpoint, capabilities and limits. Model IDs are exact strings; a sample or an archived study is not a promise that a model is currently available.
 
 Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price catalog](https://kunavo.com/pricing.json) for current rates and billing units. This README does not maintain a separate price table. Media pricing can depend on duration or tier; token pricing can distinguish ordinary input, cache writes, cache reads and output. See [billing](https://kunavo.com/docs/billing) and [prompt caching](https://kunavo.com/docs/caching).
@@ -92,6 +94,10 @@ See the [integration guides](https://kunavo.com/docs/integrations) for client-sp
 ## Why a gateway?
 
 One key and one bill instead of an account per provider; routing and failover across upstreams; per-key spend caps and IP allowlists. The pattern — and when you *don't* need it — is covered in [What is an AI gateway?](https://kunavo.com/guides/ai-gateway) and the honest [OpenRouter alternatives comparison](https://kunavo.com/guides/openrouter-alternatives).
+
+## Referral program
+
+If you share Kunavo examples with another developer, you can get your own referral link from the [official referral program](https://kunavo.com/referrals?utm_source=github&utm_medium=referral&utm_campaign=developer_examples_20261130). The page gives the qualifying first top-up, reward period and settlement terms. Rewards are Kunavo wallet credit. This repository link does not assign anyone a personal referral code.
 
 ## License
 

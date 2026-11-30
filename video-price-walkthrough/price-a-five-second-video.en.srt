@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:05,667
+How much does this five-second clip cost?
+Check before sending a generation request.
+
+2
+00:00:05,667 --> 00:00:12,042
+Download the public price catalog.
+This lookup runs no model and needs no key.
+
+3
+00:00:12,042 --> 00:00:18,917
+Find Seedance 2 Mini and select 720p.
+The catalog lists $0.0526 per second.
+
+4
+00:00:18,917 --> 00:00:25,167
+Multiply the rate by 5 seconds.
+One clip comes to $0.263.
+
+5
+00:00:25,167 --> 00:00:31,417
+The published sample was billed $0.263.
+Check the current rate before generating.
