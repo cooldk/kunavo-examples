@@ -1,0 +1,18 @@
+{
+  "langflow_release": "v1.13.5",
+  "bundle_version": "0.2.0",
+  "files": {
+    "discovery.py": {
+      "installed_sha256": "7329a6b0d4ce7d63532de34b3c4417e2b7ea502b6865635f96bb55e03382b797",
+      "tag_sha256": "7329a6b0d4ce7d63532de34b3c4417e2b7ea502b6865635f96bb55e03382b797",
+      "byte_identical": true,
+      "source_url": "https://github.com/langflow-ai/langflow/blob/v1.13.5/src/bundles/openai-compatible/src/lfx_openai_compatible/discovery.py"
+    },
+    "extension.json": {
+      "installed_sha256": "3d631565b6959096b0556399294f1f772a45ab9b73e6c5b0100236049a6b01fc",
+      "tag_sha256": "3d631565b6959096b0556399294f1f772a45ab9b73e6c5b0100236049a6b01fc",
+      "byte_identical": true,
+      "source_url": "https://github.com/langflow-ai/langflow/blob/v1.13.5/src/bundles/openai-compatible/src/lfx_openai_compatible/extension.json"
+    }
+  }
+}

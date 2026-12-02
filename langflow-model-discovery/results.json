@@ -1,0 +1,429 @@
+{
+  "all_case_expectations_met": true,
+  "checked_at_utc": "2026-12-02T08:19:58.570322+00:00",
+  "fixture_sha256": "b53230c2d94e2a936e5b9ce0521db043049441f03e4926bd28b893bae529b91c",
+  "network": {
+    "blocked_connects": 0,
+    "blocked_dns": 0,
+    "local_connects": 30
+  },
+  "observations": [
+    {
+      "case": "root_url",
+      "embeddings": [
+        {
+          "model_type": "embeddings",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        },
+        {
+          "model_type": "embeddings",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        }
+      ],
+      "expectations_met": true,
+      "llm": [
+        {
+          "model_type": "llm",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        },
+        {
+          "model_type": "llm",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        }
+      ],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "v1_url",
+      "embeddings": [
+        {
+          "model_type": "embeddings",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        },
+        {
+          "model_type": "embeddings",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        }
+      ],
+      "expectations_met": true,
+      "llm": [
+        {
+          "model_type": "llm",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        },
+        {
+          "model_type": "llm",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        }
+      ],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "v1_trailing_slash",
+      "embeddings": [
+        {
+          "model_type": "embeddings",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        },
+        {
+          "model_type": "embeddings",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        }
+      ],
+      "expectations_met": true,
+      "llm": [
+        {
+          "model_type": "llm",
+          "name": "fixture-chat",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        },
+        {
+          "model_type": "llm",
+          "name": "fixture-embedding",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        }
+      ],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "plain_list_no_key",
+      "embeddings": [
+        {
+          "model_type": "embeddings",
+          "name": "fixture-a",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        },
+        {
+          "model_type": "embeddings",
+          "name": "fixture-b",
+          "provider": "OpenAI Compatible",
+          "tool_calling": false
+        }
+      ],
+      "expectations_met": true,
+      "llm": [
+        {
+          "model_type": "llm",
+          "name": "fixture-a",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        },
+        {
+          "model_type": "llm",
+          "name": "fixture-b",
+          "provider": "OpenAI Compatible",
+          "tool_calling": true
+        }
+      ],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "malformed_json",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "unrecognized_shape",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": null,
+      "validator_ok": true
+    },
+    {
+      "case": "unauthorized",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": "ValueError",
+      "validator_ok": false
+    },
+    {
+      "case": "forbidden",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": "ValueError",
+      "validator_ok": false
+    },
+    {
+      "case": "server_error",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": "ValueError",
+      "validator_ok": false
+    },
+    {
+      "case": "redirect",
+      "embeddings": [],
+      "expectations_met": true,
+      "llm": [],
+      "validator_error_type": "ValueError",
+      "validator_ok": false
+    }
+  ],
+  "python": "3.12.13",
+  "registry": {
+    "api_key_optional": true,
+    "components": [],
+    "in_provider_catalog": true,
+    "live_only": true,
+    "original_discovery_callback": true,
+    "original_validator_callback": true,
+    "registered": true
+  },
+  "requests": [
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "root_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "root_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "root_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_url",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_trailing_slash",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_trailing_slash",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "v1_trailing_slash",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": false,
+      "authorization_present": false,
+      "case": "plain_list_no_key",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": false,
+      "authorization_present": false,
+      "case": "plain_list_no_key",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": false,
+      "authorization_present": false,
+      "case": "plain_list_no_key",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "malformed_json",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "malformed_json",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "malformed_json",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unrecognized_shape",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unrecognized_shape",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unrecognized_shape",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unauthorized",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unauthorized",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "unauthorized",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "forbidden",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "forbidden",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "forbidden",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "server_error",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "server_error",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "server_error",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "redirect",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "redirect",
+      "method": "GET",
+      "path": "/v1/models"
+    },
+    {
+      "authorization_matches_fixture": true,
+      "authorization_present": true,
+      "case": "redirect",
+      "method": "GET",
+      "path": "/v1/models"
+    }
+  ],
+  "scope": "released provider registry and callbacks over real loopback HTTP; no UI, workflow, inference or billing",
+  "source_sha256": {
+    "discovery.py": "7329a6b0d4ce7d63532de34b3c4417e2b7ea502b6865635f96bb55e03382b797",
+    "extension.json": "3d631565b6959096b0556399294f1f772a45ab9b73e6c5b0100236049a6b01fc"
+  },
+  "versions": {
+    "httpx": "0.29.0",
+    "langchain-openai": "1.8.5",
+    "lfx": "1.13.5",
+    "lfx-openai-compatible": "0.2.0"
+  }
+}

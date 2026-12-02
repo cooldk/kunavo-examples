@@ -1,0 +1,12 @@
+[
+  {"name":"root_url","suffix":"","status":200,"body":{"data":[{"id":"fixture-chat"},{"id":"fixture-embedding"}]},"validator_ok":true,"names":["fixture-chat","fixture-embedding"]},
+  {"name":"v1_url","suffix":"/v1","status":200,"body":{"data":[{"id":"fixture-chat"},{"id":"fixture-embedding"}]},"validator_ok":true,"names":["fixture-chat","fixture-embedding"]},
+  {"name":"v1_trailing_slash","suffix":"/v1/","status":200,"body":{"data":[{"id":"fixture-chat"},{"id":"fixture-embedding"}]},"validator_ok":true,"names":["fixture-chat","fixture-embedding"]},
+  {"name":"plain_list_no_key","suffix":"/v1","status":200,"body":["fixture-b","fixture-a"],"no_key":true,"validator_ok":true,"names":["fixture-a","fixture-b"]},
+  {"name":"malformed_json","suffix":"/v1","status":200,"raw":"{invalid json","validator_ok":true,"names":[]},
+  {"name":"unrecognized_shape","suffix":"/v1","status":200,"body":{"models":["fixture-chat"]},"validator_ok":true,"names":[]},
+  {"name":"unauthorized","suffix":"/v1","status":401,"body":{"error":"synthetic unauthorized"},"validator_ok":false,"names":[]},
+  {"name":"forbidden","suffix":"/v1","status":403,"body":{"error":"synthetic forbidden"},"validator_ok":false,"names":[]},
+  {"name":"server_error","suffix":"/v1","status":500,"body":{"error":"synthetic failure"},"validator_ok":false,"names":[]},
+  {"name":"redirect","suffix":"/v1","status":302,"body":{"notice":"synthetic redirect"},"redirect":true,"validator_ok":false,"names":[]}
+]

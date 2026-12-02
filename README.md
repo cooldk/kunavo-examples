@@ -67,6 +67,7 @@ Their offline tests validate local behavior, not live model compatibility, billi
 | [`usage-daily/`](usage-daily/) | Daily per-key usage CSV with UTC date boundaries, decimal costs, missing-day handling and offline tests |
 | [n8n workflows](n8n-templates/) | Extract form data, draft FAQ replies and RSS posts, or [import the product-video workflow](n8n-templates/04-generate-a-product-video.json) to submit one clip and follow its job ID. A live video submission can incur a charge. |
 | [Dify workflows](dify-workflows/) | [Look up a public model price](dify-workflows/kunavo-catalog-lookup.yml) without a key, or [import a bounded chat check](dify-workflows/kunavo-chat-check.yml) for your configured provider. |
+| [`langflow-model-discovery/`](langflow-model-discovery/) | Released Langflow provider discovery against a local synthetic endpoint; 10 cases and 12 tests, no real key or inference |
 | [LiteLLM with Redis](litellm-redis/) | [Run the Python cache check](litellm-redis/verify-litellm-redis.py) to see which requests reach a local counting server. |
 | [`research/task-costs-2026-10/`](research/task-costs-2026-10/) | All 270 task runs, per-request billing and the harness behind a small first-party cost study |
 | [`streaming-tool-calls/`](streaming-tool-calls/) | Offline SSE fixtures and diagnostics for streamed function calls; no API key or network |

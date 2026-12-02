@@ -1,0 +1,2 @@
+lfx==1.13.5
+lfx-openai-compatible==0.2.0

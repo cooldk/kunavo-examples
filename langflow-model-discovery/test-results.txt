@@ -1,0 +1,17 @@
+test_all_case_expectations (test_demo.DiscoveryDemoTests.test_all_case_expectations) ... ok
+test_auth_and_server_errors (test_demo.DiscoveryDemoTests.test_auth_and_server_errors) ... ok
+test_bad_json_can_validate_but_discover_nothing (test_demo.DiscoveryDemoTests.test_bad_json_can_validate_but_discover_nothing) ... ok
+test_dummy_key_forwarding_without_logging (test_demo.DiscoveryDemoTests.test_dummy_key_forwarding_without_logging) ... ok
+test_model_type_is_annotation_not_capability_filter (test_demo.DiscoveryDemoTests.test_model_type_is_annotation_not_capability_filter) ... ok
+test_only_fixture_network_and_no_inference (test_demo.DiscoveryDemoTests.test_only_fixture_network_and_no_inference) ... ok
+test_pinned_versions (test_demo.DiscoveryDemoTests.test_pinned_versions) ... ok
+test_plain_list_and_optional_key (test_demo.DiscoveryDemoTests.test_plain_list_and_optional_key) ... ok
+test_real_registry_callbacks (test_demo.DiscoveryDemoTests.test_real_registry_callbacks) ... ok
+test_redirect_not_followed (test_demo.DiscoveryDemoTests.test_redirect_not_followed) ... ok
+test_root_and_v1_paths (test_demo.DiscoveryDemoTests.test_root_and_v1_paths) ... ok
+test_unrecognized_shape_can_validate_but_discover_nothing (test_demo.DiscoveryDemoTests.test_unrecognized_shape_can_validate_but_discover_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.603s
+
+OK
