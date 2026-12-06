@@ -1,0 +1,20 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.synthetic</groupId>
+  <artifactId>stream-tool-call-client-check</artifactId>
+  <version>1.0.0</version>
+  <profiles>
+    <profile><id>openai</id><dependencies>
+      <dependency><groupId>com.openai</groupId><artifactId>openai-java</artifactId><version>4.119.0</version></dependency>
+    </dependencies></profile>
+    <profile><id>spring</id><dependencies>
+      <dependency><groupId>org.springframework.ai</groupId><artifactId>spring-ai-openai</artifactId><version>2.1.0</version></dependency>
+    </dependencies></profile>
+    <profile><id>langchain</id><dependencies>
+      <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-open-ai</artifactId><version>1.24.1</version></dependency>
+    </dependencies></profile>
+  </profiles>
+  <build><plugins>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version></plugin>
+  </plugins></build>
+</project>

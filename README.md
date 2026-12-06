@@ -47,6 +47,8 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [`mcp-env-presence/`](mcp-env-presence/) distinguishes unset, empty, and nonempty variables in the current process without printing their values; tests use synthetic child environments.
 - [`native-client-checks/`](native-client-checks/) exercises LLM usage logs, FastMCP STDIO environment boundaries, and exact Nushell CSV totals with synthetic inputs and pinned client versions.
 
+- [`java-streaming-tool-calls/`](java-streaming-tool-calls/) checks three pinned Java front ends against synthetic single and two-tool SSE streams, including a reproduced interleaving failure.
+
 Their offline tests validate local behavior, not live model compatibility, billing correctness or production reliability. Follow each directory's README for commands and limits.
 
 ## Examples

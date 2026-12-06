@@ -1,0 +1,536 @@
+{
+  "checked_at": "2026-12-06T08:16:07.170568+00:00",
+  "scope": "Synthetic loopback client reader tests; not Fornax server/engine/Reply integration",
+  "java": "21.0.11",
+  "maven": "3.9.11",
+  "three_frontends_not_three_independent_parsers": true,
+  "runtime_network": "macOS sandbox: localhost only; HTTP endpoint/bind 127.0.0.1",
+  "auth": "loopback-placeholder, synthetic constant; no real key or provider call",
+  "scenario_order": [
+    "single",
+    "interleaved_parallel",
+    "contiguous_parallel"
+  ],
+  "clients": {
+    "openai": {
+      "status": "passed",
+      "compile_exit_code": 0,
+      "process_exit_code": 0,
+      "result": {
+        "checked_at": "2026-12-06T08:16:04.169509Z",
+        "client": "OpenAI Java SDK",
+        "version": "4.119.0",
+        "java": "21.0.11",
+        "cases": [
+          {
+            "case": "single",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 6,
+            "observed_client_events": 5,
+            "observed_client_events_unit": "ChatCompletionChunk",
+            "tool_count": 1,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          },
+          {
+            "case": "interleaved_parallel",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 9,
+            "observed_client_events": 8,
+            "observed_client_events_unit": "ChatCompletionChunk",
+            "tool_count": 2,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          },
+          {
+            "case": "contiguous_parallel",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 9,
+            "observed_client_events": 8,
+            "observed_client_events_unit": "ChatCompletionChunk",
+            "tool_count": 2,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "assertions_passed": 27,
+        "cases_failed": 0,
+        "real_model_calls": 0,
+        "tool_executions": 0
+      },
+      "resolved_jar_sha256": [
+        {
+          "coordinate_path": "com/openai/openai-java/4.119.0/openai-java-4.119.0.jar",
+          "sha256": "661584ccb9d31de3fd5b602d2b7e2c404fff18e941dc1cfd1f83fa6d06f5ebf8"
+        },
+        {
+          "coordinate_path": "com/openai/openai-java-client-okhttp/4.119.0/openai-java-client-okhttp-4.119.0.jar",
+          "sha256": "20645ab1edd970bfec694d878c5d8b418a2887812c02224300b4d5fabd73244f"
+        },
+        {
+          "coordinate_path": "com/openai/openai-java-core/4.119.0/openai-java-core-4.119.0.jar",
+          "sha256": "fab39fa03b89d7715cb33cb51c83a8a37d822558d8f47c0f0da6cf0544dc636c"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-core/2.18.9/jackson-core-2.18.9.jar",
+          "sha256": "e03144f48c8d5307da2894570b4972aab8c72f22440f8dcdb745be2485ce2024"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-databind/2.18.9/jackson-databind-2.18.9.jar",
+          "sha256": "71595a3f7ff58344ec0496a9f9ec9f623ef7b85b45402d88f1ca261f1bc4b42c"
+        },
+        {
+          "coordinate_path": "com/google/errorprone/error_prone_annotations/2.33.0/error_prone_annotations-2.33.0.jar",
+          "sha256": "d9f3af3974fa64cd0f0f34238f40d9898abf7df19ca15849e1978f5beb818cb6"
+        },
+        {
+          "coordinate_path": "io/swagger/core/v3/swagger-annotations/2.2.31/swagger-annotations-2.2.31.jar",
+          "sha256": "8cb2155211480e5fbd24388a6dc81baeea6dd50f8fcc6504cf4f39e4e3acf96c"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-reflect/1.8.20/kotlin-reflect-1.8.20.jar",
+          "sha256": "531e3c3f9b0c45f9a21f1642174453066a1066bec0190254a6331b331814ab8b"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-annotations/2.18.9/jackson-annotations-2.18.9.jar",
+          "sha256": "798c85b86e7420d0b4eb91e7b3e37d4bee673c61de37a616ba51a7539631e6b7"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.9/jackson-datatype-jdk8-2.18.9.jar",
+          "sha256": "c0f2490297fd3d376e28eb3bdb58e8c99e4a079493f5dabd70cd0c7ab1713696"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.9/jackson-datatype-jsr310-2.18.9.jar",
+          "sha256": "1b35df59d068f97e7b89e1cc2244644ffeadbf31aff970dc112fff0cabba8e9c"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/module/jackson-module-kotlin/2.18.9/jackson-module-kotlin-2.18.9.jar",
+          "sha256": "5fe3987097c035c9545ccd794a00f8c27684f4fa1fc7f8467c1479789c2b0e2d"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-generator/4.38.0/jsonschema-generator-4.38.0.jar",
+          "sha256": "ade4aeb301db4028ac6bcba016c31405677e37aae6eebaf13c99de3fdb3531b4"
+        },
+        {
+          "coordinate_path": "com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar",
+          "sha256": "cb868f231c5cceb89d795ea00e6e1b7a93b8f4ac1ce1d8be76dde322dff4a046"
+        },
+        {
+          "coordinate_path": "org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar",
+          "sha256": "a12578dde1ba00bd9b816d388a0b879928d00bab3c83c240f7013bf4196c579a"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-module-jackson/4.38.0/jsonschema-module-jackson-4.38.0.jar",
+          "sha256": "36fbd3f1c27379c3ba8420ac2cb0b42411f7bc3b3df8bdd11d8d7e024a1c28ca"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-module-swagger-2/4.38.0/jsonschema-module-swagger-2-4.38.0.jar",
+          "sha256": "b76c0df657bcf88cca46d7ad540938552e10127a7c28d2136f62b631666997c1"
+        },
+        {
+          "coordinate_path": "com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar",
+          "sha256": "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0"
+        },
+        {
+          "coordinate_path": "com/squareup/okio/okio/3.6.0/okio-3.6.0.jar",
+          "sha256": "8e63292e5c53bb93c4a6b0c213e79f15990fed250c1340f1c343880e1c9c39b5"
+        },
+        {
+          "coordinate_path": "com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0.jar",
+          "sha256": "67543f0736fc422ae927ed0e504b98bc5e269fda0d3500579337cb713da28412"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0.jar",
+          "sha256": "05b62804441b0c9a1920b6b7d5cf7329a4e24b6258478e32b1f046ca01900946"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib/1.8.0/kotlin-stdlib-1.8.0.jar",
+          "sha256": "c77bef8774640b9fb9d6e217459ff220dae59878beb7d2e4b430506feffc654e"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-common/1.8.0/kotlin-stdlib-common-1.8.0.jar",
+          "sha256": "78ef93b59e603cc0fe51def9bd4c037b07cbace3b3b7806d1a490a42bc1f4cb2"
+        },
+        {
+          "coordinate_path": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0.jar",
+          "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+        }
+      ]
+    },
+    "spring": {
+      "status": "passed",
+      "compile_exit_code": 0,
+      "process_exit_code": 0,
+      "result": {
+        "checked_at": "2026-12-06T08:16:05.704394Z",
+        "client": "Spring AI",
+        "version": "2.1.0",
+        "java": "21.0.11",
+        "cases": [
+          {
+            "case": "single",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 6,
+            "observed_client_events": 5,
+            "observed_client_events_unit": "ChatResponse",
+            "tool_count": 1,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          },
+          {
+            "case": "interleaved_parallel",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 9,
+            "observed_client_events": 8,
+            "observed_client_events_unit": "ChatResponse",
+            "tool_count": 2,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          },
+          {
+            "case": "contiguous_parallel",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 9,
+            "observed_client_events": 8,
+            "observed_client_events_unit": "ChatResponse",
+            "tool_count": 2,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "assertions_passed": 27,
+        "cases_failed": 0,
+        "real_model_calls": 0,
+        "tool_executions": 0
+      },
+      "resolved_jar_sha256": [
+        {
+          "coordinate_path": "org/springframework/ai/spring-ai-openai/2.1.0/spring-ai-openai-2.1.0.jar",
+          "sha256": "07b6d6b983fb8cc9e1870fc4986b68cb0156ea30f765fe110251568cb93d07d8"
+        },
+        {
+          "coordinate_path": "org/springframework/ai/spring-ai-model/2.1.0/spring-ai-model-2.1.0.jar",
+          "sha256": "36811b8f234b8086e313cb606983ba78ef00a4c133a71306423e3b8cba591a3a"
+        },
+        {
+          "coordinate_path": "org/springframework/ai/spring-ai-commons/2.1.0/spring-ai-commons-2.1.0.jar",
+          "sha256": "066cb08f2bc66ae7245ca43243509c38a7f918b286515059154b262f186df88f"
+        },
+        {
+          "coordinate_path": "com/knuddels/jtokkit/1.1.0/jtokkit-1.1.0.jar",
+          "sha256": "1501ce0259ab897c6746ccfafa1d208acd404fb17e1ac62e157172f2678b1183"
+        },
+        {
+          "coordinate_path": "org/springframework/ai/spring-ai-template-st/2.1.0/spring-ai-template-st-2.1.0.jar",
+          "sha256": "408bd10ff936fd3066db5636ca2ff84378f4aefc8ecf5a98221014eb4b957ddb"
+        },
+        {
+          "coordinate_path": "org/antlr/ST4/4.3.4/ST4-4.3.4.jar",
+          "sha256": "f927ac384c46d749f8b5ec68972a53aed21e00313509299616edb73bfa15ff33"
+        },
+        {
+          "coordinate_path": "org/antlr/antlr-runtime/3.5.3/antlr-runtime-3.5.3.jar",
+          "sha256": "68bf9f5a33dfcb34033495c587e6236bef4e37aa6612919f5b1e843b90669fb9"
+        },
+        {
+          "coordinate_path": "io/micrometer/micrometer-observation/1.18.0/micrometer-observation-1.18.0.jar",
+          "sha256": "b79fc1c35c67623ec4c40c5a6b50409c2c8085bc8d3b82267be09b96b9ccec77"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-messaging/7.1.0/spring-messaging-7.1.0.jar",
+          "sha256": "1501d7568c6dbc57580f6b916aced8a5d86eabc6afba2133d83980c48cca5b67"
+        },
+        {
+          "coordinate_path": "io/projectreactor/reactor-core/3.9.0/reactor-core-3.9.0.jar",
+          "sha256": "545d1f6da7e326568bbf71b56954785c4a88c4256206bb6f3294b79a7577c792"
+        },
+        {
+          "coordinate_path": "org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar",
+          "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+        },
+        {
+          "coordinate_path": "org/antlr/antlr4-runtime/4.13.1/antlr4-runtime-4.13.1.jar",
+          "sha256": "54665d2838cc66458343468efc539e454fc95b46a8a04b13c6ac43fc9be63505"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-generator/5.0.0/jsonschema-generator-5.0.0.jar",
+          "sha256": "dc17156260641870fd0f2dcbda5866f7d2fdffc668a41928487b1008ae3335c0"
+        },
+        {
+          "coordinate_path": "com/fasterxml/classmate/1.7.2/classmate-1.7.2.jar",
+          "sha256": "a9bbe12ffbe65a68acc4df47485fe2391c3071cc261c2038efe6438fc17aac00"
+        },
+        {
+          "coordinate_path": "tools/jackson/core/jackson-core/3.0.3/jackson-core-3.0.3.jar",
+          "sha256": "4149bb2b3bbffb5339089174e26f454081e6a01a104d24b22f78a16b948799eb"
+        },
+        {
+          "coordinate_path": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+          "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-module-jackson/5.0.0/jsonschema-module-jackson-5.0.0.jar",
+          "sha256": "5c0d08b4696fd734b314c1b9dd517d932de4055f1cf9a074eafc95a580bb8da2"
+        },
+        {
+          "coordinate_path": "tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.jar",
+          "sha256": "2e7583c96f3eaf11591a727c75278b25a0f1227d29a7c5e8306f252f441bfb58"
+        },
+        {
+          "coordinate_path": "com/github/victools/jsonschema-module-swagger-2/5.0.0/jsonschema-module-swagger-2-5.0.0.jar",
+          "sha256": "5c4d6931de56b4b58917c7b9bd3e801b041744ecce1bfed14b0e525379e570c3"
+        },
+        {
+          "coordinate_path": "io/swagger/core/v3/swagger-annotations-jakarta/2.2.38/swagger-annotations-jakarta-2.2.38.jar",
+          "sha256": "cf15aa4ab7e8c747d7b3d979660a49320ea56c0dc88b7021e48cc909c13b997b"
+        },
+        {
+          "coordinate_path": "com/openai/openai-java-core/4.101.0/openai-java-core-4.101.0.jar",
+          "sha256": "43a34d1e16ce9e47b9463337e66d469f27ac0a7b76fc309a0be90971af6aec8f"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-core/2.18.9/jackson-core-2.18.9.jar",
+          "sha256": "e03144f48c8d5307da2894570b4972aab8c72f22440f8dcdb745be2485ce2024"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-databind/2.18.9/jackson-databind-2.18.9.jar",
+          "sha256": "71595a3f7ff58344ec0496a9f9ec9f623ef7b85b45402d88f1ca261f1bc4b42c"
+        },
+        {
+          "coordinate_path": "com/google/errorprone/error_prone_annotations/2.33.0/error_prone_annotations-2.33.0.jar",
+          "sha256": "d9f3af3974fa64cd0f0f34238f40d9898abf7df19ca15849e1978f5beb818cb6"
+        },
+        {
+          "coordinate_path": "io/swagger/core/v3/swagger-annotations/2.2.31/swagger-annotations-2.2.31.jar",
+          "sha256": "8cb2155211480e5fbd24388a6dc81baeea6dd50f8fcc6504cf4f39e4e3acf96c"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0.jar",
+          "sha256": "05b62804441b0c9a1920b6b7d5cf7329a4e24b6258478e32b1f046ca01900946"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib/1.8.0/kotlin-stdlib-1.8.0.jar",
+          "sha256": "c77bef8774640b9fb9d6e217459ff220dae59878beb7d2e4b430506feffc654e"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-common/1.8.0/kotlin-stdlib-common-1.8.0.jar",
+          "sha256": "78ef93b59e603cc0fe51def9bd4c037b07cbace3b3b7806d1a490a42bc1f4cb2"
+        },
+        {
+          "coordinate_path": "org/jetbrains/annotations/13.0/annotations-13.0.jar",
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0.jar",
+          "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+        },
+        {
+          "coordinate_path": "org/jetbrains/kotlin/kotlin-reflect/1.8.20/kotlin-reflect-1.8.20.jar",
+          "sha256": "531e3c3f9b0c45f9a21f1642174453066a1066bec0190254a6331b331814ab8b"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-annotations/2.18.9/jackson-annotations-2.18.9.jar",
+          "sha256": "798c85b86e7420d0b4eb91e7b3e37d4bee673c61de37a616ba51a7539631e6b7"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.9/jackson-datatype-jdk8-2.18.9.jar",
+          "sha256": "c0f2490297fd3d376e28eb3bdb58e8c99e4a079493f5dabd70cd0c7ab1713696"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.9/jackson-datatype-jsr310-2.18.9.jar",
+          "sha256": "1b35df59d068f97e7b89e1cc2244644ffeadbf31aff970dc112fff0cabba8e9c"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/module/jackson-module-kotlin/2.18.9/jackson-module-kotlin-2.18.9.jar",
+          "sha256": "5fe3987097c035c9545ccd794a00f8c27684f4fa1fc7f8467c1479789c2b0e2d"
+        },
+        {
+          "coordinate_path": "com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.jar",
+          "sha256": "b1050081b14bb7a3a7e55a4d3ef01b5dcfabc453b4573a4fc019767191d5f4e0"
+        },
+        {
+          "coordinate_path": "com/squareup/okio/okio/3.6.0/okio-3.6.0.jar",
+          "sha256": "8e63292e5c53bb93c4a6b0c213e79f15990fed250c1340f1c343880e1c9c39b5"
+        },
+        {
+          "coordinate_path": "com/squareup/okio/okio-jvm/3.6.0/okio-jvm-3.6.0.jar",
+          "sha256": "67543f0736fc422ae927ed0e504b98bc5e269fda0d3500579337cb713da28412"
+        },
+        {
+          "coordinate_path": "io/micrometer/micrometer-core/1.18.0/micrometer-core-1.18.0.jar",
+          "sha256": "5683cfb4ac9627165805b8dd9f327688a22fd0529f1af5db222954de2c953c86"
+        },
+        {
+          "coordinate_path": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+          "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+        },
+        {
+          "coordinate_path": "io/micrometer/micrometer-commons/1.18.0/micrometer-commons-1.18.0.jar",
+          "sha256": "5cdeac0b935d3d669f5f10c7e5eca4150dc20c4f31681efb9052d2a384b2f8b0"
+        },
+        {
+          "coordinate_path": "org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar",
+          "sha256": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8"
+        },
+        {
+          "coordinate_path": "io/micrometer/context-propagation/1.2.1/context-propagation-1.2.1.jar",
+          "sha256": "5b69e2100640879ccf4b20673ced86de560b8e217b55542f85a53d3563b72aaa"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-context-support/7.1.0/spring-context-support-7.1.0.jar",
+          "sha256": "e43a8d9c978adecb48be00f4ef334208cd852671fc5629eb46a3ce582d34ebb8"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-beans/7.1.0/spring-beans-7.1.0.jar",
+          "sha256": "1bca5ec9840bd3d1d3b528170161c2eb263cb2614fdf07be433a023d826d4e8a"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-context/7.1.0/spring-context-7.1.0.jar",
+          "sha256": "f55ed294901b43de40a74742dd3c900241540bbcd729c561c3679f76735ddc33"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-aop/7.1.0/spring-aop-7.1.0.jar",
+          "sha256": "30832db7b40fe67a264b8a07734c731826d39c5cf7f3094371031ef2cd57932d"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-expression/7.1.0/spring-expression-7.1.0.jar",
+          "sha256": "8f17a06baf7087911469dbcccc723ba4744cf4e5a0af0dc55af5dcb713a9d20e"
+        },
+        {
+          "coordinate_path": "org/springframework/spring-core/7.1.0/spring-core-7.1.0.jar",
+          "sha256": "f4781a7ef0eba4aa520a35d877bef72db7aa64cc7c9fe692d3bb4d1898aa778a"
+        },
+        {
+          "coordinate_path": "commons-logging/commons-logging/1.3.5/commons-logging-1.3.5.jar",
+          "sha256": "6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4"
+        }
+      ]
+    },
+    "langchain": {
+      "status": "fixture_cases_failed",
+      "compile_exit_code": 0,
+      "process_exit_code": 1,
+      "result": {
+        "checked_at": "2026-12-06T08:16:06.788235Z",
+        "client": "LangChain4j",
+        "version": "1.24.1",
+        "java": "21.0.11",
+        "cases": [
+          {
+            "case": "single",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 6,
+            "observed_client_events": 2,
+            "observed_client_events_unit": "onPartialToolCall_callback",
+            "tool_count": 1,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          },
+          {
+            "case": "interleaved_parallel",
+            "status": "failed",
+            "http_requests": 1,
+            "sse_events_sent_before_stop": 4,
+            "error_type": "java.lang.IllegalArgumentException",
+            "error_message": "name cannot be null or blank"
+          },
+          {
+            "case": "contiguous_parallel",
+            "status": "passed",
+            "http_requests": 1,
+            "sse_events_including_done": 9,
+            "observed_client_events": 4,
+            "observed_client_events_unit": "onPartialToolCall_callback",
+            "tool_count": 2,
+            "exact_ids_names_arguments": true,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "assertions_passed": 17,
+        "cases_failed": 1,
+        "real_model_calls": 0,
+        "tool_executions": 0
+      },
+      "resolved_jar_sha256": [
+        {
+          "coordinate_path": "dev/langchain4j/langchain4j-open-ai/1.24.1/langchain4j-open-ai-1.24.1.jar",
+          "sha256": "dd2d51867bff12de56a49ba14dcdec20b42cea0b607e9f268cee868233febe26"
+        },
+        {
+          "coordinate_path": "dev/langchain4j/langchain4j-core/1.24.1/langchain4j-core-1.24.1.jar",
+          "sha256": "e0b33b8d67e1438e6da6721c18b16b7b1a3d445d18a67c1597bdf192753dcf7d"
+        },
+        {
+          "coordinate_path": "org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+          "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439"
+        },
+        {
+          "coordinate_path": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+          "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+        },
+        {
+          "coordinate_path": "dev/langchain4j/langchain4j-http-client/1.24.1/langchain4j-http-client-1.24.1.jar",
+          "sha256": "0ff3a8e56b04399d6ed69dd84bcce8c4bf19def7242de78af2b6f52c8567bd2d"
+        },
+        {
+          "coordinate_path": "dev/langchain4j/langchain4j-reactive-streaming/1.24.1-beta34/langchain4j-reactive-streaming-1.24.1-beta34.jar",
+          "sha256": "e1719bf8c8ab73de603bc07affd84fab9a031a868801fd3061614b390469adf8"
+        },
+        {
+          "coordinate_path": "dev/langchain4j/langchain4j-http-client-jdk/1.24.1/langchain4j-http-client-jdk-1.24.1.jar",
+          "sha256": "20f96ca021d8cdc8efef116412d43d1d73c1fddf67a52922f0b0619d1e380804"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-annotations/2.23/jackson-annotations-2.23.jar",
+          "sha256": "e5b60c3088e0887b290ff9226394354589a1dad583743944b7f5538661056b4c"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.jar",
+          "sha256": "449798beb4c4ec26de9cc25b39ca2198036883fb905ca968cbef7136d19a25d9"
+        },
+        {
+          "coordinate_path": "com/fasterxml/jackson/core/jackson-databind/2.23.0/jackson-databind-2.23.0.jar",
+          "sha256": "abd1edd2736c764da03fe6cb7a9de70d48dd0a198aed131604c564bff62f9cc1"
+        },
+        {
+          "coordinate_path": "com/knuddels/jtokkit/1.1.0/jtokkit-1.1.0.jar",
+          "sha256": "1501ce0259ab897c6746ccfafa1d208acd404fb17e1ac62e157172f2678b1183"
+        },
+        {
+          "coordinate_path": "io/smallrye/reactive/mutiny-zero/1.3.1/mutiny-zero-1.3.1.jar",
+          "sha256": "10455d395ca9e3d8256bb216672684ad9482288d331efc48db4196eba804273b"
+        }
+      ]
+    }
+  },
+  "total_loopback_requests": 9,
+  "cases_passed": 8,
+  "cases_failed": 1,
+  "assertions_passed": 71,
+  "aggregate_exit_code": 1,
+  "source_sha256": {
+    "pom.xml": "d1b810848de756989ba17aa128bcbffaefd907d380513be800b7bd06bf30caba",
+    "run.py": "68cdfcd9e56894dc0fcc07d8cda2f73b4077ea98d5849f26d3069c7f924d591b",
+    "clients/LangChainProbe.java": "1be347fc84b737889f4822eed1f0593d1a1e3899f72a25c765941fb56c585192",
+    "clients/OpenAiProbe.java": "661e03480db8475cf4232ff07e1ca8820a30970a60bef1b351dc8b4dbd280c77",
+    "clients/SpringAiProbe.java": "9d28c4bca3f12a5a24be862bec8c4cc93da31df8a5898cf095886c597571698d",
+    "common/lab/Fixture.java": "abf9662f9329ce558c6c15116cc48dabf4c4a618a9e7a159f779f62e6f117f92"
+  },
+  "limitations": [
+    "No real model, tool execution, billing, or production verification.",
+    "Requests do not register tool callbacks; tests inject deterministic SSE into client readers.",
+    "Event counters have distinct units in each frontend and are diagnostic only.",
+    "LangChain failure is retained; it is not a Fornax server test or a claim about all versions."
+  ]
+}
