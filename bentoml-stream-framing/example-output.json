@@ -1,0 +1,89 @@
+{
+  "versions": {
+    "bentoml": "1.4.40",
+    "httpx": "0.29.0",
+    "httpx-sse": "0.4.3",
+    "pydantic": "2.14.4",
+    "starlette": "1.10.0"
+  },
+  "python": "3.12.13",
+  "fixture": "synthetic text; native BentoML service and SSE parser",
+  "native_responses": [
+    {
+      "route": "raw_text",
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "asgi_body_bytes": [
+        5,
+        7
+      ],
+      "body_utf8": "你\nA🙂\r\nB",
+      "sse_parser": {
+        "asgi_messages": {
+          "input_chunks": 2,
+          "decoded_events": 0
+        },
+        "coalesced": {
+          "input_chunks": 1,
+          "decoded_events": 0
+        },
+        "one_byte": {
+          "input_chunks": 12,
+          "decoded_events": 0
+        }
+      }
+    },
+    {
+      "route": "objects",
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "asgi_body_bytes": [
+        25,
+        28
+      ],
+      "body_utf8": "{\"seq\":1,\"text\":\"你\\nA\"}{\"seq\":2,\"text\":\"🙂\\r\\nB\"}",
+      "sse_parser": {
+        "asgi_messages": {
+          "input_chunks": 2,
+          "decoded_events": 0
+        },
+        "coalesced": {
+          "input_chunks": 1,
+          "decoded_events": 0
+        },
+        "one_byte": {
+          "input_chunks": 53,
+          "decoded_events": 0
+        }
+      }
+    },
+    {
+      "route": "explicit_sse",
+      "status": 200,
+      "content_type": "text/event-stream; charset=utf-8",
+      "asgi_body_bytes": [
+        52,
+        55
+      ],
+      "body_utf8": "id: 1\nevent: delta\ndata: {\"seq\":1,\"text\":\"你\\nA\"}\n\nid: 2\nevent: delta\ndata: {\"seq\":2,\"text\":\"🙂\\r\\nB\"}\n\n",
+      "sse_parser": {
+        "asgi_messages": {
+          "input_chunks": 2,
+          "decoded_events": 2
+        },
+        "coalesced": {
+          "input_chunks": 1,
+          "decoded_events": 2
+        },
+        "one_byte": {
+          "input_chunks": 107,
+          "decoded_events": 2
+        }
+      }
+    }
+  ],
+  "wrong_header_control": "rejected",
+  "checks_passed": 32,
+  "guarded_socket_attempts": 0,
+  "boundary": "in-process ASGI; recorded ASGI body messages are not TCP packets; replay fragmentation is synthetic"
+}

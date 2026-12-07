@@ -77,6 +77,7 @@ Their offline tests validate local behavior, not live model compatibility, billi
 | [`langflow-model-discovery/`](langflow-model-discovery/) | Released Langflow provider discovery against a local synthetic endpoint; 10 cases and 12 tests, no real key or inference |
 | [LiteLLM with Redis](litellm-redis/) | [Run the Python cache check](litellm-redis/verify-litellm-redis.py) to see which requests reach a local counting server. |
 | [`research/task-costs-2026-10/`](research/task-costs-2026-10/) | All 270 task runs, per-request billing and the harness behind a small first-party cost study |
+| [`bentoml-stream-framing/`](bentoml-stream-framing/) | Native BentoML responses and real SSE-client framing checks; synthetic text, no model or API key. |
 | [`streaming-tool-calls/`](streaming-tool-calls/) | Offline SSE fixtures and diagnostics for streamed function calls; no API key or network |
 
 Verify the four downloads and their two example results with the [workflow checksums](workflow-checksums.sha256). From the repository root, run `shasum -a 256 -c workflow-checksums.sha256`.
