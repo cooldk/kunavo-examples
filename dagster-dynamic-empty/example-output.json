@@ -1,0 +1,123 @@
+{
+  "dagster_version": "1.13.32",
+  "scope": "real in-process Dagster jobs and events; synthetic unitless inputs; no model or worker service",
+  "observations": [
+    {
+      "case": "required_empty",
+      "dynamic_output_required": true,
+      "synthetic_items": [],
+      "items_kept": [],
+      "job_success": true,
+      "started_steps": [
+        "source",
+        "summarize"
+      ],
+      "succeeded_steps": [
+        "source",
+        "summarize"
+      ],
+      "skipped_steps": [],
+      "summary_calls": [
+        []
+      ],
+      "summary_output_present": true,
+      "summary_output": {
+        "count": 0,
+        "sum": 0
+      },
+      "output_lookup_error": null
+    },
+    {
+      "case": "optional_empty",
+      "dynamic_output_required": false,
+      "synthetic_items": [],
+      "items_kept": [],
+      "job_success": true,
+      "started_steps": [
+        "source"
+      ],
+      "succeeded_steps": [
+        "source"
+      ],
+      "skipped_steps": [
+        "summarize"
+      ],
+      "summary_calls": [],
+      "summary_output_present": false,
+      "summary_output": null,
+      "output_lookup_error": "DagsterInvariantViolationError"
+    },
+    {
+      "case": "one_branch_kept",
+      "dynamic_output_required": true,
+      "synthetic_items": [
+        1,
+        2
+      ],
+      "items_kept": [
+        2
+      ],
+      "job_success": true,
+      "started_steps": [
+        "keep_item[k1]",
+        "keep_item[k2]",
+        "process[k2]",
+        "source",
+        "summarize"
+      ],
+      "succeeded_steps": [
+        "keep_item[k1]",
+        "keep_item[k2]",
+        "process[k2]",
+        "source",
+        "summarize"
+      ],
+      "skipped_steps": [
+        "process[k1]"
+      ],
+      "summary_calls": [
+        [
+          20
+        ]
+      ],
+      "summary_output_present": true,
+      "summary_output": {
+        "count": 1,
+        "sum": 20
+      },
+      "output_lookup_error": null
+    },
+    {
+      "case": "all_branches_omitted",
+      "dynamic_output_required": true,
+      "synthetic_items": [
+        1,
+        2
+      ],
+      "items_kept": [],
+      "job_success": true,
+      "started_steps": [
+        "keep_item[k1]",
+        "keep_item[k2]",
+        "source"
+      ],
+      "succeeded_steps": [
+        "keep_item[k1]",
+        "keep_item[k2]",
+        "source"
+      ],
+      "skipped_steps": [
+        "process[k1]",
+        "process[k2]",
+        "summarize"
+      ],
+      "summary_calls": [],
+      "summary_output_present": false,
+      "summary_output": null,
+      "output_lookup_error": "DagsterInvariantViolationError"
+    }
+  ],
+  "checks_passed": 42,
+  "python_tcp_attempts": 0,
+  "network_scope": "common Python TCP methods guarded before third-party imports; not an OS sandbox"
+}

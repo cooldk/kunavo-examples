@@ -114,3 +114,5 @@ If you share Kunavo examples with another developer, you can get your own referr
 The code and documentation in this repository are MIT-licensed. This does not make the hosted Kunavo service or model weights open source.
 
 - [LanceDB Embedded filter candidate-budget regression](./lancedb-filter-budget/): real SDK, synthetic exact vectors and 38 checks showing how unrelated inserts can exhaust a postfilter budget; no models or keys.
+
+- [Dagster dynamic-output empty versus skipped collector](./dagster-dynamic-empty/): four real in-process jobs, native event/output traces and 42 checks; synthetic unitless inputs, no service or keys.
