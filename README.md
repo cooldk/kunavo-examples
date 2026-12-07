@@ -40,6 +40,7 @@ Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price ca
 
 These examples can be inspected and tested with synthetic data, without an account or API key:
 
+- [`adk-usage-evidence/`](adk-usage-evidence/) runs the real ADK Runner with scripted model responses to preserve missing versus zero usage and distinguish partial, completed, and interrupted attempts; six scenarios, 15 assertions, no model API calls.
 - [`billing-attribution/`](billing-attribution/) reproduces a historical-cost attribution bug when keys move between clients, with a SQLite model and six offline tests.
 - [`usage-daily/`](usage-daily/) converts a single key's usage snapshot to daily CSV, preserving decimal costs and UTC boundaries.
 - [`agent-cost-audit/`](agent-cost-audit/) compares task costs while separating retries, rejected work and health checks.

@@ -1,0 +1,2 @@
+google-adk==2.16.0
+google-genai==3.7.0
