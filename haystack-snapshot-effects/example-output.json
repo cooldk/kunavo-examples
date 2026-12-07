@@ -1,0 +1,104 @@
+{
+  "haystack_ai": "3.5.0",
+  "python": "3.12.13",
+  "runtime": "native Pipeline, PipelineRuntimeError and JSON-round-tripped PipelineSnapshot",
+  "effects": "synthetic in-memory records, not external writes or model calls",
+  "network_guard": "Python TCP entry points after imports; not an OS network sandbox",
+  "guarded_tcp_attempts": 0,
+  "cases": [
+    {
+      "case": "before_effect",
+      "failure_point": "before_effect",
+      "receiver_deduplication": false,
+      "before_resume": {
+        "prepare": 1,
+        "writer": 1,
+        "consume": 0,
+        "effects": 0
+      },
+      "snapshot_successful_visits": {
+        "consume": 0,
+        "prepare": 1,
+        "writer": 0
+      },
+      "after_resume": {
+        "prepare": 1,
+        "writer": 2,
+        "consume": 1,
+        "effects": 1
+      },
+      "writer_operation_ids": [
+        "operation-001",
+        "operation-001"
+      ],
+      "result": {
+        "consume": {
+          "receipt": "receipt-1"
+        }
+      }
+    },
+    {
+      "case": "after_effect_unprotected",
+      "failure_point": "after_effect",
+      "receiver_deduplication": false,
+      "before_resume": {
+        "prepare": 1,
+        "writer": 1,
+        "consume": 0,
+        "effects": 1
+      },
+      "snapshot_successful_visits": {
+        "consume": 0,
+        "prepare": 1,
+        "writer": 0
+      },
+      "after_resume": {
+        "prepare": 1,
+        "writer": 2,
+        "consume": 1,
+        "effects": 2
+      },
+      "writer_operation_ids": [
+        "operation-001",
+        "operation-001"
+      ],
+      "result": {
+        "consume": {
+          "receipt": "receipt-2"
+        }
+      }
+    },
+    {
+      "case": "after_effect_deduplicated",
+      "failure_point": "after_effect",
+      "receiver_deduplication": true,
+      "before_resume": {
+        "prepare": 1,
+        "writer": 1,
+        "consume": 0,
+        "effects": 1
+      },
+      "snapshot_successful_visits": {
+        "consume": 0,
+        "prepare": 1,
+        "writer": 0
+      },
+      "after_resume": {
+        "prepare": 1,
+        "writer": 2,
+        "consume": 1,
+        "effects": 1
+      },
+      "writer_operation_ids": [
+        "operation-001",
+        "operation-001"
+      ],
+      "result": {
+        "consume": {
+          "receipt": "receipt-1"
+        }
+      }
+    }
+  ],
+  "checks": "all assertions passed"
+}
