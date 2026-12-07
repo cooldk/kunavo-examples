@@ -1,0 +1,118 @@
+{
+  "versions": {
+    "lancedb": "0.42.1",
+    "pyarrow": "26.0.1"
+  },
+  "fixture": "synthetic 2D vectors; real LanceDB Embedded; exact l2; no index/embeddings/model",
+  "observations": [
+    {
+      "case": "initial_pre_2",
+      "mode": "prefilter",
+      "candidate_limit": 2,
+      "matching_rows_in_table": 2,
+      "results": [
+        {
+          "id": "a1",
+          "tenant": "A",
+          "_distance": 100.0
+        },
+        {
+          "id": "a2",
+          "tenant": "A",
+          "_distance": 121.0
+        }
+      ]
+    },
+    {
+      "case": "initial_post_2",
+      "mode": "postfilter",
+      "candidate_limit": 2,
+      "matching_rows_in_table": 2,
+      "results": []
+    },
+    {
+      "case": "initial_post_5",
+      "mode": "postfilter",
+      "candidate_limit": 5,
+      "matching_rows_in_table": 2,
+      "results": [
+        {
+          "id": "a1",
+          "tenant": "A",
+          "_distance": 100.0
+        }
+      ]
+    },
+    {
+      "case": "initial_post_6",
+      "mode": "postfilter",
+      "candidate_limit": 6,
+      "matching_rows_in_table": 2,
+      "results": [
+        {
+          "id": "a1",
+          "tenant": "A",
+          "_distance": 100.0
+        },
+        {
+          "id": "a2",
+          "tenant": "A",
+          "_distance": 121.0
+        }
+      ]
+    },
+    {
+      "case": "after_append_pre_2",
+      "mode": "prefilter",
+      "candidate_limit": 2,
+      "matching_rows_in_table": 2,
+      "results": [
+        {
+          "id": "a1",
+          "tenant": "A",
+          "_distance": 100.0
+        },
+        {
+          "id": "a2",
+          "tenant": "A",
+          "_distance": 121.0
+        }
+      ]
+    },
+    {
+      "case": "after_append_post_6",
+      "mode": "postfilter",
+      "candidate_limit": 6,
+      "matching_rows_in_table": 2,
+      "results": []
+    },
+    {
+      "case": "after_append_post_14",
+      "mode": "postfilter",
+      "candidate_limit": 14,
+      "matching_rows_in_table": 2,
+      "results": [
+        {
+          "id": "a1",
+          "tenant": "A",
+          "_distance": 100.0
+        },
+        {
+          "id": "a2",
+          "tenant": "A",
+          "_distance": 121.0
+        }
+      ]
+    },
+    {
+      "case": "absent_tenant_pre_2",
+      "mode": "prefilter",
+      "candidate_limit": 2,
+      "matching_rows_in_table": 0,
+      "results": []
+    }
+  ],
+  "checks_passed": 38,
+  "python_tcp_attempts": 0,
+  "network_scope": "common Python TCP methods guarded before third-party imports; not an OS or native-Rust network sandbox"
+}
