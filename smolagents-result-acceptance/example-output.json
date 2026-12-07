@@ -1,0 +1,80 @@
+{
+  "smolagents": "1.26.0",
+  "python": "3.12.13",
+  "model_boundary": "synthetic scripted responses; no provider or API key",
+  "network_guard": "Python TCP entry points guarded after imports; not an OS sandbox",
+  "guarded_tcp_attempts": 0,
+  "trusted_reference": {
+    "count": 3,
+    "sum": 6
+  },
+  "cases": [
+    {
+      "case": "success_correct",
+      "internal_check_enabled": true,
+      "internal_check_results": [
+        true
+      ],
+      "model_calls": [
+        "tool_call"
+      ],
+      "output": {
+        "count": 3,
+        "sum": 6
+      },
+      "state": "success",
+      "state_only_accepts": true,
+      "content_only_accepts": true,
+      "application_accepts": true
+    },
+    {
+      "case": "success_wrong",
+      "internal_check_enabled": false,
+      "internal_check_results": [],
+      "model_calls": [
+        "tool_call"
+      ],
+      "output": {
+        "count": 3,
+        "sum": 999
+      },
+      "state": "success",
+      "state_only_accepts": true,
+      "content_only_accepts": false,
+      "application_accepts": false
+    },
+    {
+      "case": "exhausted_correct",
+      "internal_check_enabled": true,
+      "internal_check_results": [
+        false
+      ],
+      "model_calls": [
+        "tool_call",
+        "fallback_text"
+      ],
+      "output": "{\"count\": 3, \"sum\": 6}",
+      "state": "max_steps_error",
+      "state_only_accepts": false,
+      "content_only_accepts": true,
+      "application_accepts": false
+    },
+    {
+      "case": "exhausted_wrong",
+      "internal_check_enabled": true,
+      "internal_check_results": [
+        false
+      ],
+      "model_calls": [
+        "tool_call",
+        "fallback_text"
+      ],
+      "output": "{\"count\": 3, \"sum\": 999}",
+      "state": "max_steps_error",
+      "state_only_accepts": false,
+      "content_only_accepts": false,
+      "application_accepts": false
+    }
+  ],
+  "checks": "all 14 assertions passed"
+}
