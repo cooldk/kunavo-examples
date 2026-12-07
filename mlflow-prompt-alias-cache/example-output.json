@@ -1,0 +1,53 @@
+{
+  "python": "3.12.13",
+  "versions": {
+    "mlflow-skinny": "3.18.0",
+    "sqlalchemy": "2.1.10",
+    "alembic": "1.20.1"
+  },
+  "cache_ttl_seconds": 3600,
+  "independent_processes": 3,
+  "registry": "temporary local SQLite; no HTTP server",
+  "prompt_content": "two synthetic templates; no model invoked",
+  "observations": [
+    {
+      "step": "A warms alias cache",
+      "version": 1,
+      "template": "Version 1: {{item}}"
+    },
+    {
+      "step": "A loads cached alias after B update",
+      "version": 1,
+      "template": "Version 1: {{item}}"
+    },
+    {
+      "step": "A bypasses cache once (ttl=0)",
+      "version": 2,
+      "template": "Version 2: {{item}}"
+    },
+    {
+      "step": "A uses cached alias again",
+      "version": 1,
+      "template": "Version 1: {{item}}"
+    },
+    {
+      "step": "Fresh process C loads alias",
+      "version": 2,
+      "template": "Version 2: {{item}}"
+    },
+    {
+      "step": "A loads explicit version 1",
+      "version": 1,
+      "template": "Version 1: {{item}}"
+    },
+    {
+      "step": "A sets alias locally, then loads it",
+      "version": 2,
+      "template": "Version 2: {{item}}"
+    }
+  ],
+  "checks_passed": 24,
+  "guarded_socket_attempts": 0,
+  "telemetry_disabled_in_all_workers": true,
+  "boundary": "public MLflow client APIs; sequential local process coordination; no TTL-expiry or distributed-server test"
+}
