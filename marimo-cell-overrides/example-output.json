@@ -1,0 +1,135 @@
+{
+  "marimo_version": "0.26.1",
+  "scope": "real App.run(defs=...) on two notebook modules; synthetic values; no editor/session/browser",
+  "observations": [
+    {
+      "case": "grouped_default",
+      "overrides": null,
+      "error_type": null,
+      "executed_cells": [
+        "grouped.config",
+        "grouped.fixture_data",
+        "grouped.selection"
+      ],
+      "result": {
+        "batch_size": 2,
+        "offset": 1,
+        "selected": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "case": "grouped_partial",
+      "overrides": {
+        "batch_size": 1
+      },
+      "error_type": "IncompleteRefsError",
+      "missing_definition": "offset",
+      "executed_cells": [],
+      "result": null
+    },
+    {
+      "case": "grouped_full",
+      "overrides": {
+        "batch_size": 1,
+        "offset": 2
+      },
+      "error_type": null,
+      "executed_cells": [
+        "grouped.fixture_data",
+        "grouped.selection"
+      ],
+      "result": {
+        "batch_size": 1,
+        "offset": 2,
+        "selected": [
+          30
+        ]
+      }
+    },
+    {
+      "case": "split_default",
+      "overrides": null,
+      "error_type": null,
+      "executed_cells": [
+        "split.batch_parameter",
+        "split.fixture_data",
+        "split.offset_parameter",
+        "split.selection"
+      ],
+      "result": {
+        "batch_size": 2,
+        "offset": 1,
+        "selected": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "case": "split_sweep_1",
+      "overrides": {
+        "batch_size": 1
+      },
+      "error_type": null,
+      "executed_cells": [
+        "split.fixture_data",
+        "split.offset_parameter",
+        "split.selection"
+      ],
+      "result": {
+        "batch_size": 1,
+        "offset": 1,
+        "selected": [
+          20
+        ]
+      }
+    },
+    {
+      "case": "split_sweep_2",
+      "overrides": {
+        "batch_size": 2
+      },
+      "error_type": null,
+      "executed_cells": [
+        "split.fixture_data",
+        "split.offset_parameter",
+        "split.selection"
+      ],
+      "result": {
+        "batch_size": 2,
+        "offset": 1,
+        "selected": [
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "case": "split_sweep_3",
+      "overrides": {
+        "batch_size": 3
+      },
+      "error_type": null,
+      "executed_cells": [
+        "split.fixture_data",
+        "split.offset_parameter",
+        "split.selection"
+      ],
+      "result": {
+        "batch_size": 3,
+        "offset": 1,
+        "selected": [
+          20,
+          30,
+          40
+        ]
+      }
+    }
+  ],
+  "checks_passed": 48,
+  "python_tcp_attempts": 0,
+  "network_scope": "common Python TCP methods guarded before third-party imports; not an OS sandbox"
+}

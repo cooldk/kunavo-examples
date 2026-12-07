@@ -116,3 +116,5 @@ The code and documentation in this repository are MIT-licensed. This does not ma
 - [LanceDB Embedded filter candidate-budget regression](./lancedb-filter-budget/): real SDK, synthetic exact vectors and 38 checks showing how unrelated inserts can exhaust a postfilter budget; no models or keys.
 
 - [Dagster dynamic-output empty versus skipped collector](./dagster-dynamic-empty/): four real in-process jobs, native event/output traces and 42 checks; synthetic unitless inputs, no service or keys.
+
+- [marimo grouped versus split-cell overrides](./marimo-cell-overrides/): real App.run notebooks, executed-cell traces and 48 checks for a three-value parameter sweep; no model, key or editor assumptions.
