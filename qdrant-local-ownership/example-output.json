@@ -1,0 +1,163 @@
+{
+  "runtime": {
+    "python": "3.12.13",
+    "qdrant-client": "1.20.0",
+    "portalocker": "4.4.2"
+  },
+  "scenario": "local path ownership and explicit-close lifecycle, not server concurrency",
+  "locked_contenders": [
+    {
+      "mode": "contend",
+      "outcome": "RuntimeError",
+      "native_lock_message": true
+    },
+    {
+      "mode": "contend_thread_flag",
+      "outcome": "RuntimeError",
+      "native_lock_message": true
+    }
+  ],
+  "closed_owner_rejected": true,
+  "reopened_readers": [
+    {
+      "mode": "read_after_owner_close",
+      "outcome": "read",
+      "points": [
+        {
+          "id": 1,
+          "vector": [
+            0.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-alpha"
+          }
+        },
+        {
+          "id": 2,
+          "vector": [
+            1.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-beta"
+          }
+        },
+        {
+          "id": 3,
+          "vector": [
+            3.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-gamma"
+          }
+        }
+      ],
+      "nearest_ids": [
+        2,
+        1,
+        3
+      ],
+      "scores": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "tcp_attempts": 0
+    },
+    {
+      "mode": "read_after_previous_reader_close",
+      "outcome": "read",
+      "points": [
+        {
+          "id": 1,
+          "vector": [
+            0.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-alpha"
+          }
+        },
+        {
+          "id": 2,
+          "vector": [
+            1.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-beta"
+          }
+        },
+        {
+          "id": 3,
+          "vector": [
+            3.0,
+            0.0
+          ],
+          "payload": {
+            "label": "synthetic-gamma"
+          }
+        }
+      ],
+      "nearest_ids": [
+        2,
+        1,
+        3
+      ],
+      "scores": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "tcp_attempts": 0
+    }
+  ],
+  "memory_instances": {
+    "left_ids": [
+      1
+    ],
+    "right_ids": [
+      2
+    ],
+    "fresh_has_collection": false
+  },
+  "checks": [
+    "owner initial count",
+    "contend child exit",
+    "contend child stderr",
+    "contend child TCP attempts",
+    "contend rejected",
+    "contend is native ownership error",
+    "contend recommends server",
+    "contend_thread_flag child exit",
+    "contend_thread_flag child stderr",
+    "contend_thread_flag child TCP attempts",
+    "contend_thread_flag rejected",
+    "contend_thread_flag is native ownership error",
+    "contend_thread_flag recommends server",
+    "owner remains usable after contenders",
+    "closed owner rejects reuse",
+    "read_after_owner_close child exit",
+    "read_after_owner_close child stderr",
+    "read_after_owner_close child TCP attempts",
+    "read_after_owner_close reopened",
+    "read_after_owner_close exact persisted point contents",
+    "read_after_owner_close ids match oracle",
+    "read_after_owner_close scores match oracle",
+    "read_after_previous_reader_close child exit",
+    "read_after_previous_reader_close child stderr",
+    "read_after_previous_reader_close child TCP attempts",
+    "read_after_previous_reader_close reopened",
+    "read_after_previous_reader_close exact persisted point contents",
+    "read_after_previous_reader_close ids match oracle",
+    "read_after_previous_reader_close scores match oracle",
+    "left memory ids",
+    "right memory ids",
+    "fresh memory has no collection",
+    "owner worker TCP attempts"
+  ],
+  "check_count": 33,
+  "tcp_attempts": 0
+}
