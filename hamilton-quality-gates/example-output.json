@@ -1,0 +1,309 @@
+{
+  "runtime": {
+    "python": "3.12.13",
+    "apache-hamilton": "1.90.0",
+    "pandas": "3.1.2"
+  },
+  "input_kind": "synthetic unitless confidence values, not measured model quality",
+  "cases": [
+    {
+      "name": "default_warn_valid",
+      "mode": "warn",
+      "input": [
+        0.2,
+        0.7,
+        0.8
+      ],
+      "requested": "mean_confidence",
+      "outcome": "returned",
+      "output": 0.5666666666666667,
+      "started_nodes": [
+        "confidence_series_raw",
+        "confidence_series_range_validator",
+        "confidence_series",
+        "mean_confidence"
+      ],
+      "native_node_events": [
+        {
+          "node": "confidence_series_raw",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series_range_validator",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "mean_confidence",
+          "success": true,
+          "error": null
+        }
+      ],
+      "validation_results": [
+        {
+          "node": "confidence_series_range_validator",
+          "passes": true,
+          "diagnostics": {
+            "range": [
+              0.0,
+              1.0
+            ],
+            "in_range": 3,
+            "out_range": 0,
+            "data_size": 3
+          }
+        }
+      ],
+      "validation_log_levels": []
+    },
+    {
+      "name": "default_warn_invalid",
+      "mode": "warn",
+      "input": [
+        0.2,
+        1.7,
+        0.8
+      ],
+      "requested": "mean_confidence",
+      "outcome": "returned",
+      "output": 0.9,
+      "started_nodes": [
+        "confidence_series_raw",
+        "confidence_series_range_validator",
+        "confidence_series",
+        "mean_confidence"
+      ],
+      "native_node_events": [
+        {
+          "node": "confidence_series_raw",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series_range_validator",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "mean_confidence",
+          "success": true,
+          "error": null
+        }
+      ],
+      "validation_results": [
+        {
+          "node": "confidence_series_range_validator",
+          "passes": false,
+          "diagnostics": {
+            "range": [
+              0.0,
+              1.0
+            ],
+            "in_range": 2,
+            "out_range": 1,
+            "data_size": 3
+          }
+        }
+      ],
+      "validation_log_levels": [
+        "WARNING"
+      ]
+    },
+    {
+      "name": "fail_valid",
+      "mode": "fail",
+      "input": [
+        0.2,
+        0.7,
+        0.8
+      ],
+      "requested": "mean_confidence",
+      "outcome": "returned",
+      "output": 0.5666666666666667,
+      "started_nodes": [
+        "confidence_series_raw",
+        "confidence_series_range_validator",
+        "confidence_series",
+        "mean_confidence"
+      ],
+      "native_node_events": [
+        {
+          "node": "confidence_series_raw",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series_range_validator",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "mean_confidence",
+          "success": true,
+          "error": null
+        }
+      ],
+      "validation_results": [
+        {
+          "node": "confidence_series_range_validator",
+          "passes": true,
+          "diagnostics": {
+            "range": [
+              0.0,
+              1.0
+            ],
+            "in_range": 3,
+            "out_range": 0,
+            "data_size": 3
+          }
+        }
+      ],
+      "validation_log_levels": []
+    },
+    {
+      "name": "fail_invalid",
+      "mode": "fail",
+      "input": [
+        0.2,
+        1.7,
+        0.8
+      ],
+      "requested": "mean_confidence",
+      "outcome": "DataValidationError",
+      "output": null,
+      "started_nodes": [
+        "confidence_series_raw",
+        "confidence_series_range_validator",
+        "confidence_series"
+      ],
+      "native_node_events": [
+        {
+          "node": "confidence_series_raw",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series_range_validator",
+          "success": true,
+          "error": null
+        },
+        {
+          "node": "confidence_series",
+          "success": false,
+          "error": "DataValidationError"
+        }
+      ],
+      "validation_results": [
+        {
+          "node": "confidence_series_range_validator",
+          "passes": false,
+          "diagnostics": {
+            "range": [
+              0.0,
+              1.0
+            ],
+            "in_range": 2,
+            "out_range": 1,
+            "data_size": 3
+          }
+        }
+      ],
+      "validation_log_levels": [
+        "ERROR"
+      ]
+    },
+    {
+      "name": "unrelated_output_with_invalid_input",
+      "mode": "fail",
+      "input": [
+        0.2,
+        1.7,
+        0.8
+      ],
+      "requested": "unrelated_summary",
+      "outcome": "returned",
+      "output": "unrelated branch only",
+      "started_nodes": [
+        "unrelated_summary"
+      ],
+      "native_node_events": [
+        {
+          "node": "unrelated_summary",
+          "success": true,
+          "error": null
+        }
+      ],
+      "validation_results": [],
+      "validation_log_levels": []
+    }
+  ],
+  "checks": [
+    "default_warn_valid outcome",
+    "default_warn_valid output present",
+    "default_warn_valid validation count",
+    "default_warn_valid validity is independent of severity",
+    "default_warn_valid validator counted every row",
+    "default_warn_valid out-of-range count",
+    "default_warn_valid aggregate executed",
+    "default_warn_valid raw producer executed",
+    "default_warn_valid validation log levels",
+    "default_warn_valid mean equals independent oracle",
+    "default_warn_invalid outcome",
+    "default_warn_invalid output present",
+    "default_warn_invalid validation count",
+    "default_warn_invalid validity is independent of severity",
+    "default_warn_invalid validator counted every row",
+    "default_warn_invalid out-of-range count",
+    "default_warn_invalid aggregate executed",
+    "default_warn_invalid raw producer executed",
+    "default_warn_invalid validation log levels",
+    "default_warn_invalid mean equals independent oracle",
+    "fail_valid outcome",
+    "fail_valid output present",
+    "fail_valid validation count",
+    "fail_valid validity is independent of severity",
+    "fail_valid validator counted every row",
+    "fail_valid out-of-range count",
+    "fail_valid aggregate executed",
+    "fail_valid raw producer executed",
+    "fail_valid validation log levels",
+    "fail_valid mean equals independent oracle",
+    "fail_invalid outcome",
+    "fail_invalid output present",
+    "fail_invalid validation count",
+    "fail_invalid validity is independent of severity",
+    "fail_invalid validator counted every row",
+    "fail_invalid out-of-range count",
+    "fail_invalid aggregate executed",
+    "fail_invalid raw producer executed",
+    "fail_invalid validation log levels",
+    "fail_invalid failed gate native event",
+    "unrelated_output_with_invalid_input outcome",
+    "unrelated_output_with_invalid_input output present",
+    "unrelated_output_with_invalid_input validation count",
+    "unrelated_output_with_invalid_input aggregate executed",
+    "unrelated_output_with_invalid_input raw producer executed",
+    "unrelated_output_with_invalid_input validation log levels",
+    "unrelated_output_with_invalid_input only requested branch ran",
+    "unrelated_output_with_invalid_input output",
+    "TCP attempts"
+  ],
+  "check_count": 49,
+  "tcp_attempts": 0
+}

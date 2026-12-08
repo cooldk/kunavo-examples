@@ -120,3 +120,5 @@ The code and documentation in this repository are MIT-licensed. This does not ma
 - [marimo grouped versus split-cell overrides](./marimo-cell-overrides/): real App.run notebooks, executed-cell traces and 48 checks for a three-value parameter sweep; no model, key or editor assumptions.
 
 - [`qdrant-local-ownership/`](qdrant-local-ownership/) checks native Qdrant local-path ownership, explicit close/reopen and separate memory clients with synthetic vectors; no server or model calls.
+
+- [`hamilton-quality-gates/`](hamilton-quality-gates/) checks native Hamilton warning/failure validation and selected-subgraph execution using synthetic values, without model or service calls.
