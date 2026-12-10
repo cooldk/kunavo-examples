@@ -1,0 +1,170 @@
+{
+  "goose_version": "1.61.1",
+  "binary_sha256": "87dce2da28a0bfc5f3bba51c41469c57d2cecddc1f61da4b924ed7fceb281732",
+  "python_version": "3.12.13",
+  "pyyaml_version": "6.0.3",
+  "platform": "macOS arm64",
+  "network_boundary": {
+    "goose_children": "macOS sandbox-exec deny network*",
+    "tcp_control": {
+      "errno": 1,
+      "permission_denied": true
+    }
+  },
+  "acp_method": "_goose/unstable/recipes/decode",
+  "synthetic_input": true,
+  "acp_request_methods": [
+    "initialize",
+    "_goose/unstable/recipes/decode",
+    "_goose/unstable/recipes/decode",
+    "_goose/unstable/recipes/decode",
+    "_goose/unstable/recipes/decode",
+    "_goose/unstable/recipes/decode"
+  ],
+  "model_sessions_requested": 0,
+  "cases": [
+    {
+      "case": "child_missing",
+      "cli_exit_codes": {
+        "validate": 1,
+        "render": 1,
+        "deeplink": 1
+      },
+      "diagnostic": "Missing definitions for parameters in the recipe file: auditor."
+    },
+    {
+      "case": "child_kept",
+      "cli_exit_codes": {
+        "validate": 0,
+        "render": 0,
+        "deeplink": 0
+      },
+      "render_instructions": "Archive the local report.\n",
+      "encoded_instructions": "Archive the local report.\n",
+      "encoded_parameters": [
+        {
+          "key": "auditor",
+          "input_type": "string",
+          "requirement": "required",
+          "description": "Synthetic auditor label"
+        }
+      ],
+      "query_parameters": {
+        "auditor": [
+          "Ada"
+        ]
+      },
+      "acp_decode": {
+        "accepted": false,
+        "error_code": -32602,
+        "diagnostic": "recipe: \nUnnecessary parameter definitions: auditor."
+      }
+    },
+    {
+      "case": "child_optional",
+      "cli_exit_codes": {
+        "validate": 0,
+        "render": 0,
+        "deeplink": 0
+      },
+      "render_instructions": "Archive the local report.\n",
+      "encoded_instructions": "Archive the local report.\n",
+      "encoded_parameters": [
+        {
+          "key": "auditor",
+          "input_type": "string",
+          "requirement": "optional",
+          "description": "Declared because the parent source references it",
+          "default": ""
+        }
+      ],
+      "query_parameters": {},
+      "acp_decode": {
+        "accepted": false,
+        "error_code": -32602,
+        "diagnostic": "recipe: \nUnnecessary parameter definitions: auditor."
+      }
+    },
+    {
+      "case": "doc_split",
+      "cli_exit_codes": {
+        "validate": 0,
+        "render": 0,
+        "deeplink": 0
+      },
+      "render_instructions": "Archive the local report.\n",
+      "encoded_instructions": "Archive the local report.\n",
+      "encoded_parameters": [],
+      "query_parameters": {},
+      "acp_decode": {
+        "accepted": true,
+        "instructions": "Archive the local report.\n"
+      }
+    },
+    {
+      "case": "review_split",
+      "cli_exit_codes": {
+        "validate": 0,
+        "render": 0,
+        "deeplink": 0
+      },
+      "render_instructions": "Send the draft to Ada.\n",
+      "encoded_instructions": "Send the draft to .\n",
+      "encoded_parameters": [
+        {
+          "key": "auditor",
+          "input_type": "string",
+          "requirement": "required",
+          "description": "Synthetic auditor label"
+        }
+      ],
+      "query_parameters": {
+        "auditor": [
+          "Ada"
+        ]
+      },
+      "acp_decode": {
+        "accepted": false,
+        "error_code": -32602,
+        "diagnostic": "recipe: \nUnnecessary parameter definitions: auditor."
+      }
+    },
+    {
+      "case": "plain_review",
+      "cli_exit_codes": {
+        "validate": 0,
+        "render": 0,
+        "deeplink": 0
+      },
+      "render_instructions": "Send the draft to Ada.\n",
+      "encoded_instructions": "Send the draft to {{ auditor }}.\n",
+      "encoded_parameters": [
+        {
+          "key": "auditor",
+          "input_type": "string",
+          "requirement": "required",
+          "description": "Synthetic auditor label"
+        }
+      ],
+      "query_parameters": {
+        "auditor": [
+          "Ada"
+        ]
+      },
+      "acp_decode": {
+        "accepted": true,
+        "instructions": "Send the draft to {{ auditor }}.\n"
+      }
+    }
+  ],
+  "second_input_render_controls": {
+    "child_kept": "Archive the local report.\n",
+    "review_split": "Send the draft to Bob.\n"
+  },
+  "plain_deeplink_config_independent_of_query_value": true,
+  "acp_process_exit": {
+    "returncode": 0,
+    "stderr": ""
+  },
+  "checks_passed": 72
+}

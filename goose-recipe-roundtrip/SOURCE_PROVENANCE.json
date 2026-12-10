@@ -1,0 +1,101 @@
+{
+  "checked_date_utc": "2026-12-10",
+  "upstream_repository": "https://github.com/aaif-goose/goose",
+  "upstream_license": "Apache-2.0",
+  "upstream_license_url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/LICENSE",
+  "binary": {
+    "url": "https://github.com/aaif-goose/goose/releases/download/v1.61.1/goose-aarch64-apple-darwin.tar.bz2",
+    "archive_sha256": "1da551c55be746369e4af58bc6eb5e9dd67fb5ce682cb8683246e0c7dda1d0dc",
+    "binary_sha256": "87dce2da28a0bfc5f3bba51c41469c57d2cecddc1f61da4b924ed7fceb281732",
+    "release": "v1.61.1",
+    "archive_bytes": 52080709
+  },
+  "source": {
+    "tag": "v1.61.1",
+    "commit": "66a0e6ce7c1cbe7da735779adcbf2035144f2906",
+    "files": [
+      {
+        "path": "crates/goose-cli/src/recipes/recipe.rs",
+        "sha256": "24b026fc244a6ffb776478170e583081a22480ed97d3f31f3b14918f59b42c70",
+        "git_blob": "943025ed35b5d61be9a479a3dc1ab1b87ecb7156",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose-cli/src/recipes/recipe.rs"
+      },
+      {
+        "path": "crates/goose/src/recipe_deeplink.rs",
+        "sha256": "5924c18aa41e067a045271cbdf1c52b71f9479b02a3fcc245289d163b98fad76",
+        "git_blob": "fc6779beb8ea8d0f7ff81c758fba89d4da9f3be0",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose/src/recipe_deeplink.rs"
+      },
+      {
+        "path": "crates/goose/src/acp/server.rs",
+        "sha256": "6dbebd3f1e7f4c8637a93d968232e2ac7fdb8fbc34785afda4b505880c160055",
+        "git_blob": "8f630cbeaeb15b19460b3b284688f29bb569ef59",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose/src/acp/server.rs"
+      },
+      {
+        "path": "crates/goose/src/recipe/validate_recipe.rs",
+        "sha256": "4b725ed38de6f9d1063b4871faead5df06331bb07b508cdf747105be406558c1",
+        "git_blob": "cf885a150815e494ea44e98fa323bb34e24df95b",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose/src/recipe/validate_recipe.rs"
+      },
+      {
+        "path": "crates/goose/src/recipe/template_recipe.rs",
+        "sha256": "9036da5bd839707870f0de623426170a699608054898490d0e691310d0f1b542",
+        "git_blob": "23087ab58c5b52d913ef1ae413b5862de393c8ba",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose/src/recipe/template_recipe.rs"
+      },
+      {
+        "path": "crates/goose-cli/src/commands/recipe.rs",
+        "sha256": "e06c006eb8adfa21e4a83233380baabb2cdfa5a0203f19fe82f26a64897fba3b",
+        "git_blob": "6ff112fd598ab227505da5c88cd5338a428580bd",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose-cli/src/commands/recipe.rs"
+      },
+      {
+        "path": "crates/goose/src/acp/server/recipe/mod.rs",
+        "sha256": "1af369054298e4f3a3d37ceaece9507e87f938797ec88c0c726b84c616fc0d58",
+        "git_blob": "7c7c43790f001e9f97a5cf85c8f62cef0cfd9110",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose/src/acp/server/recipe/mod.rs"
+      },
+      {
+        "path": "crates/goose-acp-types/src/custom_requests/recipe.rs",
+        "sha256": "d4bbb86834e876d3eee6f2bc880610091f8b86ecc0e5c936605f3ba7b1c94dd8",
+        "git_blob": "cba2b2daf5c6cf1975c36d51bb34a87c0b1fa402",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose-acp-types/src/custom_requests/recipe.rs"
+      },
+      {
+        "path": "crates/goose-cli/src/main.rs",
+        "sha256": "301d1ff4503b12c3e6cc79a3a8c0a4e0e2b195c238f4f50e88cb00520055a284",
+        "git_blob": "63ccf64f2a0eba3ec3f61f9ed1c9e552b54fe4a9",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose-cli/src/main.rs"
+      },
+      {
+        "path": "crates/goose-cli/src/cli.rs",
+        "sha256": "284d42dbb3a22ea77de6a52eed526e9dab58c82ff9331803080232c91ffe5c5a",
+        "git_blob": "9b2c921826076e25acd66051e6a034004167ddab",
+        "matches_tag_tree": true,
+        "url": "https://github.com/aaif-goose/goose/blob/66a0e6ce7c1cbe7da735779adcbf2035144f2906/crates/goose-cli/src/cli.rs"
+      }
+    ]
+  },
+  "test_dependencies": {
+    "Python": "3.12.13",
+    "PyYAML": "6.0.3"
+  },
+  "question": "https://github.com/aaif-goose/goose/discussions/13957",
+  "prior_explanation": "https://github.com/aaif-goose/goose/discussions/13957#discussioncomment-20058177",
+  "credit": "The source/harness explanation and workaround shapes precede this fixture. This fixture adds actual official release CLI and stdio ACP decoder runs; it does not claim a new discovery.",
+  "latest_release_observed": "v1.62.0",
+  "latest_release_tested": false,
+  "synthetic_inputs": true,
+  "desktop_ui_tested": false,
+  "model_or_provider_integration_tested": false
+}

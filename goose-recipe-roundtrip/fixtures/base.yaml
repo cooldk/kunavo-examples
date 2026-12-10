@@ -1,0 +1,12 @@
+version: 1.0.0
+title: Synthetic release note
+description: Offline template and serialization fixture; no tasks execute.
+instructions: |
+  {% block section %}Send the draft to {{ auditor }}.{% endblock %}
+# {% block declarations %}
+parameters:
+- key: auditor
+  input_type: string
+  requirement: required
+  description: Synthetic auditor label
+# {% endblock %}

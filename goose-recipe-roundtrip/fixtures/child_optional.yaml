@@ -1,0 +1,10 @@
+{% extends "base.yaml" %}
+{% block section %}Archive the local report.{% endblock %}
+{% block declarations %}
+parameters:
+- key: auditor
+  input_type: string
+  requirement: optional
+  default: ""
+  description: Declared because the parent source references it
+{% endblock %}

@@ -1,0 +1,6 @@
+version: 1.0.0
+title: Synthetic release note
+description: Offline template and serialization fixture; no tasks execute.
+instructions: |
+  {% block section %}Archive the local report.{% endblock %}
+# {% block declarations %}{% endblock %}

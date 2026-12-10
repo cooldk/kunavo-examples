@@ -1,0 +1,3 @@
+{% extends "base.yaml" %}
+{% block section %}Archive the local report.{% endblock %}
+{% block declarations %}{% endblock %}
