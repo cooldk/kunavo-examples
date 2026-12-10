@@ -1,0 +1,139 @@
+{
+  "apscheduler_version": "3.11.3",
+  "tzdata_version": "2026.6",
+  "timezone_source": "explicit tzdata wheel TZif files via ZoneInfo.from_file; no OS database",
+  "native_scope": "CronTrigger.get_next_fire_time candidates only; no jobs executed",
+  "application_control": "synthetic key sets and JSON ISO roundtrip, not a job-store serializer",
+  "network_boundary": "Python audit hook rejects connect/getaddrinfo/bind; not an OS sandbox",
+  "network_events": [],
+  "cases": [
+    {
+      "name": "utc_baseline",
+      "zone": "UTC",
+      "cron": "*/30 * * * *",
+      "first_now": "2026-12-11T00:00:00+00:00",
+      "candidate_count": 4,
+      "candidates": [
+        {
+          "local": "2026-12-11T00:00:00+00:00",
+          "fold": 0,
+          "utc": "2026-12-11T00:00:00+00:00"
+        },
+        {
+          "local": "2026-12-11T00:30:00+00:00",
+          "fold": 0,
+          "utc": "2026-12-11T00:30:00+00:00"
+        },
+        {
+          "local": "2026-12-11T01:00:00+00:00",
+          "fold": 0,
+          "utc": "2026-12-11T01:00:00+00:00"
+        },
+        {
+          "local": "2026-12-11T01:30:00+00:00",
+          "fold": 0,
+          "utc": "2026-12-11T01:30:00+00:00"
+        }
+      ],
+      "unique_key_counts": {
+        "wall_label": 4,
+        "native_datetime": 4,
+        "offset_iso": 4,
+        "parsed_offset_datetime": 4,
+        "utc": 4
+      },
+      "pair_control": null
+    },
+    {
+      "name": "new_york_fold",
+      "zone": "America/New_York",
+      "cron": "*/30 1 * * *",
+      "first_now": "2026-11-01T04:59:00+00:00",
+      "candidate_count": 4,
+      "candidates": [
+        {
+          "local": "2026-11-01T01:00:00-04:00",
+          "fold": 0,
+          "utc": "2026-11-01T05:00:00+00:00"
+        },
+        {
+          "local": "2026-11-01T01:30:00-04:00",
+          "fold": 0,
+          "utc": "2026-11-01T05:30:00+00:00"
+        },
+        {
+          "local": "2026-11-01T01:00:00-05:00",
+          "fold": 1,
+          "utc": "2026-11-01T06:00:00+00:00"
+        },
+        {
+          "local": "2026-11-01T01:30:00-05:00",
+          "fold": 1,
+          "utc": "2026-11-01T06:30:00+00:00"
+        }
+      ],
+      "unique_key_counts": {
+        "wall_label": 2,
+        "native_datetime": 2,
+        "offset_iso": 4,
+        "parsed_offset_datetime": 4,
+        "utc": 4
+      },
+      "pair_control": {
+        "indices": [
+          0,
+          2
+        ],
+        "native_datetime_equal": true,
+        "utc_instant_equal": false,
+        "parsed_offset_datetime_equal": false
+      }
+    },
+    {
+      "name": "lord_howe_gap",
+      "zone": "Australia/Lord_Howe",
+      "cron": "*/5 2 * * *",
+      "first_now": "2021-10-02T15:20:00+00:00",
+      "candidate_count": 4,
+      "candidates": [
+        {
+          "local": "2021-10-03T02:00:00+10:30",
+          "fold": 0,
+          "utc": "2021-10-02T15:30:00+00:00"
+        },
+        {
+          "local": "2021-10-03T02:30:00+11:00",
+          "fold": 0,
+          "utc": "2021-10-02T15:30:00+00:00"
+        },
+        {
+          "local": "2021-10-03T02:35:00+11:00",
+          "fold": 0,
+          "utc": "2021-10-02T15:35:00+00:00"
+        },
+        {
+          "local": "2021-10-03T02:40:00+11:00",
+          "fold": 0,
+          "utc": "2021-10-02T15:40:00+00:00"
+        }
+      ],
+      "unique_key_counts": {
+        "wall_label": 4,
+        "native_datetime": 4,
+        "offset_iso": 4,
+        "parsed_offset_datetime": 3,
+        "utc": 3
+      },
+      "pair_control": {
+        "indices": [
+          0,
+          1
+        ],
+        "native_datetime_equal": false,
+        "utc_instant_equal": true,
+        "parsed_offset_datetime_equal": true
+      }
+    }
+  ],
+  "checks_passed": 32
+}

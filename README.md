@@ -114,6 +114,8 @@ If you share Kunavo examples with another developer, you can get your own referr
 
 - [Taskiq result waiters](taskiq-result-waiters/): four native in-memory controls distinguishing waiter failures from task outcomes; 37 offline checks.
 
+- [APScheduler candidate keys](apscheduler-instant-keys/): native CronTrigger candidates across daylight-saving transitions, with JSON roundtrip controls and 32 offline checks.
+
 ## License
 
 The code and documentation in this repository are MIT-licensed. This does not make the hosted Kunavo service or model weights open source.

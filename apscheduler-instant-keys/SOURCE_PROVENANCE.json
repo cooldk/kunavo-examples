@@ -1,0 +1,58 @@
+{
+  "packages": [
+    {
+      "package": "APScheduler",
+      "version": "3.11.3",
+      "official_wheel": {
+        "url": "https://files.pythonhosted.org/packages/42/c9/8638db32514dbb9157b3d82680c6faea89283523edf9ed2415ea3884f2ae/apscheduler-3.11.3-py3-none-any.whl",
+        "sha256": "bbeb2ec02d23d3c06a6c07ed7f0f3939ada6680eb121fae809a69bb42c537a30"
+      },
+      "verified_files": [
+        {
+          "path": "apscheduler/triggers/cron/__init__.py",
+          "sha256": "d45d8fb6987ab66b2a9d69498a4589c7d2d2667a3647c41c1b9f7a8ebd6b31f5",
+          "wheel_matches_installed": true
+        },
+        {
+          "path": "apscheduler/util.py",
+          "sha256": "f97dea0b2f5da9d6ffcbbc18ebfa7c00dcf6f6a45c03fffeeb42ac4bb6813c9a",
+          "wheel_matches_installed": true
+        }
+      ]
+    },
+    {
+      "package": "tzdata",
+      "version": "2026.6",
+      "official_wheel": {
+        "url": "https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+      },
+      "verified_files": [
+        {
+          "path": "tzdata/zoneinfo/UTC",
+          "sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93",
+          "wheel_matches_installed": true
+        },
+        {
+          "path": "tzdata/zoneinfo/America/New_York",
+          "sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9",
+          "wheel_matches_installed": true
+        },
+        {
+          "path": "tzdata/zoneinfo/Australia/Lord_Howe",
+          "sha256": "f368bd25659c0293d02bb79ec7dac7d5b73a92dffafce14b4dd2ffb8ba11aada",
+          "wheel_matches_installed": true
+        }
+      ]
+    }
+  ],
+  "tested_platform": "macOS arm64 / Python 3.12.13",
+  "upstream_sources": [
+    "https://github.com/agronholm/apscheduler/issues/1200",
+    "https://github.com/agronholm/apscheduler/issues/1199",
+    "https://docs.python.org/3.12/library/datetime.html#datetime.datetime.fold",
+    "https://apscheduler.readthedocs.io/en/3.x/modules/triggers/cron.html#daylight-saving-time-behavior"
+  ],
+  "credit": "The Lord Howe duplicate-instant behavior is already reported with a complete reproduction in #1200; #1199 describes related gap/fold behavior. This artifact adds key-set and JSON-roundtrip controls, not a newly discovered trigger bug.",
+  "scope": "Pure native CronTrigger calculation. No scheduler, executed jobs, job store or repair algorithm tested."
+}
