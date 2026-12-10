@@ -112,6 +112,8 @@ If you share Kunavo examples with another developer, you can get your own referr
 
 - [`fsspec-jsonl-transactions/`](fsspec-jsonl-transactions/) compares real local append and full-snapshot transaction visibility, aborts and later writes using six synthetic JSONL cases and 44 checks; no service or credentials.
 
+- [Taskiq result waiters](taskiq-result-waiters/): four native in-memory controls distinguishing waiter failures from task outcomes; 37 offline checks.
+
 ## License
 
 The code and documentation in this repository are MIT-licensed. This does not make the hosted Kunavo service or model weights open source.

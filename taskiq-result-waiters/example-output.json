@@ -1,0 +1,119 @@
+{
+  "taskiq_version": "0.13.0",
+  "native_execution": "InMemoryBroker -> Receiver -> registered async task -> InmemoryResultBackend",
+  "fault_injection": "one readiness-read or result-read OSError in backend subclass; no external backend",
+  "synthetic_inputs": [
+    3,
+    5
+  ],
+  "network_boundary": "Python audit hook rejects connect/getaddrinfo/bind; not an OS sandbox",
+  "network_events": [],
+  "cases": [
+    {
+      "case": "timeout",
+      "first_waiter_exception": {
+        "type": "TaskiqResultTimeoutError",
+        "cause_type": null
+      },
+      "before_recovery": {
+        "execution_trace": [
+          "started"
+        ],
+        "release_open": false,
+        "native_is_ready": false
+      },
+      "sibling_waiter_pending_after_short_timeout": true,
+      "same_handle_reused": true,
+      "producer_execution_trace": [
+        "started",
+        "finished"
+      ],
+      "stored_result": {
+        "is_err": false,
+        "return_value": 8,
+        "raise_for_error_exception": null
+      }
+    },
+    {
+      "case": "poll_error",
+      "first_waiter_exception": {
+        "type": "ResultIsReadyError",
+        "cause_type": "OSError"
+      },
+      "before_recovery": {
+        "execution_trace": [
+          "started"
+        ],
+        "release_open": false,
+        "native_is_ready": false
+      },
+      "sibling_waiter_pending_after_short_timeout": null,
+      "same_handle_reused": true,
+      "producer_execution_trace": [
+        "started",
+        "finished"
+      ],
+      "stored_result": {
+        "is_err": false,
+        "return_value": 8,
+        "raise_for_error_exception": null
+      }
+    },
+    {
+      "case": "get_error",
+      "first_waiter_exception": {
+        "type": "ResultGetError",
+        "cause_type": "OSError"
+      },
+      "before_recovery": {
+        "execution_trace": [
+          "started",
+          "finished"
+        ],
+        "release_open": true,
+        "native_is_ready": true
+      },
+      "sibling_waiter_pending_after_short_timeout": null,
+      "same_handle_reused": true,
+      "producer_execution_trace": [
+        "started",
+        "finished"
+      ],
+      "stored_result": {
+        "is_err": false,
+        "return_value": 8,
+        "raise_for_error_exception": null
+      }
+    },
+    {
+      "case": "task_error",
+      "first_waiter_exception": null,
+      "before_recovery": {
+        "execution_trace": [
+          "started",
+          "raised"
+        ],
+        "release_open": true,
+        "native_is_ready": true
+      },
+      "sibling_waiter_pending_after_short_timeout": null,
+      "same_handle_reused": true,
+      "producer_execution_trace": [
+        "started",
+        "raised"
+      ],
+      "stored_result": {
+        "is_err": true,
+        "return_value": null,
+        "raise_for_error_exception": "ValueError"
+      }
+    }
+  ],
+  "captured_native_error_logs": [
+    {
+      "level": "ERROR",
+      "exception_type": "ValueError"
+    }
+  ],
+  "checks_passed": 37
+}
