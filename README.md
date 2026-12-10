@@ -110,6 +110,8 @@ One key and one bill instead of an account per provider; routing and failover ac
 
 If you share Kunavo examples with another developer, you can get your own referral link from the [official referral program](https://kunavo.com/referrals?utm_source=github&utm_medium=referral&utm_campaign=developer_examples_20261130). The page gives the qualifying first top-up, reward period and settlement terms. Rewards are Kunavo wallet credit. This repository link does not assign anyone a personal referral code.
 
+- [`fsspec-jsonl-transactions/`](fsspec-jsonl-transactions/) compares real local append and full-snapshot transaction visibility, aborts and later writes using six synthetic JSONL cases and 44 checks; no service or credentials.
+
 ## License
 
 The code and documentation in this repository are MIT-licensed. This does not make the hosted Kunavo service or model weights open source.

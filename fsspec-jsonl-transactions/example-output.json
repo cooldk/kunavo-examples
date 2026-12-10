@@ -1,0 +1,242 @@
+{
+  "fsspec_version": "2026.9.0",
+  "backend": "LocalFileSystem (file)",
+  "synthetic_records": true,
+  "writer_count_per_case": 1,
+  "network_boundary": "Python audit hook rejects connect/getaddrinfo/bind; not an OS sandbox",
+  "network_events": [],
+  "cases": [
+    {
+      "case": "ab_commit_complete",
+      "mode": "ab",
+      "producer_abort": false,
+      "incomplete_new_record": false,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 84,
+        "sha256": "ad9d563925b31fd72e56797f9ffa7b7bb4c90fcfa59c71cadcd4ef12a7bdc7b5",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-new\",\"tokens\":5}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old",
+          "synthetic-new"
+        ]
+      },
+      "after_transaction_exit": {
+        "bytes": 84,
+        "sha256": "ad9d563925b31fd72e56797f9ffa7b7bb4c90fcfa59c71cadcd4ef12a7bdc7b5",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-new\",\"tokens\":5}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old",
+          "synthetic-new"
+        ]
+      },
+      "exception": {
+        "type": "AttributeError",
+        "message": "'_io.BufferedWriter' object has no attribute 'temp'",
+        "context_type": null
+      },
+      "subsequent_ordinary_write_visible": true
+    },
+    {
+      "case": "ab_abort_complete",
+      "mode": "ab",
+      "producer_abort": true,
+      "incomplete_new_record": false,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 84,
+        "sha256": "ad9d563925b31fd72e56797f9ffa7b7bb4c90fcfa59c71cadcd4ef12a7bdc7b5",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-new\",\"tokens\":5}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old",
+          "synthetic-new"
+        ]
+      },
+      "after_transaction_exit": {
+        "bytes": 84,
+        "sha256": "ad9d563925b31fd72e56797f9ffa7b7bb4c90fcfa59c71cadcd4ef12a7bdc7b5",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-new\",\"tokens\":5}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old",
+          "synthetic-new"
+        ]
+      },
+      "exception": {
+        "type": "AttributeError",
+        "message": "'_io.BufferedWriter' object has no attribute 'temp'",
+        "context_type": "SyntheticAbort"
+      },
+      "subsequent_ordinary_write_visible": true
+    },
+    {
+      "case": "wb_commit_complete",
+      "mode": "wb",
+      "producer_abort": false,
+      "incomplete_new_record": false,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "after_transaction_exit": {
+        "bytes": 84,
+        "sha256": "ad9d563925b31fd72e56797f9ffa7b7bb4c90fcfa59c71cadcd4ef12a7bdc7b5",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-new\",\"tokens\":5}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old",
+          "synthetic-new"
+        ]
+      },
+      "exception": null,
+      "subsequent_ordinary_write_visible": true
+    },
+    {
+      "case": "wb_abort_complete",
+      "mode": "wb",
+      "producer_abort": true,
+      "incomplete_new_record": false,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "after_transaction_exit": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "exception": {
+        "type": "SyntheticAbort",
+        "message": "synthetic producer stopped",
+        "context_type": null
+      },
+      "subsequent_ordinary_write_visible": true
+    },
+    {
+      "case": "ab_abort_partial",
+      "mode": "ab",
+      "producer_abort": true,
+      "incomplete_new_record": true,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 75,
+        "sha256": "736c8b5e8877ecdca7a08783386283080bf5651b31ee0534b00f86a8ed077c16",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-partial\"",
+        "valid_jsonl": false,
+        "request_ids": null
+      },
+      "after_transaction_exit": {
+        "bytes": 75,
+        "sha256": "736c8b5e8877ecdca7a08783386283080bf5651b31ee0534b00f86a8ed077c16",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n{\"request_id\":\"synthetic-partial\"",
+        "valid_jsonl": false,
+        "request_ids": null
+      },
+      "exception": {
+        "type": "AttributeError",
+        "message": "'_io.BufferedWriter' object has no attribute 'temp'",
+        "context_type": "SyntheticAbort"
+      },
+      "subsequent_ordinary_write_visible": true
+    },
+    {
+      "case": "wb_abort_partial",
+      "mode": "wb",
+      "producer_abort": true,
+      "incomplete_new_record": true,
+      "before": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "before_transaction_exit": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "after_transaction_exit": {
+        "bytes": 42,
+        "sha256": "5794c59a2d87f6a3a842f849e2a4173c25454df9bd80e1e650c1c19bdd41ae14",
+        "text": "{\"request_id\":\"synthetic-old\",\"tokens\":3}\n",
+        "valid_jsonl": true,
+        "request_ids": [
+          "synthetic-old"
+        ]
+      },
+      "exception": {
+        "type": "SyntheticAbort",
+        "message": "synthetic producer stopped",
+        "context_type": null
+      },
+      "subsequent_ordinary_write_visible": true
+    }
+  ],
+  "checks_passed": 44
+}

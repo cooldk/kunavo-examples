@@ -1,0 +1,29 @@
+{
+  "package": "fsspec",
+  "version": "2026.9.0",
+  "official_wheel": {
+    "url": "https://files.pythonhosted.org/packages/6c/c0/a98505f18594f1bce828bb159cec0fcf9860562f1a2c85913409fc8f3d9e/fsspec-2026.9.0-py3-none-any.whl",
+    "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+  },
+  "source_files": [
+    {
+      "path": "fsspec/transaction.py",
+      "sha256": "6d2d724103c48079511104818f0fb50eb76a627dbb31d72d900e7913bf27b7db",
+      "wheel_matches_installed": true
+    },
+    {
+      "path": "fsspec/implementations/local.py",
+      "sha256": "a6f34906b3f1f4b517ea1d1e5be48017f0d4d1da3a4ecb407e7da42c05560bf6",
+      "wheel_matches_installed": true
+    },
+    {
+      "path": "fsspec/spec.py",
+      "sha256": "add54e74430d1167f8f9f5ac5349bebe811234f5055899dda3b4ac1c5b98603b",
+      "wheel_matches_installed": true
+    }
+  ],
+  "upstream_issue": "https://github.com/fsspec/filesystem_spec/issues/2471",
+  "credit": "Append visibility and completion failure are already reported in #2471. This fixture adds complete/partial JSONL and wb snapshot controls plus an ordinary follow-up write observation.",
+  "tested_platform": "macOS arm64 / Python 3.12.13",
+  "scope": "One writer, one temporary local file per case. No other filesystem or cloud backend tested."
+}
