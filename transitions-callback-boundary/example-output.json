@@ -1,0 +1,194 @@
+{
+  "transitions": "0.9.3",
+  "scope": "Five synchronous Machine fixtures; local list mutations, no task submission or network.",
+  "cases": [
+    {
+      "fail_at": null,
+      "callback_trace": [
+        {
+          "callback": "before",
+          "state": "ready"
+        },
+        {
+          "callback": "on_exit",
+          "state": "ready"
+        },
+        {
+          "callback": "on_enter",
+          "state": "submitted"
+        },
+        {
+          "callback": "after",
+          "state": "submitted"
+        }
+      ],
+      "model_state": "submitted",
+      "synthetic_mutations_retained": [
+        "before",
+        "on_exit",
+        "on_enter",
+        "after"
+      ],
+      "trigger_return": true,
+      "trigger_exception": null,
+      "finalize_event": {
+        "model_state": "submitted",
+        "event_state": "submitted",
+        "error_type": null,
+        "result": true
+      }
+    },
+    {
+      "fail_at": "before",
+      "callback_trace": [
+        {
+          "callback": "before",
+          "state": "ready"
+        }
+      ],
+      "model_state": "ready",
+      "synthetic_mutations_retained": [
+        "before"
+      ],
+      "trigger_return": null,
+      "trigger_exception": "FixtureFailure",
+      "finalize_event": {
+        "model_state": "ready",
+        "event_state": "ready",
+        "error_type": "FixtureFailure",
+        "result": false
+      }
+    },
+    {
+      "fail_at": "on_exit",
+      "callback_trace": [
+        {
+          "callback": "before",
+          "state": "ready"
+        },
+        {
+          "callback": "on_exit",
+          "state": "ready"
+        }
+      ],
+      "model_state": "ready",
+      "synthetic_mutations_retained": [
+        "before",
+        "on_exit"
+      ],
+      "trigger_return": null,
+      "trigger_exception": "FixtureFailure",
+      "finalize_event": {
+        "model_state": "ready",
+        "event_state": "ready",
+        "error_type": "FixtureFailure",
+        "result": false
+      }
+    },
+    {
+      "fail_at": "on_enter",
+      "callback_trace": [
+        {
+          "callback": "before",
+          "state": "ready"
+        },
+        {
+          "callback": "on_exit",
+          "state": "ready"
+        },
+        {
+          "callback": "on_enter",
+          "state": "submitted"
+        }
+      ],
+      "model_state": "submitted",
+      "synthetic_mutations_retained": [
+        "before",
+        "on_exit",
+        "on_enter"
+      ],
+      "trigger_return": null,
+      "trigger_exception": "FixtureFailure",
+      "finalize_event": {
+        "model_state": "submitted",
+        "event_state": "submitted",
+        "error_type": "FixtureFailure",
+        "result": false
+      }
+    },
+    {
+      "fail_at": "after",
+      "callback_trace": [
+        {
+          "callback": "before",
+          "state": "ready"
+        },
+        {
+          "callback": "on_exit",
+          "state": "ready"
+        },
+        {
+          "callback": "on_enter",
+          "state": "submitted"
+        },
+        {
+          "callback": "after",
+          "state": "submitted"
+        }
+      ],
+      "model_state": "submitted",
+      "synthetic_mutations_retained": [
+        "before",
+        "on_exit",
+        "on_enter",
+        "after"
+      ],
+      "trigger_return": null,
+      "trigger_exception": "FixtureFailure",
+      "finalize_event": {
+        "model_state": "submitted",
+        "event_state": "submitted",
+        "error_type": "FixtureFailure",
+        "result": false
+      }
+    }
+  ],
+  "checks_passed": 35,
+  "checks": [
+    "success: callback sequence stops at failure",
+    "success: native final state matches phase boundary",
+    "success: synthetic callback mutations were not rolled back",
+    "success: finalizer ran once",
+    "success: finalizer observed current model state",
+    "success: finalizer observed the same failure type",
+    "success: outward return/exception is explicit",
+    "before: callback sequence stops at failure",
+    "before: native final state matches phase boundary",
+    "before: synthetic callback mutations were not rolled back",
+    "before: finalizer ran once",
+    "before: finalizer observed current model state",
+    "before: finalizer observed the same failure type",
+    "before: outward return/exception is explicit",
+    "on_exit: callback sequence stops at failure",
+    "on_exit: native final state matches phase boundary",
+    "on_exit: synthetic callback mutations were not rolled back",
+    "on_exit: finalizer ran once",
+    "on_exit: finalizer observed current model state",
+    "on_exit: finalizer observed the same failure type",
+    "on_exit: outward return/exception is explicit",
+    "on_enter: callback sequence stops at failure",
+    "on_enter: native final state matches phase boundary",
+    "on_enter: synthetic callback mutations were not rolled back",
+    "on_enter: finalizer ran once",
+    "on_enter: finalizer observed current model state",
+    "on_enter: finalizer observed the same failure type",
+    "on_enter: outward return/exception is explicit",
+    "after: callback sequence stops at failure",
+    "after: native final state matches phase boundary",
+    "after: synthetic callback mutations were not rolled back",
+    "after: finalizer ran once",
+    "after: finalizer observed current model state",
+    "after: finalizer observed the same failure type",
+    "after: outward return/exception is explicit"
+  ]
+}

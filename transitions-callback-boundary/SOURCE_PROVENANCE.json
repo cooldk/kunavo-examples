@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-11T03:31:21.020118+00:00",
+  "package": "transitions",
+  "version": "0.9.3",
+  "source_metadata": "https://pypi.org/pypi/transitions/0.9.3/json",
+  "archive_url": "https://files.pythonhosted.org/packages/f4/05/fea3020e90aa378941ff10de8860fb3b1288313c27efd10fa0c476498f7e/transitions-0.9.3-py2.py3-none-any.whl",
+  "archive_sha256": "02463248f2b668d86f66636b1e3c9e8de84d93e22915247f4e1aa9ee1cae28aa",
+  "archive_matches_published_sha256": true,
+  "installed_sources": [
+    {
+      "path": "transitions/core.py",
+      "sha256": "49dd335f3486a2e685d87cf3c596315198f067fc4867111896de80fedcf30b27",
+      "installed_matches_archive": true
+    }
+  ],
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "boundary": "Verification covers the downloaded official package archive and selected installed sources, not production integration."
+}
