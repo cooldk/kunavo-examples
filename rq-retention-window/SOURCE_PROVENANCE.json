@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-12-11",
+  "rq_version": "3.1.0",
+  "wheel_url": "https://files.pythonhosted.org/packages/ee/b6/6c57a946100c58bfb66cae45de0b3591ba1f453706f09fbca7decdf0ce53/rq-3.1.0-py3-none-any.whl",
+  "wheel_sha256": "ba5c2411ea868d9c080207a89d6cd85f4d7a1e1daaf5e2941777a48c8df92a8c",
+  "installed_sources_match_wheel": true,
+  "selected_source_sha256": {
+    "rq/queue.py": "2a72a1a0ba31b2bb0db864905c57364417ec60d9712c12b2c0f3be8287d37960",
+    "rq/job.py": "0989871a5291eea575ae0e9948335aa3dbc82c68d570271a19d4115f25e7df03",
+    "rq/worker/base.py": "cd352798f7a9006a1ed22b308c592f0edc156fbc4ac1bf6edcf2b27ca3d86317",
+    "rq/worker/worker_classes.py": "2438f8425039fb82c2de624542a36b7b956ba775a944e3fdd0d5c8cc00c431db"
+  },
+  "redis_source_url": "https://download.redis.io/releases/redis-7.2.10.tar.gz",
+  "redis_tarball_sha256": "e576ad54bc53770649c556933ecd555b975e3dac422e46356102436a437b43c7",
+  "redis_build": "local source build; make redis-server BUILD_TLS=no MALLOC=libc; no installation; private child only",
+  "disclosure": "Our independent fixture code; package sources are not copied into this artifact."
+}
