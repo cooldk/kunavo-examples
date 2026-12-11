@@ -1,0 +1,95 @@
+{
+  "node": "v26.3.0",
+  "undici": "8.14.1",
+  "scope": "Five synthetic HTTP/1.1 loopback responses; no external API or real task.",
+  "cases": [
+    {
+      "case": "complete",
+      "status_code": 200,
+      "headers_received": true,
+      "body_complete": true,
+      "received_bytes": 46,
+      "parseable_received_prefix": true,
+      "complete_json_valid": true,
+      "expected_shape": true,
+      "accepted": true,
+      "body_error_code": null
+    },
+    {
+      "case": "truncated",
+      "status_code": 200,
+      "headers_received": true,
+      "body_complete": false,
+      "received_bytes": 46,
+      "parseable_received_prefix": true,
+      "complete_json_valid": false,
+      "expected_shape": false,
+      "accepted": false,
+      "body_error_code": "UND_ERR_SOCKET"
+    },
+    {
+      "case": "invalid-json",
+      "status_code": 200,
+      "headers_received": true,
+      "body_complete": true,
+      "received_bytes": 34,
+      "parseable_received_prefix": false,
+      "complete_json_valid": false,
+      "expected_shape": false,
+      "accepted": false,
+      "body_error_code": null
+    },
+    {
+      "case": "http-error",
+      "status_code": 503,
+      "headers_received": true,
+      "body_complete": true,
+      "received_bytes": 46,
+      "parseable_received_prefix": true,
+      "complete_json_valid": true,
+      "expected_shape": true,
+      "accepted": false,
+      "body_error_code": null
+    },
+    {
+      "case": "body-timeout",
+      "status_code": 200,
+      "headers_received": true,
+      "body_complete": false,
+      "received_bytes": 0,
+      "parseable_received_prefix": false,
+      "complete_json_valid": false,
+      "expected_shape": false,
+      "accepted": false,
+      "body_error_code": "UND_ERR_BODY_TIMEOUT"
+    }
+  ],
+  "requests": {
+    "/complete": 1,
+    "/truncated": 1,
+    "/invalid-json": 1,
+    "/http-error": 1,
+    "/body-timeout": 1
+  },
+  "checks_passed": 18,
+  "checks": [
+    "server bound to loopback",
+    "complete control accepted",
+    "complete control has all expected bytes",
+    "truncated response exposed status 200",
+    "truncated body contains a parseable JSON prefix",
+    "truncated body did not complete",
+    "parseable truncated prefix is not accepted",
+    "invalid JSON body completed transport",
+    "invalid JSON is not accepted",
+    "HTTP error has complete valid JSON",
+    "HTTP error is not accepted",
+    "body timeout occurred after status 200",
+    "native body timeout code observed",
+    "body timeout is not accepted",
+    "no scenario retried its request",
+    "only the successful complete result accepted",
+    "server stopped",
+    "no fixture timers remain"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-12-11",
+  "undici_version": "8.14.1",
+  "tarball_url": "https://registry.npmjs.org/undici/-/undici-8.14.1.tgz",
+  "integrity": "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==",
+  "installed_sources_match_tarball": true,
+  "selected_source_sha256": {
+    "lib/api/api-request.js": "497e38cd6469964e8dda9cf4777b38a215ea3ba566ae7a6129a0de091478daab",
+    "lib/api/readable.js": "214649ccb81746cd5a2e75f589039f71cbeaf331b87cdf2586203dce1ca48af8",
+    "lib/core/errors.js": "79c537740ceec5c546311657a4443c2b52068eb4d5d069dcfa9bb03cccb0b7ee"
+  },
+  "disclosure": "Independent fixture code; native sources are installed from npm, not vendored."
+}

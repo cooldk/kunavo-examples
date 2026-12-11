@@ -1,0 +1,17 @@
+{
+  "name": "kunavo-undici-response-evidence",
+  "version": "1.0.0",
+  "description": "Five native localhost response-body evidence cases",
+  "scripts": {
+    "test": "node probe.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "undici": "8.14.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
