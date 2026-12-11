@@ -1,0 +1,85 @@
+{
+  "beartype": "0.23.1",
+  "scope": "Synthetic Decimal stream; no prices, API payloads, customer data or network.",
+  "factory_only": {
+    "values_yielded": 8,
+    "generator_closed": true,
+    "yielded_value_validation_observed": false
+  },
+  "per_item": [
+    {
+      "case": "known_zero",
+      "classification": "known",
+      "error_type": null
+    },
+    {
+      "case": "known_positive",
+      "classification": "known",
+      "error_type": null
+    },
+    {
+      "case": "unknown",
+      "classification": "unknown",
+      "error_type": null
+    },
+    {
+      "case": "nan",
+      "classification": "rejected",
+      "error_type": "BeartypeCallHintParamViolation"
+    },
+    {
+      "case": "infinite",
+      "classification": "rejected",
+      "error_type": "BeartypeCallHintParamViolation"
+    },
+    {
+      "case": "negative",
+      "classification": "rejected",
+      "error_type": "BeartypeCallHintParamViolation"
+    },
+    {
+      "case": "boolean",
+      "classification": "rejected",
+      "error_type": "BeartypeCallHintParamViolation"
+    },
+    {
+      "case": "numeric_string",
+      "classification": "rejected",
+      "error_type": "BeartypeCallHintParamViolation"
+    }
+  ],
+  "coverage": {
+    "known_count": 2,
+    "unknown_count": 1,
+    "rejected_count": 5,
+    "known_subtotal": "2.5",
+    "complete_total": null
+  },
+  "fail_fast": {
+    "yielded": 3,
+    "closed": true,
+    "validation_failed": true
+  },
+  "checks_passed": 19,
+  "checks": [
+    "factory call did not execute the generator body",
+    "return annotation alone allowed all fixture values through",
+    "unvalidated stream contained a nonfinite Decimal",
+    "exhausted unvalidated generator closed",
+    "known_zero: native scalar validation agrees with fixture contract",
+    "known_positive: native scalar validation agrees with fixture contract",
+    "unknown: native scalar validation agrees with fixture contract",
+    "nan: native scalar validation agrees with fixture contract",
+    "infinite: native scalar validation agrees with fixture contract",
+    "negative: native scalar validation agrees with fixture contract",
+    "boolean: native scalar validation agrees with fixture contract",
+    "numeric_string: native scalar validation agrees with fixture contract",
+    "zero is a known amount",
+    "None remains unknown rather than zero",
+    "all five malformed values rejected",
+    "known subtotal only includes accepted amounts",
+    "fail-fast consumer saw the two valid preceding values",
+    "first malformed item stopped consumption",
+    "consumer explicitly closed after validation failure"
+  ]
+}

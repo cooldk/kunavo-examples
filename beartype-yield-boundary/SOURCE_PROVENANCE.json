@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-11T03:31:20.324670+00:00",
+  "package": "beartype",
+  "version": "0.23.1",
+  "source_metadata": "https://pypi.org/pypi/beartype/0.23.1/json",
+  "archive_url": "https://files.pythonhosted.org/packages/1c/cb/2f6aa982e2860c1156830db3da7f823b71784ed7d533ca289ea9b6c6347a/beartype-0.23.1-py3-none-any.whl",
+  "archive_sha256": "4461b4dc57e3fdd6c8a8464b22cf118002eea107c33e9fef651c69068ab3cce3",
+  "archive_matches_published_sha256": true,
+  "installed_sources": [
+    {
+      "path": "beartype/_decor/decorcache.py",
+      "sha256": "06162db8943f352dfb63372ad9c8179bb14c2e416021e406ec2f0b4b6b77835a",
+      "installed_matches_archive": true
+    },
+    {
+      "path": "beartype/vale/_is/_valeis.py",
+      "sha256": "2871a4af09f61533be50ccde895341db5891e7d2c5ae301773683a7ace405e75",
+      "installed_matches_archive": true
+    },
+    {
+      "path": "beartype/_util/hint/pep/proposal/pep484585/pep484585func.py",
+      "sha256": "5de3af59901443f91b67fce1cc21297a73e678ab4c578ee43651c03c9a38a74f",
+      "installed_matches_archive": true
+    }
+  ],
+  "python": "3.12.13",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "boundary": "Verification covers the downloaded official package archive and selected installed sources, not production integration."
+}
