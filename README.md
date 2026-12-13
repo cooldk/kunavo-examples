@@ -40,6 +40,7 @@ Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price ca
 
 These examples can be inspected and tested with synthetic data, without an account or API key:
 
+- [Sonnet 404 replay](sonnet-404/) captures the paths sent by the Anthropic and OpenAI Python SDKs. Compare a duplicate or missing `/v1`, an unlisted alias and a model on the wrong endpoint with two working controls.
 - [`goose-recipe-roundtrip/`](goose-recipe-roundtrip/) checks inherited recipes through the official Goose 1.61.1 CLI, deeplink generation and stdio ACP decoding; six synthetic scenarios, no Desktop or model session.
 - [`haystack-snapshot-effects/`](haystack-snapshot-effects/) checks native snapshot resume against synthetic before-write and lost-acknowledgement failures; three scenarios, no model API calls or external writes.
 - [`smolagents-result-acceptance/`](smolagents-result-acceptance/) runs the real ToolCallingAgent with scripted answers to test completion state and content correctness independently; four cases, 14 assertions, no model API calls.
