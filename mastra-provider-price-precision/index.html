@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fractional prices on the Mastra provider page</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem auto; padding: 0 1rem; max-width: 52rem; }
+    h1 { font-size: 1.5rem; }
+    div { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #999; }
+  </style>
+  <script src="repro.js" defer></script>
+</head>
+<body>
+  <h1>Fractional prices on the Mastra provider page</h1>
+  <p>Prices in USD per million tokens. The first two prices in each row come from Mastra's model record and published page on December 14, 2026. The last column runs the rounding step locally.</p>
+  <div>
+    <table>
+      <thead><tr><th>Model</th><th>Tokens</th><th>Record</th><th>Page</th><th>Local result</th></tr></thead>
+      <tbody id="prices"></tbody>
+    </table>
+  </div>
+  <noscript>Run node repro.js to see the comparison without a browser.</noscript>
+</body>
+</html>
