@@ -4,6 +4,9 @@ Runnable examples for [Kunavo](https://kunavo.com) — an independent, OpenAI-co
 
 Maintained by Kunavo's operator. Code and documentation are prepared with AI assistance. The offline examples below document their validation and limitations.
 
+- **Checking a 404?** [Compare six SDK requests](sonnet-404/) side by side. The examples show which client adds `/v1` and how to spot a model mismatch. No account or API key is needed.
+- **Planning a live call?** [Read the API quickstart](https://kunavo.com/docs/quickstart?utm_source=github.com&utm_medium=referral&utm_campaign=kunavo_examples&utm_content=readme_intro) before signing up. Step 4 shows the request. Running it uses a Kunavo key and prepaid credit.
+
 For supported Chat Completions requests, configure the OpenAI SDK with your Kunavo key and base URL:
 
 ```python
