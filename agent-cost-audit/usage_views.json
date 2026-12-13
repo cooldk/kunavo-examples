@@ -1,0 +1,24 @@
+{
+  "messages": {
+    "input_tokens": 1024,
+    "cache_read_input_tokens": 8192,
+    "cache_creation_input_tokens": 4096,
+    "cache_creation": {"ephemeral_5m_input_tokens": 4096, "ephemeral_1h_input_tokens": 0},
+    "output_tokens": 512
+  },
+  "kunavo_chat": {
+    "prompt_tokens": 13312,
+    "prompt_tokens_details": {"cached_tokens": 8192},
+    "cache_creation_input_tokens": 4096,
+    "completion_tokens": 512,
+    "total_tokens": 13824
+  },
+  "kunavo_bucket": {
+    "requests": 1,
+    "errors": 0,
+    "input_tokens": 13312,
+    "cached_input_tokens": 8192,
+    "cache_write_tokens": 4096,
+    "output_tokens": 512
+  }
+}

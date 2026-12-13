@@ -29,6 +29,8 @@ python3 -m unittest discover -s agent-cost-audit -p 'test_*.py'
 
 ## 缓存读、写与普通输入分开
 
+[离线核对三种用量格式](RECONCILE.md)演示同一笔请求的输入为什么可以同时显示为 1,024 和 13,312。先核实字段口径，再把结果作为一次尝试记入成本。
+
 脚本要求每个请求提供四个互不重叠的 token 数：
 
 ```text

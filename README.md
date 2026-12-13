@@ -50,7 +50,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [`adk-usage-evidence/`](adk-usage-evidence/) runs the real ADK Runner with scripted model responses to preserve missing versus zero usage and distinguish partial, completed, and interrupted attempts; six scenarios, 15 assertions, no model API calls.
 - [`billing-attribution/`](billing-attribution/) reproduces a historical-cost attribution bug when keys move between clients, with a SQLite model and six offline tests.
 - [`usage-daily/`](usage-daily/) converts a single key's usage snapshot to daily CSV, preserving decimal costs and UTC boundaries.
-- [`agent-cost-audit/`](agent-cost-audit/) compares task costs while separating retries, rejected work and health checks.
+- [`agent-cost-audit/`](agent-cost-audit/) compares task costs while separating retries, rejected work and health checks. [Reconcile three usage formats](agent-cost-audit/RECONCILE.md) to avoid counting cached input twice.
 - [`music-job-recovery/`](music-job-recovery/) plans recovery after an uncertain submission, with bounded polling and explicit resubmission decisions.
 - [`mcp-env-presence/`](mcp-env-presence/) distinguishes unset, empty, and nonempty variables in the current process without printing their values; tests use synthetic child environments.
 - [`native-client-checks/`](native-client-checks/) exercises LLM usage logs, FastMCP STDIO environment boundaries, and exact Nushell CSV totals with synthetic inputs and pinned client versions.

@@ -29,6 +29,8 @@ Dividing the work cost by three API attempts would give $0.096. That measures a 
 
 ## Normalize input before calculating
 
+[Reconcile three usage formats offline](RECONCILE.md) before importing a record. The fixture shows why 1,024 and 13,312 can describe the same input.
+
 Every attempt has four **disjoint** token buckets: `uncached_input`, `cache_write`, `cache_read`, `output`. Supply all four, including measured zeroes. Missing usage is unknown; do not convert a timeout with missing usage into a free call.
 
 - Anthropic Messages reports ordinary `input_tokens`, `cache_creation_input_tokens` and `cache_read_input_tokens` separately. Add those three for total input.
