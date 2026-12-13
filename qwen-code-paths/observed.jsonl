@@ -1,0 +1,6 @@
+{"source":"ko","path":"/v1","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/v1/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}
+{"source":"en","path":"/v1","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/v1/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}
+{"source":"ko","path":"/v1/","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/v1/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}
+{"source":"en","path":"/team/demo/v1","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/team/demo/v1/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}
+{"source":"en","path":"/v1/chat/completions","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/v1/chat/completions/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}
+{"source":"ko","path":"/","code":0,"signal":null,"ok":true,"requestCount":2,"routes":["/chat/completions"],"model":"claude-sonnet-5","allCredentialsSynthetic":true,"stream":true}

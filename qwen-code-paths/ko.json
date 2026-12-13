@@ -1,0 +1,21 @@
+{
+  "modelProviders": {
+    "openai": [
+      {
+        "id": "claude-sonnet-5",
+        "name": "Claude Sonnet 5 (Kunavo)",
+        "baseUrl": "https://api.kunavo.com/v1",
+        "description": "Kunavo, OpenAI 호환",
+        "envKey": "KUNAVO_API_KEY"
+      }
+    ]
+  },
+  "security": {
+    "auth": {
+      "selectedType": "openai"
+    }
+  },
+  "model": {
+    "name": "claude-sonnet-5"
+  }
+}
