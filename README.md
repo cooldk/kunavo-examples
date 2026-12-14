@@ -34,6 +34,10 @@ Kunavo is an independent gateway that resells access to these models. Kunavo is 
 
 ## Discover models and current prices
 
+[Browse the free pricing feed](https://cooldk.github.io/kunavo-examples/pricing-feed/) and [import its OpenAPI definition](docs/pricing-feed/openapi.json). The feed covers tokens, images, calls and seconds.
+
+[Run two read-only checks in Postman or Newman](postman/) to list chat IDs, compare pricing units and check the documented API contract. No key is needed.
+
 [Watch the 31-second video price tutorial](video-price-walkthrough/). It shows how to query a specific resolution tier and estimate a five-second clip before submitting a job. The MP4, English subtitles and exact command are included.
 
 Examples show specific model IDs to make requests concrete. Before using them, check the [live model catalog](https://api.kunavo.com/v1/models) for availability, endpoint, capabilities and limits. Model IDs are exact strings; a sample or an archived study is not a promise that a model is currently available.
@@ -101,6 +105,8 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 - **Anthropic-style clients** append `/v1/messages` themselves, so they want the origin alone: `https://api.kunavo.com`.
 
 ## Using it from a tool instead of from code
+
+[Check Claude-Mem 17.4.1 with its existing custom option](claude-mem-custom/) in an isolated test profile. The example starts with capture off. Read the data retention and routing warnings before enabling anything.
 
 See the [integration guides](https://kunavo.com/docs/integrations) for client-specific configuration. A custom base URL alone does not establish compatibility: check the client version, endpoint, model ID and required features. The examples here are not a certification of every client listed in those guides.
 

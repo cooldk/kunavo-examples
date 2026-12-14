@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read the free Kunavo price feed. Import one anonymous GET in OpenAPI 3.1, inspect model rates in USD and distinguish token, image, call and second pricing.">
+<title>Kunavo pricing feed API · Free JSON reference</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="feed.mjs"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="https://github.com/cooldk/kunavo-examples"><img src="../mark.svg" width="25" height="25" alt="">Kunavo Examples</a><a href="openapi.json" download>OpenAPI 3.1 ↓</a></nav></header>
+<main>
+<p class="label">PUBLIC DATA &nbsp; / &nbsp; API REFERENCE</p>
+<h1>Kunavo pricing feed</h1>
+<p class="lead">Read published model rates in USD with one free request. No sign-up, API key or payment required. Model inference is a separate paid service.</p>
+<p class="by">We operate Kunavo. We prepared and tested this reference with AI assistance.</p>
+<section aria-labelledby="try">
+<h2 id="try" class="api"><b>GET</b> <a href="https://kunavo.com/pricing.json">https://kunavo.com/pricing.json</a></h2>
+<p>The response is JSON. Use a plain HTTPS GET with no parameters, request body or credentials. Cross-origin reads are supported. Responses may be cached for 10 minutes.</p>
+<div class="actions"><button id="load" type="button">Load public rates</button><span role="status" id="status">No request sent yet.</span></div>
+<div id="results" hidden>
+<div class="picker"><label>Billing unit<select id="unit"><option value="">All units</option></select></label><label>Full model ID<select id="model"></select></label></div>
+<div id="prices" aria-live="polite"></div>
+<details><summary>Inspect this JSON record</summary><pre id="record"></pre></details>
+</div>
+<noscript><p>Use the link above or run the command below to read the feed.</p></noscript>
+</section>
+<h2>Extract chat prices with curl and jq</h2>
+<p>Filter by endpoint and unit together. Each output row contains a model ID, input rate and output rate in USD per million tokens. Long context and cache adjustments are separate.</p>
+<pre><code id="sample">curl -fsS https://kunavo.com/pricing.json | jq -r '
+  .models[]
+  | select(.endpoint == "chat" and .pricing.unit == "per_1m_tokens")
+  | [.id, .pricing.input, .pricing.output]
+  | @tsv'</code></pre>
+<h2>Read a price record</h2>
+<p>The root contains <code>currency</code> and a <code>models</code> array. For each <code>id</code>, inspect <code>pricing.unit</code> before comparing rates. A null field means the feed has no value for that field. Never convert it to zero.</p>
+<dl>
+<dt>per_1m_tokens</dt><dd>Use <code>input</code> and <code>output</code> for standard rates. If input exceeds <code>long_context.above_input_tokens</code>, use the listed long rates for the request. <a href="../tiers/">Test a boundary</a>.</dd>
+<dt>per_image</dt><dd>Use the selected option price or the base <code>per_unit</code> price per image. Check <code>tiers.parameter</code> for the option name.</dd>
+<dt>per_second</dt><dd>Multiply the applicable rate by billable seconds. The listed duration range and its default are in <code>duration_seconds</code>.</dd>
+<dt>per_call</dt><dd>Use the price per call. Do not multiply by clip duration. When options exist, match the option ID in <code>tiers.options</code>.</dd>
+</dl>
+<p>Check the HTTP status before parsing. If the feed is unavailable or a unit changes, pause cost estimates until the data is understood. A price entry alone cannot confirm account access, availability or an invoice amount.</p>
+<footer>Read the <a href="https://kunavo.com/pricing?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=catalog_client_1215&amp;utm_content=feed">full price table</a> or <a href="https://github.com/cooldk/kunavo-examples/tree/main/postman">run two checks with Newman</a>. The <a href="openapi.json">OpenAPI file</a> here describes only the free price feed.</footer>
+</main>
+</body>
+</html>
