@@ -1,0 +1,520 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Kunavo · Sonnet 404 与请求格式对照",
+    "version": "2026.12.14",
+    "description": "Kunavo 运营团队编写，AI 辅助整理。Sonnet 返回 404 时，先核对最终请求路径，再核对模型 ID。本文只展示四个最小请求。\n\n| 客户端 | 填入的基础地址 | 最终请求路径 |\n| --- | --- | --- |\n| Anthropic Python SDK | `https://api.kunavo.com` | `/v1/messages` |\n| OpenAI Python SDK | `https://api.kunavo.com/v1` | `/v1/chat/completions` |\n| OpenAI Responses | `https://api.kunavo.com/v1` | `/v1/responses` |\n\n**先在本地阅读示例。** 示例响应是合成数据，未使用真实密钥。请勿把密钥或客户数据填入共享文档。真实推理按用量计费，四个示例无需全部发送。下面的接口路径相对于已含 `/v1` 的统一服务器地址。\n\n若路径里多了一个 `/v1`，请检查 SDK 自动追加的部分。若响应提示找不到模型，先从目录复制完整 ID，确认它支持该端点。[根据错误体排查](https://kunavo.com/zh/tools/api-error-diagnoser?utm_source=github_pages&utm_medium=referral&utm_campaign=sonnet_routes_import_1214&utm_content=intro)。"
+  },
+  "servers": [
+    {
+      "url": "https://api.kunavo.com/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Sonnet 404 排查",
+      "description": "先看目录，再选择一种协议。"
+    }
+  ],
+  "paths": {
+    "/models": {
+      "get": {
+        "tags": [
+          "Sonnet 404 排查"
+        ],
+        "summary": "01 查找完整的 Sonnet 型号",
+        "operationId": "listChatModels",
+        "description": "遇到 Sonnet 404？先看客户端实际请求的路径。向 `GET /v1/models` 请求目录，查找 `kunavo.endpoint` 为 `chat` 的条目。Messages 还要求 Claude 系列。不要把 `sonnet` 这样的客户端快捷名直接当成可用的 API 型号。\n\n这里的 `claude-sonnet-4-6` 只作示例。返回 401 时先检查鉴权。[鉴权与首次接入](https://kunavo.com/zh/docs/quickstart?utm_source=github_pages&utm_medium=referral&utm_campaign=sonnet_routes_import_1214&utm_content=catalog)。",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合成响应节选，实际字段以线上版本为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "kunavo": {
+                            "type": "object",
+                            "properties": {
+                              "endpoint": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "endpoint"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kunavo"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "claude-sonnet-4-6",
+                      "kunavo": {
+                        "endpoint": "chat"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请核对本地鉴权配置。不要公开密钥。"
+          }
+        }
+      }
+    },
+    "/messages": {
+      "post": {
+        "tags": [
+          "Sonnet 404 排查"
+        ],
+        "summary": "02 Anthropic Messages 的路径和 system",
+        "operationId": "messagesExample",
+        "description": "原始 HTTP 的最终路径为 `/v1/messages`。Anthropic Python SDK 会加上整个路径。如果得到 `/v1/v1/messages`，把 SDK 的 base_url 改成 `https://api.kunavo.com`。本示例把系统提示放在顶层的 `system`，停止序列使用 `stop_sequences`。\n\n检查时无需发送请求。可对照[字段转换器](https://kunavo.com/zh/tools/openai-to-anthropic-converter?utm_source=github_pages&utm_medium=referral&utm_campaign=sonnet_routes_import_1214&utm_content=messages)。",
+        "security": [
+          {
+            "MessagesKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合成响应节选，实际字段以线上版本为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "content": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "text"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ]
+                },
+                "example": {
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "White"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请核对本地鉴权配置。不要公开密钥。"
+          },
+          "400": {
+            "description": "检查必填字段、消息结构和选项。"
+          },
+          "404": {
+            "description": "检查实际路径、完整模型 ID 和端点兼容性，然后再决定是否重试。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "请替换成当前目录中可用的完整 ID。"
+                  },
+                  "system": {
+                    "type": "string"
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "示例只需一个词。实际消耗可能因模型而异。"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "content"
+                      ]
+                    }
+                  },
+                  "stop_sequences": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "max_tokens",
+                  "messages"
+                ]
+              },
+              "example": {
+                "model": "claude-sonnet-4-6",
+                "system": "Return only the answer.",
+                "max_tokens": 32,
+                "messages": [
+                  {
+                    "role": "user",
+                    "content": "Reply with one color word for snow."
+                  }
+                ],
+                "stop_sequences": [
+                  "END"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "anthropic-version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "2023-06-01",
+            "description": "此处展示基础文本请求，支持的参数还取决于模型版本。"
+          }
+        ]
+      }
+    },
+    "/chat/completions": {
+      "post": {
+        "tags": [
+          "Sonnet 404 排查"
+        ],
+        "summary": "03 OpenAI Chat 的路径和消息",
+        "operationId": "chatExample",
+        "description": "OpenAI Python SDK 会追加 `/chat/completions`，需保留基础地址中的 `/v1`。本例将 system 消息放在 messages 数组中，使用 `stop`。比较示例 02 和 03 即可看出字段变化。不同模型接受的选项可能不同。\n\n[查看请求字段和兼容性](https://kunavo.com/zh/docs/chat?utm_source=github_pages&utm_medium=referral&utm_campaign=sonnet_routes_import_1214&utm_content=chat)。",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合成响应节选，实际字段以线上版本为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "message": {
+                            "type": "object",
+                            "properties": {
+                              "role": {
+                                "type": "string"
+                              },
+                              "content": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "role",
+                              "content"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "message"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "choices"
+                  ]
+                },
+                "example": {
+                  "choices": [
+                    {
+                      "message": {
+                        "role": "assistant",
+                        "content": "White"
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请核对本地鉴权配置。不要公开密钥。"
+          },
+          "400": {
+            "description": "检查必填字段、消息结构和选项。"
+          },
+          "404": {
+            "description": "检查实际路径、完整模型 ID 和端点兼容性，然后再决定是否重试。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "请替换成当前目录中可用的完整 ID。"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string"
+                        },
+                        "content": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "role",
+                        "content"
+                      ]
+                    }
+                  },
+                  "max_tokens": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "示例只需一个词。实际消耗可能因模型而异。"
+                  },
+                  "stop": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "messages"
+                ]
+              },
+              "example": {
+                "model": "claude-sonnet-4-6",
+                "messages": [
+                  {
+                    "role": "system",
+                    "content": "Return only the answer."
+                  },
+                  {
+                    "role": "user",
+                    "content": "Reply with one color word for snow."
+                  }
+                ],
+                "max_tokens": 32,
+                "stop": [
+                  "END"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/responses": {
+      "post": {
+        "tags": [
+          "Sonnet 404 排查"
+        ],
+        "summary": "04 Responses 的 input 和 output",
+        "operationId": "responsesExample",
+        "description": "若客户端使用 Responses，最终路径是 `/v1/responses`。最小文本请求可在 input 传字符串。本例用 instructions 传指令，用 max_output_tokens 限制输出。示例只展示非流式响应的文本部分。请从 output 中查找消息及 output_text 内容块，不要套用 Chat Completions 的 choices 路径。",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "合成响应节选，实际字段以线上版本为准。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "content": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "type",
+                                "text"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "content"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "output"
+                  ]
+                },
+                "example": {
+                  "output": [
+                    {
+                      "type": "message",
+                      "content": [
+                        {
+                          "type": "output_text",
+                          "text": "White"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请核对本地鉴权配置。不要公开密钥。"
+          },
+          "400": {
+            "description": "检查必填字段、消息结构和选项。"
+          },
+          "404": {
+            "description": "检查实际路径、完整模型 ID 和端点兼容性，然后再决定是否重试。"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "请替换成当前目录中可用的完整 ID。"
+                  },
+                  "input": {
+                    "type": "string"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  },
+                  "max_output_tokens": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "示例只需一个词。实际消耗可能因模型而异。"
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "example": {
+                "model": "claude-sonnet-4-6",
+                "input": "Reply with one color word for snow.",
+                "instructions": "Return only the answer.",
+                "max_output_tokens": 32
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "仅限本地环境的推理密钥。"
+      },
+      "MessagesKey": {
+        "type": "apiKey",
+        "name": "x-api-key",
+        "in": "header",
+        "description": "仅限本地环境的推理密钥。"
+      }
+    }
+  }
+}

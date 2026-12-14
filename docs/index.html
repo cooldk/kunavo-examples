@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare six Python SDK requests offline. Diagnose a Sonnet 404 by checking the final request path, the model ID and the endpoint. No API key required.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<title>Sonnet 404 · Six SDK request traces | Kunavo Examples</title>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="./"><img width="30" height="30" src="mark.svg" alt="">Kunavo <span>Examples</span></a>
+<nav aria-label="Resources"><a href="https://github.com/cooldk/kunavo-examples/tree/main/sonnet-404" id="repo">Source ↗</a><button id="lang" lang="zh-Hans">中文</button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="kicker"><i></i><span id="series">PYTHON SDKs &nbsp; / &nbsp; OFFLINE EXAMPLE</span></div>
+<h1 id="title">Why did Sonnet return <span>404?</span></h1>
+<p id="subtitle">Compare six recorded requests. Start with the path, then check the model and the endpoint. No key or API calls needed.</p>
+</section>
+<section class="bench" aria-label="Request traces">
+<div class="chooser">
+<h2 id="choose">Choose a case</h2>
+<div id="cases"></div>
+</div>
+<div class="detail" aria-live="polite" aria-atomic="true">
+<section class="trace">
+<div class="top"><div class="lights" aria-hidden="true"><i></i><i></i><i></i></div><span id="caseNum">01 / 06</span><span id="sdk">Anthropic</span></div>
+<div class="terminal">
+<dl>
+<div><dt id="baseLabel">Base URL</dt><dd id="base">https://gateway.invalid/v1</dd></div>
+<div><dt id="modelLabel">Model ID</dt><dd id="model">claude-sonnet-5</dd></div>
+</dl>
+<div class="request"><b>GET</b><code id="getPath">/v1/v1/models</code><span id="getStatus">404</span></div>
+<div class="request"><b>POST</b><code id="postPath">/v1/v1/messages</code><span id="postStatus">404</span></div>
+<div class="flag"><span id="catalogLabel">ID on first catalog page</span><strong id="catalog">Unknown</strong></div>
+</div>
+</section>
+<section class="fix">
+<h2 id="why">The client added a second /v1</h2>
+<p id="explain">The Anthropic Python SDK adds /v1/messages. Remove /v1 from this base URL and compare the final path.</p>
+<div class="buttons"><button id="compare">See corrected request →</button><button id="copy">Copy trace</button></div>
+</section>
+</div>
+</section>
+<noscript>Enable JavaScript to switch cases, or open the source to read the full table.</noscript>
+<div class="note"><strong id="noteLabel">How this works</strong><p id="note">The Python SDKs built the paths and serialized the requests. A local fixture supplied the catalog, HTTP status codes and mock responses. A successful control does not prove that a live model is available.</p></div>
+<section class="guide">
+<h2 id="guide">Check your own request</h2>
+<ol>
+<li><b id="g1">Compare paths</b><p id="d1">Count the /v1 segments. For the gateway in these examples, Anthropic adds the version and OpenAI expects it in the base.</p><a id="openapi" href="./sonnet-routes-zh.json" download>Download OpenAPI examples (中文) ↓</a></li>
+<li><b id="g2">Check the model</b><p id="d2">An ID missing from one page may appear on another. Check aliases and access before replacing it.</p><a id="diag" href="https://kunavo.com/tools/api-error-diagnoser?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=sonnet_routes_1214&amp;utm_content=error_check">Read an error response ↗</a></li>
+<li><b id="g3">Match the protocol</b><p id="d3">A listed model may use another endpoint. Compare the message structure and supported options before retrying.</p><a id="fields" href="https://kunavo.com/tools/openai-to-anthropic-converter?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=sonnet_routes_1214&amp;utm_content=convert">Compare request fields ↗</a></li>
+</ol>
+</section>
+</main>
+<footer><div class="wrap"><span id="by">Maintained by the Kunavo team with AI assistance. No credentials are collected here.</span><a href="https://github.com/cooldk/kunavo-examples/blob/main/sonnet-404/replay.py" id="method">Reproduce with Python ↗</a></div></footer>
+<script src="./cases.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

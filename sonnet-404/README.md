@@ -2,6 +2,13 @@
 
 We operate Kunavo. A client can ask for the wrong route or send a model ID that the gateway doesn't recognize. This example lets you see those two failures side by side. It records requests made by two Python SDKs against an in-memory HTTP fixture. No API key, gateway account or paid inference is needed.
 
+## Interactive example
+
+Download the [example folder](../docs/) and open `index.html` in a browser. The six traces are bundled with the page, so you can compare the recorded requests without a server or a key. Switch to 中文 for the Chinese version. Each error has a matching successful control.
+
+- [OpenAPI examples in Chinese](../docs/sonnet-routes-zh.json) cover the models list, Messages, Chat Completions and Responses. The replies are synthetic excerpts. Real inference requests are billable. Keep credentials out of shared workspaces.
+- The example website reads a copy of [cases.json](cases.json). Run `node --test site.test.mjs` from this folder after changing the fixtures.
+
 For developers using Kunavo, local top-up options include BLIK in Poland and Pix in Brazil, subject to the checkout options available to you. Adding credit won't fix either of the routing mistakes below.
 
 ## Which base URL should I set?
