@@ -4,7 +4,9 @@ We operate Kunavo. A client can ask for the wrong route or send a model ID that 
 
 ## Interactive example
 
-Download the [example folder](../docs/) and open `index.html` in a browser. The six traces are bundled with the page, so you can compare the recorded requests without a server or a key. Switch to 中文 for the Chinese version. Each error has a matching successful control.
+[Open the interactive comparison](https://cooldk.github.io/kunavo-examples/) · [中文交互示例](https://cooldk.github.io/kunavo-examples/#case=1&lang=zh)
+
+For offline use, download the [example folder](../docs/) and open `index.html` in a browser. The six traces are bundled with the page, so you can compare the recorded requests without a server or a key. Switch to 中文 for the Chinese version. Each error has a matching successful control.
 
 - [OpenAPI examples in Chinese](../docs/sonnet-routes-zh.json) cover the models list, Messages, Chat Completions and Responses. The replies are synthetic excerpts. Real inference requests are billable. Keep credentials out of shared workspaces.
 - The example website reads a copy of [cases.json](cases.json). Run `node --test site.test.mjs` from this folder after changing the fixtures.
