@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Kunavo chat migration checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "We operate Kunavo and used AI to build and test this collection.\n\nMoving an OpenAI client to Kunavo? Run these two public GETs. The console lists full chat model IDs and base input and output rates in USD per million tokens. Copy a full ID instead of a shortcut such as sonnet. Keep /v1 once in the SDK base URL.\n\nThe checks read published metadata only. They do not confirm model availability, account access or your final cost. No key, environment or inference request is needed.\n\n[Model catalog](https://kunavo.com/models) · [SDK setup](https://kunavo.com/docs/quickstart)"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Find chat model IDs and token rates",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://kunavo.com/pricing.json",
+        "description": "Only rows with endpoint set to chat are included. The console shows base rates, excluding cache and long-context adjustments."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true,
+        "disabledSystemHeaders": {
+          "postman-token": true
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Public pricing returned HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const catalog = pm.response.json();",
+              "pm.test('OpenAI base URL and USD currency match the migration guide', function () {",
+              "    pm.expect(catalog.base_urls.openai).to.equal('https://api.kunavo.com/v1');",
+              "    pm.expect(catalog.currency).to.equal('USD');",
+              "});",
+              "",
+              "pm.test('Chat IDs are unique and both rates are in USD per million tokens', function () {",
+              "    pm.expect(catalog.models).to.be.an('array');",
+              "    const chat = catalog.models.filter(row => row.endpoint === 'chat');",
+              "    pm.expect(chat.length, 'chat rows').to.be.above(0);",
+              "    const ids = new Set();",
+              "    const lines = chat.map(row => {",
+              "        pm.expect(row.id, 'full chat ID').to.be.a('string').and.match(/^[A-Za-z0-9._:/-]+$/);",
+              "        pm.expect(ids.has(row.id), 'duplicate ID ' + row.id).to.equal(false);",
+              "        ids.add(row.id);",
+              "        const rate = row.pricing;",
+              "        pm.expect(rate, row.id).to.be.an('object');",
+              "        pm.expect(rate.unit, row.id).to.equal('per_1m_tokens');",
+              "        ['input', 'output'].forEach(side => {",
+              "            pm.expect(Number.isFinite(rate[side]) && rate[side] >= 0, row.id + ' ' + side).to.equal(true);",
+              "        });",
+              "        return row.id + ' | ' + rate.input + ' | ' + rate.output;",
+              "    });",
+              "    console.log(['Chat ID | Input USD/1M | Output USD/1M'].concat(lines).join('\\n'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check the OpenAI base URL and chat contract",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "https://kunavo.com/openapi.json",
+        "description": "Read the OpenAPI file to check paths, authentication and JSON shapes. No operation in the specification is invoked."
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false,
+        "disableCookies": true,
+        "disabledSystemHeaders": {
+          "postman-token": true
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Public API description returned HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const api = pm.response.json();",
+              "function schemaOf(schema) {",
+              "    if (!schema.$ref) return schema;",
+              "    pm.expect(schema.$ref).to.match(/^#\\/components\\/schemas\\/[A-Za-z0-9._-]+$/);",
+              "    return api.components.schemas[schema.$ref.split('/').pop()];",
+              "}",
+              "pm.test('The OpenAI SDK base URL ends in /v1 exactly once', function () {",
+              "    pm.expect(api.servers.map(server => server.url)).to.include('https://api.kunavo.com/v1');",
+              "});",
+              "",
+              "pm.test('GET /models documents how to identify chat models', function () {",
+              "    const list = schemaOf(api.paths['/models'].get.responses['200'].content['application/json'].schema);",
+              "    pm.expect(list.properties.data.type).to.equal('array');",
+              "    const metadata = schemaOf(list.properties.data.items).properties.kunavo;",
+              "    pm.expect(metadata.properties.endpoint.enum).to.include('chat');",
+              "});",
+              "",
+              "pm.test('POST /chat/completions requires model and messages and returns choices', function () {",
+              "    const chat = api.paths['/chat/completions'].post;",
+              "    const input = schemaOf(chat.requestBody.content['application/json'].schema);",
+              "    const output = schemaOf(chat.responses['200'].content['application/json'].schema);",
+              "    pm.expect(input.required).to.include.members(['model', 'messages']);",
+              "    pm.expect(input.properties.model.type).to.equal('string');",
+              "    pm.expect(input.properties.messages.type).to.equal('array');",
+              "    pm.expect(output.properties.choices.type).to.equal('array');",
+              "});",
+              "",
+              "pm.test('Both documented operations accept HTTP Bearer authentication', function () {",
+              "    const bearer = api.components.securitySchemes.bearerAuth;",
+              "    pm.expect(bearer.type).to.equal('http');",
+              "    pm.expect(bearer.scheme.toLowerCase()).to.equal('bearer');",
+              "    [api.paths['/models'].get, api.paths['/chat/completions'].post].forEach(op => {",
+              "        const options = op.security === undefined ? api.security : op.security;",
+              "        pm.expect(options.some(rule => Array.isArray(rule.bearerAuth) && Object.keys(rule).length === 1)).to.equal(true);",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
