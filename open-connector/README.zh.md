@@ -1,39 +1,49 @@
-# 在 OpenConnector 1.11.0 中加载 Kunavo 自定义连接器
+# 在 OpenConnector 1.12.0 中查找 Kunavo 聊天模型
 
-本示例由 Kunavo 运营团队借助 OpenAI Codex 开发和测试。[English](README.md)
+本指南由 Kunavo 运营团队借助 OpenAI Codex 编写和验证。[English](README.md) · [日本語](README.ja.md)
 
-适合能修改 Node 宿主启动参数的开发者。使用正式包现有的 [customProviders](https://github.com/oomol-lab/open-connector/blob/main/docs/headless.md#custom-providers) 接口，服务名为 `kunavo_local`。[上游 PR #1113](https://github.com/oomol-lab/open-connector/pull/1113) 使用另一组操作名。只安装桌面应用无法自动获得这里的自定义操作。
+[OpenConnector 1.12.0](https://github.com/oomol-lab/open-connector/releases/tag/v1.12.0) 已内置 [Kunavo 连接器](https://github.com/oomol-lab/open-connector/tree/v1.12.0/src/providers/kunavo)。直接填写 `sonnet` 仍可能遇到 404。先调用 `kunavo.list_chat_models`，再从结果里选择完整 ID。
 
-## 本地复现
+| 运行环境 | 查询模型 | 发起聊天 |
+| --- | --- | --- |
+| 包含 Kunavo 的自托管 1.12.0 | `kunavo.list_chat_models` | `kunavo.create_chat_completion` |
+| [1.11.0 加载旧版 Node 宿主扩展](HOST-1.11.zh.md) | `kunavo_local.list_chat_models` | `kunavo_local.ask` |
 
-使用 Node 24.24.0 和 npm，在本目录执行以下命令。
+升级时请为 `kunavo` 新建连接、调整授权并检查返回结构。旧版扩展返回 `ids`，用 `secretPrompt` 传入文案。内置版本返回模型记录，聊天时接收 `messages` 数组。只升级客户端 SDK 无法更新服务端。
+
+## 无需账户的离线测试
+
+使用 Node 24.24.0 和 npm，在本仓库根目录运行以下命令。
 
 ```sh
-npm ci --ignore-scripts
+cd open-connector/native
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-安装依赖需要联网。测试创建三个使用临时 SQLite 的真实 OpenConnector 实例，直接调用进程内的 Fetch 处理器。DNS 和上游 HTTP 使用模拟数据，无需账户或密钥。请仅在独立测试进程运行 `check.mjs`，避免替换宿主的网络函数。
+安装依赖需要联网。测试使用虚构凭据并在本地拦截上游请求。[SDK 测试](native/check.mjs)检查连接名、异常返回和模型缺失。[运行时测试](native/runtime-check.mjs)启动两个临时 SQLite 实例，验证只允许查询时聊天会被拦截，再模拟回复和报错。正常会输出八行 PASS。运行时测试会替换进程内的 DNS 和 Fetch，请按示例在独立进程运行。
 
-预期输出五行 PASS。包含读取聊天模型、拒绝视频模型、收到模拟回复，以及重定向、异常响应和模型临时下线等测试。结果只说明本地流程可运行，未验证线上可用率、延迟和计费。
+## 在自托管网关查询模型
 
-**还要检查本地存储。** 验证时，即使配置了凭据加密密钥，默认 SQLite 操作历史仍会保留普通字段里的提示词与回复。使用 `secretPrompt` 和 `secretAnswer` 两个字段名后，该版本将成功调用摘要中的这两项记录为 `[redacted]`。测试会直接核对存储结果。升级后需复查。这一机制依赖字段名，无法代替加密。调用方和模型服务仍会收到文本。请用合成文本测试，另外检查日志与备份的访问控制。
+1. 在 Web Console 打开 Kunavo，连接[设置消费限额的专用密钥](https://kunavo.com/docs/authentication?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=oc_native_1215&utm_content=setup_zh#api-keys)。只填密钥，不含 `Bearer`。验证会请求 `GET /v1/balance`，服务端会保存密钥。记下连接名。
+2. 在 Access 中创建运行时令牌，只授权此连接的 `kunavo.list_chat_models`。**两个操作都标记为 `read`，其中聊天操作会计费。** 请按完整操作名授权。
+3. 在运行环境中提供 `OO_CONNECTOR_URL`（自托管网关的 HTTPS 地址，末尾不加 `/v1`）、`OO_CONNECTOR_TOKEN`（运行时令牌）和 `KUNAVO_CONNECTION`（连接名）。Kunavo 密钥与管理令牌留在服务端。
 
-## 仅在独立宿主中接入
+在 `open-connector/native` 运行 `node list.mjs`。[查询脚本](native/list.mjs)使用 [JavaScript SDK](https://github.com/oomol-lab/connector-sdk#self-hosted-runtime) 输出聊天模型 ID 与 token 上限。SDK 会解开一层响应，模型数组在 `result.data`。若使用原始 HTTP，向 `/v1/actions/kunavo.list_chat_models` 发送 POST 请求，携带运行时 Bearer 令牌和 `x-oo-connector-alias`，请求体为 `{"input":{}}`，解析后的数组在 `response.data.data`。
 
-把 [kunavo.mjs](kunavo.mjs) 放到使用相同版本依赖的 Node 宿主。由应用在 `hostOptions` 中配置独立存储和不同的管理员令牌、运行令牌与加密密钥，并负责调用方鉴权。这里的访问策略会影响整个运行时，请单独创建实例。
+已安装独立的 [oo CLI](https://github.com/oomol-lab/oo-cli/blob/main/docs/self-hosted-connector.zh-CN.md) 时，也可以在已导出这三个变量的终端执行以下命令。变量缺失时会提前退出，避免回退到托管账号。
 
-```js
-import { createConnectorRuntime } from '@oomol-lab/open-connector'
-import { kunavoOnly } from './kunavo.mjs'
-
-const runtime = await createConnectorRuntime({ ...hostOptions, ...kunavoOnly() })
-// 关闭服务时执行 await runtime.close()
+```sh
+(
+  set -eu
+  : "${OO_CONNECTOR_URL:?}" "${OO_CONNECTOR_TOKEN:?}" "${KUNAVO_CONNECTION:?}"
+  oo connector schema kunavo.list_chat_models
+  oo connector run kunavo --action list_chat_models --connection-name "$KUNAVO_CONNECTION" --data '{}'
+)
 ```
 
-1. 在可信后端用管理员令牌请求 `POST /v1/connections/kunavo_local/connect/api-key`，JSON 的 `apiKey` 字段填专用、限额的密钥。运行时会保存凭据。请勿记录请求体或把管理接口暴露给浏览器。验证时会[只读查询余额](https://kunavo.com/docs/usage?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=connect_1215&utm_content=oc_setup#balance)，只将密钥 ID 返回到连接资料中。
-2. 读取连接响应中的 `data.alias`，作为 `x-oo-connector-alias` 请求头。用权限受限的运行令牌请求 `POST /v1/actions/kunavo_local.list_chat_models`，正文为 `{"input":{}}`。结果 `data.ids` 只列出 `kunavo.endpoint` 为 `chat` 的模型。入列不能证明有权限或余额。
-3. 只需查模型即可停在这里。开启付费操作前先核对[价格](https://kunavo.com/zh/pricing)和[隐私说明](https://kunavo.com/zh/legal/privacy)。提示词与输出可能保留最长 180 天。确认一个模型 ID 后，用 `kunavoOnly({ allowPaidChat: true, model: chosenId })` 重新创建独立实例。设置每月支出上限并限制请求频率。开关对整个实例生效，获授权的调用方可以重复执行并产生费用。单次输出限制无法封顶总支出。启用前请检查自动充值设置。
-4. 仅在显式开启后才可用相同别名请求 `POST /v1/actions/kunavo_local.ask`。正文示例为 `{"input":{"secretPrompt":"Say hello"}}`。先查目录，确认模型后发送一次非流式请求。输入最多 2,000 个 UTF-16 码元，`max_tokens` 固定为 128。仅在 `finish_reason` 为 `stop` 且有正文时返回 `data.secretAnswer`，截断或过滤的结果也需核对用量。不附带历史消息、工具或自动改用其他模型。
+## 在本地准备聊天请求
 
-遇到 404 时重新核对完整 ID。外层 HTTP 状态可能与上游不同。遇到超时、空回复或 5xx 时，先查用量再决定是否重发。建议关闭自动重试，未收到回复的请求也可能产生费用。
+把 `discoveryClient(options)()` 返回的模型数组、完整 ID 与非空文本传给 [prepareChat](native/discovery.mjs)，即可生成请求体。它不会发起推理。输出上限取 32 与模型公布上限中的较小值。模型缺失时本地报错。直接调用内置聊天操作会跳过此检查。
+
+如需进一步调用，请先查看[价格](https://kunavo.com/pricing)和[数据保留说明](https://kunavo.com/legal/privacy)，单独授权非流式聊天。超时仍可能计费。请将 SDK 的 `maxRetries` 设为 `0`，重试前先核对用量。实测开启凭据加密后，SQLite 运行历史里仍能看到测试短消息和回复。请保护数据目录，避免提交敏感信息。未验证线上推理。

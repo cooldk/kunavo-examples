@@ -110,7 +110,7 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 
 [Set up MoneyPrinterTurbo v1.3.13 or v1.3.12](moneyprinterturbo/) with a separate profile for scripts and search terms. Reproduce how a successful connection test can leave the previous provider active.
 
-[Run a custom OpenConnector provider](open-connector/) on version 1.11.0. The offline test drives a real embedded runtime. Live chat requires host opt-in and a pinned model ID.
+[List chat models with OpenConnector 1.12.0](open-connector/) using the built-in Kunavo provider. Test the SDK and a temporary runtime offline, then grant discovery alone. The [1.11.0 host extension](open-connector/HOST-1.11.md) uses separate actions.
 
 [Check Claude-Mem’s custom endpoint](claude-mem-custom/) in an isolated test profile. The example starts with capture off. Read the data retention, extra request and routing warnings before enabling anything.
 
