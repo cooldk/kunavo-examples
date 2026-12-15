@@ -13,7 +13,7 @@ import sys
 
 
 # SHA-256 of the sorted, compact JSON sample, ignoring indentation and line breaks.
-SAMPLE_DIGEST = "1e1d6b6be1db13dd5df8cb5553cad52f7406f0be7fbb641bebba6ad3a5084a40"
+SAMPLE_DIGEST = "6953a1704919fd26f7d915e1cc73a5e29ce7de6ea3417c7d4a0e13e49eb7372a"
 FALLBACK_CREDENTIALS = {
     "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN"
 }

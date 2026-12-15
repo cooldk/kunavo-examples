@@ -58,6 +58,15 @@ run("clean staged sample", True)
 run("clean readiness check", True, mode="ready", fields={"CLAUDE_MEM_OBSERVER_ENABLED":"true"})
 run("CRLF credential line", True, content=environment.replace("\n", "\r\n"))
 run("disabled profile in ready mode", mode="ready")
+run("ready with local transcripts on", mode="ready", fields={
+    "CLAUDE_MEM_OBSERVER_ENABLED": "true", "CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED": "true"})
+run("ready with conversation signals on", mode="ready", fields={
+    "CLAUDE_MEM_OBSERVER_ENABLED": "true", "CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED": "true"})
+run("before the two new switches", raw=json.dumps({
+    k: v for k, v in base.items()
+    if k not in ("CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED", "CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED")
+}))
+run("capture settings overridden by the launcher", overrides={"CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED": "true"})
 run("blank key", content="OPENAI_COMPAT_API_KEY=")
 run("management credential", content=environment.replace("sk-kn-AAAAA", "sk-kn-mgmt-"))
 run("extra credential", content=environment+"OPENAI_COMPAT_API_KEYS=extra\n")
