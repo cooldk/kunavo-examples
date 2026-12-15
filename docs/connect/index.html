@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Chat model setup · MoneyPrinterTurbo, Claude-Mem and OpenConnector</title>
-<meta name="description" content="Check whether MoneyPrinterTurbo has the Kunavo option and select the matching settings. Configure Claude-Mem. Test the built-in Kunavo provider in OpenConnector 1.12.0. Reproduce a model ID mismatch locally.">
+<title>Chat model setup · Gortex, ChunkHound, MoneyPrinterTurbo, Claude-Mem and OpenConnector</title>
+<meta name="description" content="Check Kunavo presets for Gortex and ChunkHound. Test model IDs locally and compare setup steps for MoneyPrinterTurbo, Claude-Mem and OpenConnector.">
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="connect.css">
 <script type="module" src="guide.mjs"></script>
@@ -20,12 +20,14 @@
 <div class="eyebrow"><span class="signal"></span><span id="kicker">Compatibility guide</span></div>
 <h1 id="headline">Check your chat setup</h1>
 <p class="intro" id="intro">Choose a client, then try three model IDs before sending a paid request. These examples run locally without a key.</p>
-<noscript><p>Open the <a href="https://github.com/cooldk/kunavo-examples/tree/main/moneyprinterturbo">MoneyPrinterTurbo native and v1.3.13 setup</a>, <a href="https://github.com/cooldk/kunavo-examples/tree/main/claude-mem-custom">Claude-Mem custom guide</a> or <a href="https://github.com/cooldk/kunavo-examples/tree/main/open-connector">OpenConnector 1.12.0 native setup</a>. Enable JavaScript for the local examples.</p></noscript>
+<noscript><p>Open the <a href="https://github.com/cooldk/kunavo-examples/tree/main/moneyprinterturbo">MoneyPrinterTurbo native and v1.3.13 setup</a>, <a href="https://github.com/cooldk/kunavo-examples/tree/main/claude-mem-custom">Claude-Mem custom guide</a> or <a href="https://github.com/cooldk/kunavo-examples/tree/main/open-connector">OpenConnector 1.12.0 native setup</a>. Check <a href="https://github.com/cooldk/kunavo-examples/tree/main/code-search/">Gortex and ChunkHound presets</a> offline. Enable JavaScript for the local examples.</p></noscript>
 <section hidden id="app">
 <nav class="client" aria-label="Client" id="clients">
 <a href="#mpt" data-client="mpt">MoneyPrinterTurbo</a>
 <a href="#mem" data-client="mem">Claude-Mem</a>
 <a href="#oc" data-client="oc">OpenConnector</a>
+<a href="#chunkhound" data-client="chunkhound">ChunkHound</a>
+<a href="#gortex" data-client="gortex">Gortex</a>
 </nav>
 <div class="panels">
 <section class="setup" aria-labelledby="version">
@@ -34,6 +36,21 @@
 <select id="preset">
 <option value="legacy" id="legacy"></option>
 <option value="native" id="native"></option>
+</select>
+</div>
+<div class="build" id="chBuild" hidden>
+<label id="chLabel" for="ch"></label>
+<select id="ch">
+<option value="package" id="chPackage"></option>
+<option value="builtin" id="chBuiltIn"></option>
+</select>
+</div>
+<div class="build" id="gxBuild" hidden>
+<label id="gxLabel" for="gx"></label>
+<select id="gx">
+<option value="package" id="gxPackage"></option>
+<option value="builtin" id="gxBuiltIn"></option>
+<option value="custom" id="gxCustom"></option>
 </select>
 </div>
 <div id="scope" class="eyebrow"></div><h2 id="version"></h2><p id="context"></p>

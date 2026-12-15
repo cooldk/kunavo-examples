@@ -18,7 +18,7 @@ h1,h2,h3,p{margin:0}
 h1{margin:9px 0 11px;font-size:clamp(33px,4.2vw,50px);line-height:1.22;letter-spacing:-.045em}
 p{font-size:15.5px;line-height:1.65;color:var(--body);overflow-wrap:anywhere}
 .intro{font-size:17px;max-width:810px}
-.client{margin-top:27px;gap:6px}
+.client{margin-top:27px;gap:6px;flex-wrap:wrap}
 .client a{display:block;padding:11px 18px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#3d516b;font-size:15px;font-weight:600}
 .client a:hover{border-color:var(--blue)}
 .client [aria-current]{background:var(--ink);border-color:var(--ink);color:white}
@@ -56,5 +56,5 @@ footer a{white-space:nowrap;font-size:14px}
 @media(max-width:360px){.bar{flex-wrap:wrap;height:auto;padding:12px 0}.client a{flex-basis:100%}.panels>section{padding:16px}}
 [data-ready=no]{--result:#9c420a}
 [data-ready=yes]{--result:#09674c}
-#mode{margin-bottom:22px}
-#preset{font:inherit;font-weight:600}
+#mode,.build{margin-bottom:22px}
+#preset,.build select{font:inherit;font-weight:600}

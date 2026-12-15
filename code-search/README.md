@@ -4,6 +4,8 @@ If a client rejects a provider name before sending a request, rotating keys won'
 
 Maintained by Kunavo's operator. These AI-assisted checks use local files or a pipe. They need no key or account. They do not test network access, billing or the quality of the model.
 
+Compare your result with the interactive guide for [ChunkHound](https://cooldk.github.io/kunavo-examples/connect/#chunkhound) or [Gortex](https://cooldk.github.io/kunavo-examples/connect/#gortex). Choose a build and a model ID. The guide never reads your configuration.
+
 ## ChunkHound
 
 From this directory, run the Python interpreter **in the environment containing ChunkHound**. Version 3.14 is recommended for reading current ChunkHound source. The script uses only the standard library.

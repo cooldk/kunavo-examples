@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id)
 const choice = new URLSearchParams(location.search).get('lang')
 const language = ['zh', 'ja'].includes(choice) ? choice : 'en'
 const t = (en, zh, ja) => ({ en, zh, ja })[language]
-const clients = ['mpt', 'mem', 'oc']
+const clients = ['mpt', 'mem', 'oc', 'chunkhound', 'gortex']
 const base = 'https://api.kunavo.com/v1'
 const model = 'claude-haiku-4-5'
 const repo = 'https://github.com/cooldk/kunavo-examples/tree/main/'
@@ -82,7 +82,93 @@ const setup = {
     retry: t('Select an exact ID from list_chat_models. Check usage before retrying chat.', '从 list_chat_models 选择完整 ID。重发聊天请求前先核对用量。', 'list_chat_models の一覧から正確な ID を選び、再送前に利用量を確認してください。')
   }
 }
+// Distinguish an installed preset from an ID that would work on a different build.
+const searchGuide = repo + 'code-search/'
+const keyWarning = t(
+  'Live calls may send source excerpts to a paid service. Use a permitted repository and a dedicated key. Never paste local provider output into a ticket.',
+  '真实请求可能把源码片段发往收费服务。仅使用获准外发的仓库和专用密钥。不要把本机的提供商配置贴到工单里。',
+  '実行時にソースの一部が有料サービスに送信される場合があります。送信が許可されたリポジトリと専用キーを使い、設定の出力は共有しないでください。'
+)
+const missing = t('Check the installed build first', '先检查安装版本', 'インストール済みの版を確認')
+const checkLabel = t('Run the offline check', '运行离线检查', 'オフラインで確認する')
+const checkNotes = t('A model ID cannot add a missing preset. Check your installation before changing keys.', '更换模型 ID 无法添加缺失的预设。请先检查安装版本，暂时无需更换密钥。', 'モデル ID を変えてもプリセットは追加されません。キーの変更前にインストール内容を確認してください。')
+const absent = { version: missing, warning: checkNotes, blocked: true, retry: checkNotes, label: checkLabel }
+const search = {
+  chunkhound: {
+    package: {
+      ...absent,
+      scope: 'ChunkHound · 6.2.0 / 6.3.0a37',
+      context: t(
+        'Neither tested source distribution lists Kunavo. Run this from the code-search folder using the same Python environment as ChunkHound. An unknown result can also mean you used a different interpreter.',
+        '这两个源码发行包都没有 Kunavo 预设。在 code-search 目录用安装 ChunkHound 的 Python 环境运行下方命令。若返回 unknown，先检查解释器是否正确。',
+        'この 2 つの配布ソースには Kunavo がありません。code-search 内で ChunkHound と同じ Python 環境を使ってください。unknown の場合はインタープリターを確認します。'
+      ),
+      pairs: [['code-search/', 'python3 -I check.py chunkhound']],
+      href: searchGuide + '#chunkhound'
+    },
+    builtin: {
+      scope: 'ChunkHound · 109b8da',
+      version: t('Select the LLM and model', '选择语言模型提供商和模型', 'LLM とモデルを選ぶ'),
+      context: t(
+        'On a build with the preset, check role and base URL overrides before setting CHUNKHOUND_LLM_API_KEY. Research also needs separate embedding and reranking support.',
+        '仅适用于含预设的版本。设置 CHUNKHOUND_LLM_API_KEY 前，先检查角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
+        'プリセット搭載版で CHUNKHOUND_LLM_API_KEY を設定する前に、用途ごとの指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
+      ),
+      pairs: [['CHUNKHOUND_LLM_PROVIDER', 'kunavo'], ['CHUNKHOUND_LLM_MODEL', model]],
+      warning: keyWarning, label: checkLabel, href: searchGuide + '#chunkhound',
+      retry: t('Check model overrides for each role.', '核对各角色单独指定的模型。', '用途ごとのモデル指定を確認してください。')
+    }
+  },
+  gortex: {
+    package: {
+      ...absent,
+      scope: 'Gortex · v0.64.14',
+      context: t(
+        'This release lacks the built-in Kunavo entry. Run the command locally and read the source field. A custom provider named kunavo may exist even on this release.',
+        '这个正式版没有内置 Kunavo。请在本机执行命令并查看 source 字段。即使是这个版本，也可能存在名为 kunavo 的自定义配置。',
+        'この版には Kunavo が組み込まれていません。手元で実行し、source 欄を確認します。この版にも同名のカスタム設定がある場合があります。'
+      ),
+      pairs: [['Gortex CLI', 'gortex provider show kunavo']],
+      warning: t('Keep the output local. Custom headers may contain private values.', '输出仅在本机查看，自定义请求头里可能有敏感信息。', '独自ヘッダーには秘密の値が含まれることがあります。出力は共有しないでください。'),
+      href: searchGuide + '#gortex'
+    },
+    builtin: {
+      scope: 'Gortex · staging b568b69',
+      version: t('Verify the built-in defaults', '核对内置默认配置', '組み込み設定を確認'),
+      context: t(
+        'Use these values only if the source is “gateway preset”. Check project overrides before providing KUNAVO_API_KEY. The tested build puts the schema in the prompt.',
+        '仅当 source 显示 gateway preset 时参考以下值。设置 KUNAVO_API_KEY 前检查项目内的覆盖配置。实测版本把结构说明放入提示词。',
+        'source が gateway preset の場合に限り以下の値を参照してください。KUNAVO_API_KEY の設定前にプロジェクトの上書きを確認します。検証版はスキーマをプロンプトに含めます。'
+      ),
+      pairs: [['base_url', base], ['model', model]],
+      warning: keyWarning, label: t('Replay three turns over local TLS', '在本机用 TLS 回放三轮交互', 'ローカル TLS で 3 ターンを再現'),
+      href: searchGuide + 'gortex-tls/',
+      retry: t('Check whether a custom provider has the same name.', '检查是否存在同名的自定义提供商。', '同名のカスタム設定を確認してください。')
+    },
+    custom: {
+      ...absent,
+      scope: 'Gortex · custom',
+      version: t('Your custom entry takes priority', '当前优先使用自定义配置', 'カスタム設定が優先されます'),
+      context: t(
+        'A local entry can override the preset. Inspect the destination and the key variable privately before running a search. You can compare them without deleting either configuration.',
+        '本地配置可以覆盖预设。搜索前先在本机核对目标地址和密钥变量，无需删除任何配置。',
+        'ローカル設定が優先されます。検索前に接続先とキーの環境変数を手元で確認します。設定の削除は不要です。'
+      ),
+      pairs: [['Gortex CLI', 'gortex provider show kunavo']],
+      warning: keyWarning, href: searchGuide + '#gortex',
+      retry: t('Verify the custom destination and its model list before choosing an ID.', '请先核对自定义地址及其模型列表，再选 ID。', 'カスタム接続先とモデル一覧を確認してから ID を選びます。')
+    }
+  }
+}
+
 const labels = {
+  chLabel: t('Which build are you using?', '你使用哪个版本？', 'どの版を使っていますか？'),
+  chPackage: t('6.2.0 / 6.3.0a37 or unsure', '6.2.0 / 6.3.0a37 或不确定', '6.2.0 / 6.3.0a37 または不明'),
+  chBuiltIn: t('Preset found locally', '已在本机找到预设', '手元でプリセットを確認済み'),
+  gxLabel: t('What does the source field say?', 'source 字段显示什么？', 'source 欄の表示は？'),
+  gxPackage: t('Unknown provider or unsure', '未知提供商或不确定', 'プロバイダー不明・未確認'),
+  gxBuiltIn: 'gateway preset',
+  gxCustom: 'custom',
   modeLabel: t('Does your LLM provider list include Kunavo?', '大模型提供商列表里有 Kunavo 吗？', 'LLM の一覧に Kunavo がありますか？'),
   legacy: t('No · OpenAI API', '没有 · 使用 OpenAI API', 'なし · OpenAI API'),
   native: t('Yes · Kunavo', '有 · 直接选择 Kunavo', 'あり · Kunavo'),
@@ -100,16 +186,21 @@ const labels = {
 }
 for (const [id, text] of Object.entries(labels)) $(id).textContent = text
 document.documentElement.lang = language
-document.title = labels.headline + ' · MoneyPrinterTurbo, Claude-Mem & OpenConnector'
+document.title = labels.headline + ' · Gortex, ChunkHound, MoneyPrinterTurbo, Claude-Mem & OpenConnector'
 function render() {
   const hash = location.hash.slice(1)
   const current = clients.includes(hash) ? hash : 'mpt'
   $('mode').hidden = current !== 'mpt'
   const builtIn = current === 'mpt' && $('preset').value === 'native'
-  const data = builtIn ? native : setup[current]
+  $('chBuild').hidden = current !== 'chunkhound'
+  $('gxBuild').hidden = current !== 'gortex'
+  const build = current === 'chunkhound' ? $('ch').value : current === 'gortex' ? $('gx').value : null
+  const data = build ? search[current][build] : builtIn ? native : setup[current]
   for (const a of document.querySelectorAll('header nav a')) {
     const url = new URL(a.href)
     url.hash = current
+    if (build) url.searchParams.set('build', build)
+    else url.searchParams.delete('build')
     if (builtIn) url.searchParams.set('preset', 'native')
     else url.searchParams.delete('preset')
     a.href = url.href
@@ -132,7 +223,9 @@ function render() {
     return div
   }))
   const prefix = language === 'en' ? '' : language + '/'
-  $('modelList').href = 'https://kunavo.com/' + prefix + 'models?utm_source=github_pages&utm_medium=referral&utm_campaign=connect_1215&utm_content=' + (builtIn ? 'mpt_native' : current)
+  const campaign = build ? 'code_search_1216' : 'connect_1215'
+  const content = build ? current + '_' + build : builtIn ? 'mpt_native' : current
+  $('modelList').href = 'https://kunavo.com/' + prefix + 'models?utm_source=github_pages&utm_medium=referral&utm_campaign=' + campaign + '&utm_content=' + content
   const selected = $('model').value
   const ok = selected === model
   const media = selected === 'veo-3'
@@ -141,8 +234,19 @@ function render() {
   $('state').textContent = ok ? 'POST /v1/chat/completions' : media ? t('Video only', '仅用于视频', '動画用') : t('Possible 404', '可能返回 404', '404 の可能性')
   $('result').textContent = ok ? t('The ID matches the chat endpoint', 'ID 与聊天接口匹配', 'チャット用の ID です') : media ? t('Choose a chat model', '请选择聊天模型', 'チャットモデルを選択') : t('Replace the shorthand', '请替换模型简称', '略称を置き換える')
   $('explain').textContent = ok ? t('The sample uses this exact spelling. Check access and pricing before making a request.', '请保留完整拼写。实际请求前先检查访问权限和价格。','この表記をそのまま使います。リクエスト前に権限と料金を確認してください。') : media ? t('A video ID can appear in the same catalog as chat IDs. Filter on the endpoint before copying a model name.', '视频模型也会出现在同一份目录中。请先按接口类型筛选，再复制模型名。','同じ一覧に動画用の ID も含まれます。エンドポイントの種類を確認してからモデル名をコピーします。') : data.retry
-  $('app').dataset.ready = ok ? 'yes' : 'no'
+  if (data.blocked && ok) {
+    $('state').textContent = t('Check provider first', '先核对提供商', '接続先を先に確認')
+    $('result').textContent = data.version
+    $('explain').textContent = data.retry
+  }
+  $('app').dataset.ready = ok && !data.blocked ? 'yes' : 'no'
   $('app').hidden = false
+}
+const initialBuild = new URLSearchParams(location.search).get('build')
+for (const [name, id] of [['gortex','gx'], ['chunkhound','ch']]) {
+  const selected = location.hash === '#' + name && Object.hasOwn(search[name], initialBuild)
+  $(id).value = selected ? initialBuild : 'package'
+  $(id).addEventListener('change', render)
 }
 window.addEventListener('hashchange',render)
 $('preset').value = new URLSearchParams(location.search).get('preset') === 'native' ? 'native' : 'legacy'
