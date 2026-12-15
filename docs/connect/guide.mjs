@@ -110,9 +110,9 @@ const search = {
       scope: 'ChunkHound · 109b8da',
       version: t('Select the LLM and model', '选择语言模型提供商和模型', 'LLM とモデルを選ぶ'),
       context: t(
-        'The tested commit 109b8da needs Python 3.14. Set CHUNKHOUND_LLM_API_KEY and a model. Check per-role and base URL overrides. Research also needs separate embedding and reranking support.',
-        '已验证的 109b8da 需要 Python 3.14。设置 CHUNKHOUND_LLM_API_KEY 和模型，并核对各角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
-        '検証した 109b8da は Python 3.14 が必要です。CHUNKHOUND_LLM_API_KEY とモデルを設定し、用途別の指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
+        'Use Python 3.14 for 109b8da. Build its native scanner from the same commit. Pairing it with native 6.3.0a37 can fail on max_depth before any LLM request. Set CHUNKHOUND_LLM_API_KEY and a model. Check per-role and base URL overrides. Research also needs separate embedding and reranking support.',
+        '使用 Python 3.14 和同一提交编译的原生扫描器。109b8da 搭配旧扩展 6.3.0a37 会在调用模型前报 max_depth 错误。设置 CHUNKHOUND_LLM_API_KEY 和模型，并核对各角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
+        '109b8da には Python 3.14 と同じコミットからビルドしたネイティブ拡張が必要です。拡張が 6.3.0a37 の場合、モデルを呼び出す前に max_depth エラーが出ます。CHUNKHOUND_LLM_API_KEY とモデルを設定し、用途別の指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
       ),
       pairs: [['CHUNKHOUND_LLM_PROVIDER', 'kunavo'], ['CHUNKHOUND_LLM_MODEL', model]],
       warning: keyWarning, label: checkLabel, href: searchGuide + '#chunkhound',
