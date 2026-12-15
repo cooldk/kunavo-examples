@@ -46,22 +46,22 @@ const setup = {
     retry: t('Stop capture, fix the ID and restart the worker. Some model refusals persist for the life of the process.', '先停用观察，修正 ID，再重启 worker。进程可能记住部分模型错误。', '記録を止めて ID を修正し、worker を再起動します。モデルのエラーをプロセス内で覚えていることがあります。')
   },
   oc: {
-    scope: t('Custom provider · v1.11.0', '自定义连接器 · v1.11.0', 'カスタムプロバイダー · v1.11.0'),
-    version: t('Load the host extension', '在宿主中加载扩展', 'ホストに拡張を追加'),
+    scope: t('Built-in provider · v1.12.0', '内置连接器 · v1.12.0', '内蔵プロバイダー · v1.12.0'),
+    version: t('Connect Kunavo', '连接 Kunavo', 'Kunavo に接続する'),
     context: t(
-      'Use customProviders in a dedicated Node runtime. This independent example checks the key with GET /v1/balance. It is separate from the bundled provider proposed in PR #1113.',
-      '在独立的 Node 实例中配置 customProviders。此示例通过 GET /v1/balance 验证密钥。PR #1113 仍是内置连接器提议，使用不同的操作名。',
-      '専用の Node 環境で customProviders を設定します。この例は GET /v1/balance でキーを検証します。組み込みを提案する PR #1113 とは操作名が異なります。'
+      'In the self-hosted console, connect Kunavo with a dedicated key. Grant only kunavo.list_chat_models to start. The older kunavo_local extension uses different actions.',
+      '在自托管控制台用专用密钥连接 Kunavo。先只授权 kunavo.list_chat_models。旧版 kunavo_local 扩展使用另一组操作名。',
+      'セルフホスト版の管理画面で専用キーを使って Kunavo に接続し、まず kunavo.list_chat_models だけを許可します。従来の kunavo_local 拡張とは操作名が異なります。'
     ),
-    pairs: [['GET /v1/models', 'kunavo_local.list_chat_models'], ['POST /v1/chat/completions', 'kunavo_local.ask']],
+    pairs: [['GET /v1/models', 'kunavo.list_chat_models'], ['POST /v1/chat/completions', 'kunavo.create_chat_completion']],
     warning: t(
-      'Only discovery is enabled by default. The host must opt in and pin one model before using ask. Live chat is billable. Use the offline test first.',
-      '默认只启用模型查询。使用 ask 前需要宿主明确开启并指定一个模型。在线聊天会计费，请先运行离线测试。',
-      '初期設定は一覧取得のみです。ask の利用にはホスト側での明示的な許可とモデルの指定が必要です。実際のチャットは有料です。先にオフラインで試してください。'
+      'Both actions are marked read. Chat is billable and supports non-streaming requests only. Short prompts and replies can appear in local run history.',
+      '两个操作都标记为 read。聊天会计费，仅支持非流式请求。本地运行历史可能保留短消息和回复。',
+      'どちらも read に分類されます。チャットは有料で、非ストリーミングのみ対応します。短い入力や応答がローカルの実行履歴に残ることがあります。'
     ),
     label: t('Run the offline test', '运行离线测试', 'オフラインで試す'),
-    href: repo + 'open-connector/' + (language === 'zh' ? 'README.zh.md' : ''),
-    retry: t('Run list_chat_models again. Check usage before repeating a failed request.', '重新执行 list_chat_models。重发失败请求前先核对用量。', 'list_chat_models を再実行し、再送前に使用量を確認してください。')
+    href: repo + 'open-connector/' + (language === 'en' ? '' : 'README.' + language + '.md'),
+    retry: t('Select an exact ID from list_chat_models. Check usage before retrying chat.', '从 list_chat_models 选择完整 ID。重发聊天请求前先核对用量。', 'list_chat_models の一覧から正確な ID を選び、再送前に利用量を確認してください。')
   }
 }
 const labels = {

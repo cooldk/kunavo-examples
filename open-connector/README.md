@@ -1,39 +1,49 @@
-# Run a host-side Kunavo provider in OpenConnector 1.11.0
+# Find a Kunavo chat model in OpenConnector 1.12.0
 
-Kunavo’s operator built and tested this example with OpenAI Codex. [中文说明](README.zh.md)
+We operate Kunavo and used OpenAI Codex to build and test this guide. [中文](README.zh.md) · [日本語](README.ja.md)
 
-Use this if you embed the Node runtime and control its startup options. It uses the released [customProviders interface](https://github.com/oomol-lab/open-connector/blob/main/docs/headless.md#custom-providers). The service ID is `kunavo_local`. The separate [proposal for a bundled connector](https://github.com/oomol-lab/open-connector/pull/1113) uses different action IDs. Installing the stock app alone won’t add either of these local actions.
+[OpenConnector 1.12.0](https://github.com/oomol-lab/open-connector/releases/tag/v1.12.0) ships the [Kunavo provider](https://github.com/oomol-lab/open-connector/tree/v1.12.0/src/providers/kunavo). Sending `sonnet` directly can still produce a 404. Start with `kunavo.list_chat_models` and choose an exact ID.
 
-## Check the integration offline
+| Runtime | List action | Chat action |
+| --- | --- | --- |
+| Self-hosted 1.12.0 with Kunavo bundled | `kunavo.list_chat_models` | `kunavo.create_chat_completion` |
+| [1.11.0 with our optional Node host extension](HOST-1.11.md) | `kunavo_local.list_chat_models` | `kunavo_local.ask` |
 
-Use Node 24.24.0 and npm. Inside this directory, install the pinned dependencies and run the exercise in its own process.
+When upgrading, create a connection for `kunavo`, update grants and check the response shape. The older extension returns `ids` and accepts `secretPrompt`. The built-in actions use model records and a `messages` array. Installing the client SDK alone cannot upgrade a server.
+
+## Try it without an account
+
+From this repository’s root, using Node 24.24.0 and npm, run the following commands.
 
 ```sh
-npm ci --ignore-scripts
+cd open-connector/native
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 ```
 
-Installation downloads packages. The exercise starts three real, temporary OpenConnector runtimes with SQLite and sends local requests to their in-process Fetch handlers. It replaces DNS and HTTP with fixtures before importing the runtime. It needs no account or API key. Keep those replacements in the test process. Never import `check.mjs` into an application.
+Installation downloads the pinned packages. The tests use synthetic credentials and intercept all provider traffic. [The SDK check](native/check.mjs) verifies the connection name, malformed responses and a missing ID. [The runtime check](native/runtime-check.mjs) starts two temporary SQLite runtimes, blocks a chat call under a discovery-only policy, and simulates a reply and errors. Expect eight PASS lines. Run the checks in separate processes as shown. The runtime check replaces DNS and Fetch for its process.
 
-Expect five PASS lines, including discovery, a rejected video model and a chat request with a synthetic answer. The tests also cover redirection, malformed data and a model disappearing after discovery. These tests do not measure availability, pricing or latency.
+## List models on your own gateway
 
-**Check local storage too.** We found ordinary prompt and answer fields in the default SQLite action history even with a credential encryption key. With the field names `secretPrompt` and `secretAnswer`, this version recorded `[redacted]` for both in the successful action summary. The test verifies the stored row. Recheck after upgrades. This is a naming convention, not encryption. The caller and provider still receive the text. Logs, backups and third-party systems need separate controls. Use synthetic content for testing.
+1. In the self-hosted Web Console, open Kunavo and connect a [dedicated key with a spending limit](https://kunavo.com/docs/authentication?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=oc_native_1215&utm_content=setup_en#api-keys). Paste the key without `Bearer`. Validation calls `GET /v1/balance`. The server stores the key. Record the connection name.
+2. Under Access, issue a runtime token allowing only `kunavo.list_chat_models` for that connection. **Both actions are marked `read`. The chat action costs money.** Avoid a blanket read grant.
+3. Supply `OO_CONNECTOR_URL` (your HTTPS gateway base URL, without `/v1`), `OO_CONNECTOR_TOKEN` (runtime token) and `KUNAVO_CONNECTION` (connection name) through your environment. Keep the provider key and admin token on the server.
 
-## Embed it in a dedicated host
+From `open-connector/native`, run [the discovery script](native/list.mjs) with `node list.mjs`. It uses the [JavaScript SDK](https://github.com/oomol-lab/connector-sdk#self-hosted-runtime) and prints chat IDs and token limits. The SDK unwraps one envelope, so records are at `result.data`. With raw HTTP, POST `{"input":{}}` to `/v1/actions/kunavo.list_chat_models` with the runtime bearer token and `x-oo-connector-alias`. Records are at `response.data.data` in the decoded body.
 
-Copy [kunavo.mjs](kunavo.mjs) into a Node host using the same package version. Supply isolated storage and your own distinct, securely stored admin token, runtime token and encryption key. Your application supplies `hostOptions` and handles authentication. The policy below applies to the whole runtime, including any other provider. Use a separate instance.
+If you already use the [separate oo CLI](https://github.com/oomol-lab/oo-cli/blob/main/docs/self-hosted-connector.md), the equivalent discovery commands are below. Start a new shell with the three variables exported. The guards prevent fallback to a hosted account.
 
-```js
-import { createConnectorRuntime } from '@oomol-lab/open-connector'
-import { kunavoOnly } from './kunavo.mjs'
-
-const runtime = await createConnectorRuntime({ ...hostOptions, ...kunavoOnly() })
-// When the host shuts down, await runtime.close()
+```sh
+(
+  set -eu
+  : "${OO_CONNECTOR_URL:?}" "${OO_CONNECTOR_TOKEN:?}" "${KUNAVO_CONNECTION:?}"
+  oo connector schema kunavo.list_chat_models
+  oo connector run kunavo --action list_chat_models --connection-name "$KUNAVO_CONNECTION" --data '{}'
+)
 ```
 
-1. Connect a dedicated, spending-limited key from a trusted backend with the admin token via `POST /v1/connections/kunavo_local/connect/api-key`. The JSON body has one field, `apiKey`. Do not log the body or expose admin routes to a browser. The runtime stores the credential. Validation makes a read-only [balance request](https://kunavo.com/docs/usage?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=connect_1215&utm_content=oc_setup#balance) and returns only the key ID in the provider profile.
-2. Take `data.alias` from that response. Send it as `x-oo-connector-alias` with a scoped runtime token to `POST /v1/actions/kunavo_local.list_chat_models`, with body `{"input":{}}`. The IDs in `data.ids` have `kunavo.endpoint` equal to `chat`. A listing does not guarantee access or credit.
-3. Stop here for discovery only. To allow billing, check [rates](https://kunavo.com/pricing) and [data retention](https://kunavo.com/legal/privacy) first. Prompts and outputs may be retained for up to 180 days. Recreate the dedicated runtime with `kunavoOnly({ allowPaidChat: true, model: chosenId })` using one reviewed ID. Limit the key’s monthly spend and the host’s request rate. This is a host-wide opt-in. Callers with permission can invoke the action repeatedly. The output limit applies per request. It does not cap total spend. Check automatic recharge settings before enabling this action.
-4. With that explicit opt-in, `POST /v1/actions/kunavo_local.ask` accepts `{"input":{"secretPrompt":"Say hello"}}` using the same alias. It checks the catalog again before one non-streaming chat call. It accepts at most 2,000 UTF-16 code units and sets `max_tokens` to 128. It returns text in `data.secretAnswer` only for a nonempty reply with `finish_reason: stop`. Truncated or filtered replies still require a usage check. No history, tools or automatic model switching.
+## Prepare a chat request locally
 
-On a 404, compare the exact model ID against discovery again. A gateway or runtime can wrap an upstream error in a different HTTP status. On a timeout, missing answer or 5xx, examine usage before repeating the action. Disable automatic client retries. A request may be billed even if the response is lost.
+[prepareChat](native/discovery.mjs) builds an input object without sending it. Pass the current rows from `discoveryClient(options)()`, one exact ID and a nonempty message. The helper limits output to 32 tokens or the smaller advertised maximum. It rejects missing IDs before any chat request. Direct calls to the native chat action skip this check.
+
+Only after reviewing [rates](https://kunavo.com/pricing) and [retention](https://kunavo.com/legal/privacy), authorize the chat action separately if needed. The connector supports non-streaming chat. A timeout can still be billable. Set SDK `maxRetries` to `0` and check usage before retrying. We found both short fixture messages and replies in SQLite run history with credential encryption enabled. Protect that directory and avoid sensitive inputs. No live inference was tested.
