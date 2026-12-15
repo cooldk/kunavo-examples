@@ -51,6 +51,23 @@ Keep this pipe local. A custom provider can include private headers. Do not past
 
 For a deeper check, [replay three turns through the Gortex agent loop on a local TLS server](gortex-tls/). It covers tool results, a retry and rejection paths. To run the nine local checker tests, use `python3 -B -m unittest -v`.
 
+### Using v0.64.14 without a built-in preset
+
+A build of main at `47c1ced` and a build of the release tag both printed `v0.64.14` locally. Check the actual provider as shown above. For these two revisions, use the project's source build instructions if you build from source. The module's replace directives prevented installing the CLI with a versioned `go install` in the test environment.
+
+If you have the older binary and need a local entry, choose an unused name such as `kunavo-manual`. The following command writes a custom provider. It stores the name of the environment variable and leaves the name `kunavo` available for the built-in preset after an upgrade.
+
+```sh
+gortex provider add kunavo-manual \
+  --base-url https://api.kunavo.com/v1 \
+  --model claude-haiku-4-5 \
+  --api-key-env KUNAVO_API_KEY \
+  --schema-mode prompt --prompt-profile frontier
+gortex provider show kunavo-manual
+```
+
+Check the displayed fields locally. Select the custom entry with `GORTEX_LLM_PROVIDER=kunavo-manual` only for the process where you want to use it. Supply the key separately. The five configuration fields matched the merged preset on a fresh test profile. This manual entry will still have a custom source.
+
 ## Before real use
 
 A remote LLM can receive source excerpts and search results. Use only repositories you are allowed to send to an external service. Review [data handling](https://kunavo.com/legal/privacy), [key management](https://kunavo.com/docs/authentication?utm_source=github.com&utm_medium=referral&utm_campaign=code_search_1216&utm_content=keys) and [usage prices](https://kunavo.com/pricing) first. Live requests can incur charges. A successful local check does not confirm the effective routing of a live request.
