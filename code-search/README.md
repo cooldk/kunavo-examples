@@ -1,0 +1,50 @@
+# Does my code search client include the Kunavo preset?
+
+If a client rejects a provider name before sending a request, rotating keys won't fix it. First check what the installed build recognizes. In Gortex a user-defined entry can also override a built-in one, even when both have the same name.
+
+Maintained by Kunavo's operator. These AI-assisted checks use local files or a pipe. They need no key or account. They do not test network access, billing or the quality of the model.
+
+## ChunkHound
+
+From this directory, run the Python interpreter **in the environment containing ChunkHound**. Version 3.14 is recommended for reading current ChunkHound source. The script uses only the standard library.
+
+```sh
+python3 -I check.py chunkhound
+```
+
+If the client is installed separately (for example, with a tool manager), the default interpreter may not see it. To inspect a particular checkout or a site-packages directory, pass the parent of the `chunkhound/` package.
+
+```sh
+python3 -I check.py chunkhound --root /path/to/checkout
+```
+
+The script parses the provider type, the CLI choices and the registry without importing ChunkHound. A model ID needs to be specified separately. These are the results on the **tested artifacts**.
+
+| Artifact | Bundled `kunavo` entry |
+| --- | --- |
+| [6.2.0 source distribution](https://pypi.org/project/chunkhound/6.2.0/) | missing |
+| [6.3.0a37 source distribution](https://pypi.org/project/chunkhound/6.3.0a37/) | missing |
+| [109b8da, the merge of #658](https://github.com/chunkhound/chunkhound/commit/109b8dab04fa6dc651640dbea88e63819b9c757b) | present |
+
+On a build with the entry, the provider is `kunavo` and an example chat model is `claude-haiku-4-5`. The corresponding environment variables are `CHUNKHOUND_LLM_PROVIDER`, `CHUNKHOUND_LLM_MODEL` and `CHUNKHOUND_LLM_API_KEY`. Check existing base URL and role-specific overrides first. This configures the LLM only. Research has [additional embedding and reranking requirements](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/chunkhound/api/cli/parsers/research_parser.py).
+
+## Gortex
+
+The [tested staging revision](https://github.com/zzet/gortex/commit/f99cc7e156e770b64dcc249668a7a847d220e7d6) includes the preset. [v0.64.14](https://github.com/zzet/gortex/releases/tag/v0.64.14) does not. Check your own binary from a trusted working directory.
+
+```sh
+gortex provider show kunavo | python3 -I check.py gortex
+```
+
+Keep this pipe local. A custom provider can include private headers. Do not paste the raw report into a support ticket. The script prints only a status message. To try a public sample before touching your configuration, run `python3 -I check.py gortex < gortex-example.txt`.
+
+- **present (0)** means the inspected entry matches the expected preset. Gortex defaults to `claude-haiku-4-5`, uses `KUNAVO_API_KEY` and sends the schema in the prompt. Verify environment and project overrides separately.
+- **custom (1)** means Gortex selected a custom provider. Check its destination and key variable before making a request. No files need to be deleted.
+- **missing (1)** means the inspected ChunkHound source does not list this provider.
+- **unknown (2)** covers missing files, empty input or unexpected layouts. If Gortex itself reported an unknown provider, the pipe received no usable report. Check that client's version and its own diagnostic.
+
+For a deeper check, [replay three turns through the Gortex agent loop on a local TLS server](gortex-tls/). It covers tool results, a retry and rejection paths. To run the nine local checker tests, use `python3 -B -m unittest -v`.
+
+## Before real use
+
+A remote LLM can receive source excerpts and search results. Use only repositories you are allowed to send to an external service. Review [data handling](https://kunavo.com/legal/privacy), [key management](https://kunavo.com/docs/authentication?utm_source=github.com&utm_medium=referral&utm_campaign=code_search_1216&utm_content=keys) and [usage prices](https://kunavo.com/pricing) first. Live requests can incur charges. A successful local check does not confirm the effective routing of a live request.

@@ -106,6 +106,8 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 
 ## Using it from a tool instead of from code
 
+[Check the installed ChunkHound or Gortex preset](code-search/) before adding a key. Compare published packages with source builds, detect a custom Gortex override and replay a three-turn agent search over local TLS.
+
 [Compare connection settings and 404 checks](https://cooldk.github.io/kunavo-examples/connect/) for three clients. Choose a client to see how to configure it, which calls can cost money and what to check before retrying.
 
 [Check which MoneyPrinterTurbo settings to use](moneyprinterturbo/) for the built-in Kunavo option or older releases with a separate profile for scripts and search terms. Reproduce how a successful connection test can leave the previous provider active.
