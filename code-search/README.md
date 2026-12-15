@@ -36,7 +36,7 @@ On a build with the entry, the provider is `kunavo` and an example chat model is
 
 ## Gortex
 
-The [tested staging revision](https://github.com/zzet/gortex/commit/b568b69e4c924d23123eed1fdb9b313ff08dab41) includes the preset. [v0.64.14](https://github.com/zzet/gortex/releases/tag/v0.64.14) does not. Check your own binary from a trusted working directory.
+The [tested main commit](https://github.com/zzet/gortex/commit/47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff) includes the preset documented in the [Gortex LLM guide](https://github.com/zzet/gortex/blob/47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff/docs/llm.md). [v0.64.14](https://github.com/zzet/gortex/releases/tag/v0.64.14) does not. Check your own binary from a trusted working directory.
 
 ```sh
 gortex provider show kunavo | python3 -I check.py gortex

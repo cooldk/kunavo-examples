@@ -124,16 +124,16 @@ const search = {
       ...absent,
       scope: 'Gortex · v0.64.14',
       context: t(
-        'This release lacks the built-in Kunavo entry. Run the command locally and read the source field. A custom provider named kunavo may exist even on this release.',
-        '这个正式版没有内置 Kunavo。请在本机执行命令并查看 source 字段。即使是这个版本，也可能存在名为 kunavo 的自定义配置。',
-        'この版には Kunavo が組み込まれていません。手元で実行し、source 欄を確認します。この版にも同名のカスタム設定がある場合があります。'
+        'The v0.64.14 release lacks the preset. Main commit 47c1ced includes it. Check the installed binary even when the version strings match. Run the command locally and read the source field. A custom provider named kunavo may exist even on this release.',
+        'v0.64.14 发行包没有内置预设，主干 47c1ced 已包含。即使版本号相同，也要检查实际安装的程序。请在本机执行命令并查看 source 字段。即使是这个版本，也可能存在名为 kunavo 的自定义配置。',
+        'v0.64.14 の配布版にはプリセットがなく、main の 47c1ced にはあります。バージョン番号が同じでも実際の動作を確認してください。手元で実行し、source 欄を確認します。この版にも同名のカスタム設定がある場合があります。'
       ),
       pairs: [['Gortex CLI', 'gortex provider show kunavo']],
       warning: t('Keep the output local. Custom headers may contain private values.', '输出仅在本机查看，自定义请求头里可能有敏感信息。', '独自ヘッダーには秘密の値が含まれることがあります。出力は共有しないでください。'),
       href: searchGuide + '#gortex'
     },
     builtin: {
-      scope: 'Gortex · staging b568b69',
+      scope: 'Gortex · main 47c1ced',
       version: t('Verify the built-in defaults', '核对内置默认配置', '組み込み設定を確認'),
       context: t(
         'Use these values only if the source is “gateway preset”. Check project overrides before providing KUNAVO_API_KEY. The tested build puts the schema in the prompt.',
@@ -162,6 +162,7 @@ const search = {
 }
 
 const labels = {
+  sdkLink: t('Compare model IDs across clients ↗', '对照各客户端的模型 ID 写法 ↗', 'クライアントごとのモデル ID を比較 ↗'),
   chLabel: t('Which build are you using?', '你使用哪个版本？', 'どの版を使っていますか？'),
   chPackage: t('6.2.0 / 6.3.0a37 or unsure', '6.2.0 / 6.3.0a37 或不确定', '6.2.0 / 6.3.0a37 または不明'),
   chBuiltIn: t('Preset found locally', '已在本机找到预设', '手元でプリセットを確認済み'),
@@ -242,6 +243,7 @@ function render() {
   $('app').dataset.ready = ok && !data.blocked ? 'yes' : 'no'
   $('app').hidden = false
 }
+$('sdkLink').href = '../routes/?lang=' + language
 const initialBuild = new URLSearchParams(location.search).get('build')
 for (const [name, id] of [['gortex','gx'], ['chunkhound','ch']]) {
   const selected = location.hash === '#' + name && Object.hasOwn(search[name], initialBuild)
