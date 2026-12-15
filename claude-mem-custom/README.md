@@ -1,6 +1,6 @@
 # Use Kunavo with Claude-Mem’s custom endpoint
 
-This independent guide comes from the Kunavo operator and was prepared with OpenAI Codex. It uses Claude-Mem’s existing [OpenAI-compatible provider](https://docs.claude-mem.ai/usage/openai-compatible-provider) with the `custom` preset. We checked local worker releases [17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1), [17.6.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.6.0) and [17.7.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.7.0). None includes a named Kunavo preset.
+This independent guide comes from the Kunavo operator and was prepared with OpenAI Codex. It uses Claude-Mem’s existing [OpenAI-compatible provider](https://docs.claude-mem.ai/usage/openai-compatible-provider) with the `custom` preset. We checked local worker releases [17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1), [17.6.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.6.0), [17.7.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.7.0), [17.8.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.8.0) and [17.9.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.9.0). None includes a named Kunavo preset.
 
 [中文说明](README.zh.md)
 
@@ -12,14 +12,14 @@ This independent guide comes from the Kunavo operator and was prepared with Open
 
 Use only material you are authorized to share under those conditions. If your project requires a particular upstream channel, finalized terms or shorter retention, leave capture off until you can verify those requirements. The sample enables [pattern-based redaction](https://docs.claude-mem.ai/usage/auto-redaction), which can miss sensitive content.
 
-**Upgrading an earlier copy?** In 17.6.0 and 17.7.0, enabling ordinary capture also enables local transcript storage and an extra conversation analysis request on eligible turns by default. That request may cost money. Keep both of these settings at `"false"` even during a paid test.
+**Upgrading an earlier copy?** In 17.6.0, 17.7.0, 17.8.0 and 17.9.0, enabling ordinary capture also enables local transcript storage and an extra conversation analysis request on eligible turns by default. That request may cost money. Keep both of these settings at `"false"` even during a paid test.
 
 - `CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED` set to `"false"` stops the worker from saving new transcript segments. Existing data remains.
 - `CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED` set to `"false"` skips the additional conversation analysis. Ordinary observation and summary requests can still send content and incur charges.
 
 Update the sample and checker together. Check the worker’s launch environment for overrides before enabling capture.
 
-[Reproduce the five settings combinations](turn-check/) with Node 24 and four pinned v17.7.0 source files. No running worker or API key is needed.
+[Reproduce the five settings combinations](turn-check/) with Node 24 and four pinned source files shared by v17.7.0, v17.8.0 and v17.9.0. No running worker or API key is needed.
 
 ## Prepare a clean profile with capture off
 
@@ -64,6 +64,6 @@ After confirming the settings, approve a small positive limit on that dedicated 
 | 404 for a model | Check the exact chat ID and URL. A recognized model refusal can be remembered in this worker process. Correct the settings and restart before retrying. |
 | 402 or a limit reached | Pause and inspect spend. Keep [quota fallback](https://docs.claude-mem.ai/usage/quota-fallback) explicitly `off`. An empty value means Claude. Compatible endpoint fallbacks and extra keys use separate settings. |
 
-We ran 29 checks on each release’s unmodified worker source using synthetic data and intercepted requests. Six additional checks on 17.6.0 and 17.7.0 used in-memory SQLite to verify the two new settings. With ordinary capture enabled, the revised sample kept no transcript segments and made no extra analysis request for our test turn. Live authentication, paid inference and end-to-end editor behavior remain unverified. Recheck the behavior after an upgrade.
+We ran 29 checks on each release’s unmodified worker source using synthetic data and intercepted requests. Six additional checks on 17.6.0, 17.7.0, 17.8.0 and 17.9.0 used in-memory SQLite to verify the two new settings. With ordinary capture enabled, the revised sample kept no transcript segments and made no extra analysis request for our test turn. Live authentication, paid inference and end-to-end editor behavior remain unverified. Recheck the behavior after an upgrade.
 
 To reproduce the offline file checks on macOS or Linux, use a clean shell without provider environment variables in a disposable test account. Run `python3 -I -S test-stage.py` in this folder. These 36 checks use temporary files and synthetic values. They do not start Claude-Mem.

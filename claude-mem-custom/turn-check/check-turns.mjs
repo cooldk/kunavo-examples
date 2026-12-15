@@ -1,4 +1,4 @@
-// Offline flag checks for Claude-Mem v17.7.0, commit a42a878d2cd60169b5bde1757484b8fd74b5dddc.
+// Offline flag checks for Claude-Mem v17.7.0, v17.8.0 and v17.9.0.
 // See README.ja.md for the read-only Node.js 24 invocation.
 // This file includes no upstream implementation. It checks four SHA-256 pins
 // before running three small boolean functions from your own release copy.
@@ -84,13 +84,13 @@ function check(root) {
 }
 
 if (process.argv.length !== 3) {
-  console.error('Usage: node check-turns.mjs /path/to/claude-mem-v17.7.0');
+  console.error('Usage: node check-turns.mjs /path/to/claude-mem-v17.9.0');
   process.exitCode = 2;
 } else {
   try {
     check(process.argv[2]);
   } catch {
-    console.error('STOP — use the four unchanged v17.7.0 source files with local read access.');
+    console.error('STOP — use the four unchanged v17.7.0, v17.8.0 or v17.9.0 source files with local read access.');
     process.exitCode = 1;
   }
 }
