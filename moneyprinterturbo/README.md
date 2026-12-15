@@ -1,6 +1,27 @@
 We operate Kunavo and used AI to write and test this example. 我们运营 Kunavo，并使用 AI 辅助编写和验证本示例。
 
-# Kunavo chat in MoneyPrinterTurbo v1.3.13 & v1.3.12 · 文案与搜索词
+# MoneyPrinterTurbo · Which provider should I choose? / 该选哪个服务商？
+
+**Check the LLM provider list first.** Both the [v1.3.13 release](https://github.com/harry0703/MoneyPrinterTurbo/blob/9cd4b27d170ef039b462db7f1d0fd62b705eb193/app/__init__.py) and the [source build we verified](https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/__init__.py) report `1.3.13`. Only the second contains [the Kunavo preset](https://github.com/harry0703/MoneyPrinterTurbo/blob/7d1759dade5bf68473be3c5f03d3980e24cbd26b/app/providers/llm/definitions/kunavo.py). [Compare both setups locally](https://cooldk.github.io/kunavo-examples/connect/?preset=native#mpt) without entering a key.
+
+**先看大模型提供商列表。** v1.3.13 正式版和本次验证的源码都显示 1.3.13。源码已合入 Kunavo 预设。可用[中文对照工具](https://cooldk.github.io/kunavo-examples/connect/?lang=zh&preset=native#mpt)查看两种配置，全程无需密钥。
+
+## Native
+
+**If Kunavo appears** in Settings → LLM Settings, use its own fields. This covers script and search term generation. Video generation uses separate settings. The connection test can send a paid text request even before you activate the provider. Use a dedicated low-limit key, keep the private profile on your machine and never post its `config.toml`. It stores both keys in plain text.
+
+1. Open **Kunavo**. In a new profile, leave its URL and model blank to select `https://api.kunavo.com/v1` and `claude-haiku-4-5`. Check for saved overrides before entering your [Kunavo key](https://kunavo.com/docs/authentication?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=mpt_preset_1215&utm_content=setup#api-keys) in the Kunavo panel.
+2. Click **Use this provider** if shown. Check `llm_provider = "kunavo"` under `[app]`. A connection test alone leaves the active provider unchanged.
+3. To return to OpenAI, choose **OpenAI API** and activate it. The preset has separate fields for the two keys, models and base URLs. Changing the active provider leaves both keys on disk.
+
+**如果列表有 Kunavo**，请在“设置 → 大模型设置”打开 Kunavo 面板。此设置仅涉及文案、搜索词等文本，视频生成需另行设置。测试连接也可能产生费用。请使用设置小额限额的专用密钥，妥善保管配置文件，两套密钥都会明文保存在 `config.toml` 中。
+
+1. 新配置中将 Kunavo 的地址和模型留空，默认使用 `https://api.kunavo.com/v1` 和 `claude-haiku-4-5`。已有配置请先检查地址和模型有无覆盖，再填 Kunavo 专用密钥。
+2. 如显示“设为当前服务商”，请点击。确认 `[app]` 下的 `llm_provider = "kunavo"`。测试连接不会切换实际使用的服务商。
+3. 切回时选中并启用 **OpenAI API**。两套密钥、地址和模型分别保存，切换后密钥仍在本机。
+
+## If Kunavo is missing / 如果列表没有 Kunavo
+
 
 [v1.3.13](https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.13) · [v1.3.12](https://github.com/harry0703/MoneyPrinterTurbo/releases/tag/v1.3.12) · [Kunavo key setup](https://kunavo.com/docs/authentication?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=connect_1215&utm_content=mpt_setup#api-keys) · [Model IDs](https://kunavo.com/models)
 
@@ -43,7 +64,7 @@ To return to your original profile, stop the app and relaunch as usual in your o
 
 ## Offline check / 离线验证
 
-The [same script](check_mpt_1312.py) checks both releases. It keeps the original filename for existing links. On v1.3.13 it exercises the browse and activation callbacks with simulated UI state. Run it from the unmodified release root with its Python 3.11 environment. It uses a temporary profile and simulated responses. Live service availability remains unverified. 两个版本共用原文件名的脚本。v1.3.13 另用模拟界面状态验证浏览和启用操作。请在原始发布版根目录用其 Python 3.11 环境运行，测试只用临时配置和模拟响应，未验证在线服务可用性。
+The [same script](check_mpt_1312.py) checks both releases and [source build 7d1759d](https://github.com/harry0703/MoneyPrinterTurbo/tree/7d1759dade5bf68473be3c5f03d3980e24cbd26b). It keeps the original filename for existing links. On the source build it also verifies that a missing Kunavo key stops the request even when an OpenAI key exists, then switches back and checks that the original OpenAI values survived. On v1.3.13 it exercises the browse and activation callbacks with simulated UI state. Run it from the unmodified release root with its Python 3.11 environment. It uses a temporary profile and simulated responses. Live service availability remains unverified. 两个发布版和上方指定源码共用同一个脚本。源码另验证缺少 Kunavo 密钥时不会借用 OpenAI 密钥，以及切回后原配置是否保留。v1.3.13 另用模拟界面状态验证浏览和启用操作。请在原始发布版根目录用其 Python 3.11 环境运行，测试只用临时配置和模拟响应，未验证在线服务可用性。
 
 ```sh
 python -I -B /path/to/check_mpt_1312.py

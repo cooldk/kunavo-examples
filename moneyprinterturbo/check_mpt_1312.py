@@ -1,4 +1,4 @@
-"""Run with python -I -B path/to/check_mpt_1312.py in a clean v1.3.12 or v1.3.13 checkout.
+"""Run with python -I -B path/to/check_mpt_1312.py from a supported MoneyPrinterTurbo checkout.
 
 This test uses an isolated MPT_HOME and synthetic data. No inference or video calls.
 """
@@ -49,6 +49,16 @@ HASHES = {
 }
 
 
+# The source build has the same __version__ as the tag, but adds a separate provider.
+NATIVE = "7d1759d"
+HASHES[NATIVE] = {
+    **HASHES["1.3.13"],
+    "config.example.toml": "f8582bffec36b12778c1be2bcbe1770d698b952c60f2b9b58e637c3c33a4ae57",
+    "app/models/llm_provider.py": "ee43754259aa1380f22c046a6e7e15a6c9a5c58c1ccf5cd12e9af6494b9cb1da",
+    "app/providers/llm/definitions/kunavo.py": "cbd521fe2b7ab5830a7ccd9bfdb44fa41c39cd948ecd1e4faa1d67855ac02689",
+}
+
+
 def release():
     for version, files in HASHES.items():
         for filename, digest in files.items():
@@ -57,7 +67,7 @@ def release():
                 break
         else:
             return version
-    raise SystemExit("Expected an unmodified v1.3.12 or v1.3.13 source tree.")
+    raise SystemExit("Use v1.3.12, v1.3.13 or commit 7d1759d from the guide.")
 
 
 def check(directory, version):
@@ -82,14 +92,23 @@ def check(directory, version):
     from app.models.llm_provider import get_llm_provider, normalize_provider_override
     from app.services import llm
 
-    assert __version__ == version and get_llm_provider("kunavo") is None
+    native = version == NATIVE
+    assert __version__ == ("1.3.13" if native else version)
+    target = "kunavo" if native else "openai"
+    assert (get_llm_provider("kunavo") is not None) == native
     path = Path(config.config_file).resolve()
     assert path == root / "config.toml"
     provider = get_llm_provider("openai")
     assert provider.adapter == "openai_compatible" and provider.requires_api_key
     assert provider.resolve_base_url("") == "https://api.openai.com/v1"
     assert provider.resolve_model_name("") == "gpt-5.5"
-    print(f"PASS v{version} blank OpenAI fields resolve to the OpenAI endpoint and model")
+    print(f"PASS {version} blank OpenAI fields resolve to the OpenAI endpoint and model")
+
+    if native:
+        provider = get_llm_provider(target)
+        assert provider.adapter == "openai_compatible" and provider.requires_api_key
+        assert provider.resolve_base_url("") == BASE and provider.resolve_model_name("") == MODEL
+        print("PASS blank Kunavo fields resolve to the Kunavo chat endpoint and model")
 
     def save(**fields):
         for name, value in fields.items():
@@ -101,22 +120,22 @@ def check(directory, version):
 
     # These are the persistence calls used by the settings panel.
     # In 1.3.13, the provider being edited may differ from the active provider.
-    if version == "1.3.13":
+    if version != "1.3.12":
         ui = SimpleNamespace(session_state={})
         # Isolate the two callbacks from the Streamlit runtime and speech services.
         stubs = {"streamlit": ui, "webui.settings.tts": SimpleNamespace(tts_config_snapshots=None)}
         with patch.dict(sys.modules, stubs):
             from webui.settings import navigation
         assert config.app["llm_provider"] == "moonshot"
-        navigation.select_llm_for_settings("openai")
-        assert ui.session_state["settings_llm_browse"] == "openai"
+        navigation.select_llm_for_settings(target)
+        assert ui.session_state["settings_llm_browse"] == target
         assert config.app["llm_provider"] == "moonshot"
     else:
         save(llm_provider="openai")
 
     def test_selected():
         # Recreate the connection button's override without changing the active provider.
-        if version == "1.3.13":
+        if version != "1.3.12":
             snapshot = config.snapshot_config_with_pending(config.app)
             selected = ui.session_state["settings_llm_browse"]
             return llm.test_connection(app_config={**snapshot, "llm_provider": selected})
@@ -126,8 +145,10 @@ def check(directory, version):
                   openai_base_url="https://old.example/v1", openai_model_name="fixture-model")
     prior_image_settings = {k: v for k, v in before.items() if k.startswith("openai_image_")}
     assert prior_image_settings
-    save(openai_api_key="", openai_base_url=normalize_provider_override(BASE, provider.default_base_url),
-         openai_model_name=normalize_provider_override(MODEL, provider.default_model))
+    key, url, model = [provider.config_key(s) if native else f"openai_{s}"
+                       for s in ("api_key", "base_url", "model_name")]
+    save(**{key: "", url: normalize_provider_override(BASE, provider.default_base_url),
+            model: normalize_provider_override(MODEL, provider.default_model)})
     issued, closed = [], []
     close = OpenAI.close
     script = "Morning light rolls across the lake."
@@ -166,24 +187,31 @@ def check(directory, version):
         assert not ok and "api_key is not set" in error and not issued
         print("PASS blank key stops before any request")
 
-        current = save(openai_api_key=FIXTURE)
+        if native:
+            print("PASS existing OpenAI key is never used as a Kunavo fallback")
+        current = save(**{key: FIXTURE})
         persisted = tomllib.loads(path.read_text(encoding="utf-8"))["app"]
-        assert persisted["openai_api_key"] == FIXTURE and FIXTURE in path.read_text(encoding="utf-8")
-        assert current["openai_base_url"] == BASE and current["openai_model_name"] == MODEL
+        assert persisted[key] == FIXTURE and FIXTURE in path.read_text(encoding="utf-8")
+        assert current[url] == ("" if native else BASE)
+        assert current[model] == ("" if native else MODEL)
         assert all(current[k] == v for k, v in prior_image_settings.items())
         fields = ("openai_api_key", "openai_base_url", "openai_model_name")
-        assert all(current[key] != before[key] for key in fields)
-        print("PASS this profile replaced OpenAI settings and saved the key in plain text")
+        if native:
+            assert all(persisted[k] == before[k] for k in fields)
+            print("PASS OpenAI profile preserved and separate Kunavo key stored in plain text")
+        else:
+            assert all(current[k] != before[k] for k in fields)
+            print("PASS this profile replaced OpenAI settings and saved the key in plain text")
         print("PASS separate image settings were unchanged")
 
         assert test_selected()[:2] == (True, "")
-        if version == "1.3.13":
+        if version != "1.3.12":
             assert config.load_config()["app"]["llm_provider"] == "moonshot"
             assert config.app["llm_provider"] == "moonshot"
-            print("PASS browsing and testing OpenAI left Moonshot active")
-            navigation.activate_settings_provider("llm", "openai")
-            assert config.load_config()["app"]["llm_provider"] == "openai"
-            assert config.app["llm_provider"] == "openai"
+            print(f"PASS browsing and testing {target} left Moonshot active")
+            navigation.activate_settings_provider("llm", target)
+            assert config.load_config()["app"]["llm_provider"] == target
+            assert config.app["llm_provider"] == target
             print("PASS explicit activation switched and saved the provider")
         text = llm.generate_script("Lakeside sunrise", language="en")
         assert text == script
@@ -192,6 +220,13 @@ def check(directory, version):
         assert not ok and "404" in error and FIXTURE not in error
         assert not expected and issued == ["POST"] * 4 and closed == [True] * 4
         assert not blocked
+        if native:
+            navigation.activate_settings_provider("llm", "openai")
+            restored = config.load_config()["app"]
+            assert restored["llm_provider"] == "openai"
+            assert all(restored[k] == before[k] for k in fields)
+            assert restored[key] == FIXTURE
+            print("PASS returning to OpenAI restored the original selection and kept both profiles")
         print("PASS connection, script, search terms and simulated 404")
         print("PASS four in-memory requests to the expected path, four clients closed, no network")
 

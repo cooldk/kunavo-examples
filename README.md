@@ -108,7 +108,7 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 
 [Compare connection settings and 404 checks](https://cooldk.github.io/kunavo-examples/connect/) for three clients. Choose a client to see how to configure it, which calls can cost money and what to check before retrying.
 
-[Set up MoneyPrinterTurbo v1.3.13 or v1.3.12](moneyprinterturbo/) with a separate profile for scripts and search terms. Reproduce how a successful connection test can leave the previous provider active.
+[Check which MoneyPrinterTurbo settings to use](moneyprinterturbo/) for the built-in Kunavo option or older releases with a separate profile for scripts and search terms. Reproduce how a successful connection test can leave the previous provider active.
 
 [List chat models with OpenConnector 1.12.0](open-connector/) using the built-in Kunavo provider. Test the SDK and a temporary runtime offline, then grant discovery alone. The [1.11.0 host extension](open-connector/HOST-1.11.md) uses separate actions.
 
