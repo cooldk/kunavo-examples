@@ -1,0 +1,8 @@
+{
+  "name": "kunavo-connector-host-example",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": { "test": "node check.mjs" },
+  "dependencies": { "@oomol-lab/open-connector": "1.11.0" }
+}
