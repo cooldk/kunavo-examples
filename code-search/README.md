@@ -28,6 +28,8 @@ The script parses the provider type, the CLI choices and the registry without im
 | [6.3.0a37 source distribution](https://pypi.org/project/chunkhound/6.3.0a37/) | missing |
 | [109b8da, the merge of #658](https://github.com/chunkhound/chunkhound/commit/109b8dab04fa6dc651640dbea88e63819b9c757b) | present |
 
+Using 6.2.0? [Compare structured request formats on a local HTTP server](chunkhound-620.md) and check what the existing custom endpoint option can do.
+
 On a build with the entry, the provider is `kunavo` and an example chat model is `claude-haiku-4-5`. The corresponding environment variables are `CHUNKHOUND_LLM_PROVIDER`, `CHUNKHOUND_LLM_MODEL` and `CHUNKHOUND_LLM_API_KEY`. Check existing base URL and role-specific overrides first. This configures the LLM only. Research has [additional embedding and reranking requirements](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/chunkhound/api/cli/parsers/research_parser.py).
 
 ## Gortex
