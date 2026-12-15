@@ -1,18 +1,27 @@
 # Use Kunavo with Claude-Mem’s custom endpoint
 
-This independent guide comes from the Kunavo operator and was prepared with OpenAI Codex. It covers the [Claude-Mem 17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1) local worker using its existing [OpenAI-compatible provider](https://docs.claude-mem.ai/usage/openai-compatible-provider). There is no named Kunavo preset in this release.
+This independent guide comes from the Kunavo operator and was prepared with OpenAI Codex. It uses Claude-Mem’s existing [OpenAI-compatible provider](https://docs.claude-mem.ai/usage/openai-compatible-provider) with the `custom` preset. We checked local worker releases [17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1), [17.6.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.6.0) and [17.7.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.7.0). None includes a named Kunavo preset.
 
 [中文说明](README.zh.md)
 
 ## Decide what may leave your computer
 
+[Kunavo’s operator](https://kunavo.com/legal/impressum) is DaoWorks Limited, Hong Kong Business Registration Number **78587872**. You can check the name and number in the [Companies Registry report, page 31, entry 540](https://www.cr.gov.hk/docs/wrpt/RNC063_2025.08.04-2025.08.10.pdf#page=31). A model ID alone cannot tell you which upstream channel handles a request. We have no public channel breakdown to cite here for Claude, GPT or Gemini.
+
 **Read this before enabling capture.** The observer can submit prompts, source code, tool inputs, tool outputs and session history on repeated turns. A single task can generate several billable requests. Kunavo forwards content to upstream providers and may keep prompts and outputs for up to 180 days for troubleshooting and support. Its [privacy policy](https://kunavo.com/legal/privacy) and [terms](https://kunavo.com/legal/terms) currently describe themselves as drafts. The terms allow rerouting through another channel serving the same model. Client fallback settings cannot disable that upstream behavior.
 
 Use only material you are authorized to share under those conditions. If your project requires a particular upstream channel, finalized terms or shorter retention, leave capture off until you can verify those requirements. The sample enables [pattern-based redaction](https://docs.claude-mem.ai/usage/auto-redaction), which can miss sensitive content.
 
+**Upgrading an earlier copy?** In 17.6.0 and 17.7.0, enabling ordinary capture also enables local transcript storage and an extra conversation analysis request on eligible turns by default. That request may cost money. Keep both of these settings at `"false"` even during a paid test.
+
+- `CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED` set to `"false"` stops the worker from saving new transcript segments. Existing data remains.
+- `CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED` set to `"false"` skips the additional conversation analysis. Ordinary observation and summary requests can still send content and incur charges.
+
+Update the sample and checker together. Check the worker’s launch environment for overrides before enabling capture.
+
 ## Prepare a clean profile with capture off
 
-1. Use a separate test account with a newly installed local worker, no saved sessions, no other provider logins and no cloud sync. Close connected editors and agents. Stop the worker with your installed `claude-mem stop` command. Confirm the installed plugin and worker version match 17.4.1. Avoid changing a live profile. Disabling capture can discard buffered events and cannot retract a request already in flight.
+1. Use a separate test account with a newly installed local worker, no saved sessions, no other provider logins and no cloud sync. Close connected editors and agents. Stop the worker with your installed `claude-mem stop` command. Verify the plugin and worker use the same tested release. Avoid changing a live profile. Disabling capture can discard buffered events and cannot retract a request already in flight.
 2. In the default data folder `~/.claude-mem`, merge the fields in [settings.stage.json](settings.stage.json) into a valid, flat `settings.json` using a local JSON editor. Keep each field unique and preserve unrelated preferences. Never replace a working profile or paste a second JSON object after the first. Leave `CLAUDE_MEM_OBSERVER_ENABLED` at the exact string `"false"`. An unreadable file or a typo can restore capture.
 3. Confirm the URL is exactly `https://api.kunavo.com/v1`. The worker adds `/chat/completions`. The sample pins `claude-haiku-4-5`. Check the [catalog snapshot](https://kunavo.com/llms.txt) and [pricing](https://kunavo.com/pricing). For a current account-specific check, use an authenticated `GET /v1/models` and require the exact `data[].id` on a row whose `kunavo.endpoint` is `chat`. Stop if unavailable. The worker will attempt an alias such as `sonnet` or a media ID without checking the catalog first.
 4. Create one dedicated standard API key in [API keys](https://kunavo.com/app/keys). Keep its monthly limit at **$0** during setup. This pauses the key. Even a rejected request can transmit content, so keep the observer off. A positive [monthly limit](https://kunavo.com/docs/authentication?utm_source=kunavo_examples&utm_medium=referral&utm_campaign=catalog_client_1215&utm_content=custom#api-keys) can be exceeded due to concurrent requests, usage data up to a minute old and final charges above estimates.
@@ -53,6 +62,6 @@ After confirming the settings, approve a small positive limit on that dedicated 
 | 404 for a model | Check the exact chat ID and URL. A recognized model refusal can be remembered in this worker process. Correct the settings and restart before retrying. |
 | 402 or a limit reached | Pause and inspect spend. Keep [quota fallback](https://docs.claude-mem.ai/usage/quota-fallback) explicitly `off`. An empty value means Claude. Compatible endpoint fallbacks and extra keys use separate settings. |
 
-The checks behind this guide ran against unmodified worker source using synthetic data and intercepted requests. Live authentication, paid inference and end-to-end editor behavior remain unverified. Recheck the behavior after an upgrade.
+We ran 29 checks on each release’s unmodified worker source using synthetic data and intercepted requests. Six additional checks on 17.6.0 and 17.7.0 used in-memory SQLite to verify the two new settings. With ordinary capture enabled, the revised sample kept no transcript segments and made no extra analysis request for our test turn. Live authentication, paid inference and end-to-end editor behavior remain unverified. Recheck the behavior after an upgrade.
 
-To reproduce the offline file checks on macOS or Linux, use a clean shell without provider environment variables in a disposable test account. Run `python3 -I -S test-stage.py` in this folder. It uses temporary files and synthetic values.
+To reproduce the offline file checks on macOS or Linux, use a clean shell without provider environment variables in a disposable test account. Run `python3 -I -S test-stage.py` in this folder. These 36 checks use temporary files and synthetic values. They do not start Claude-Mem.

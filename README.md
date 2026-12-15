@@ -106,7 +106,7 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 
 ## Using it from a tool instead of from code
 
-[Check Claude-Mem 17.4.1 with its existing custom option](claude-mem-custom/) in an isolated test profile. The example starts with capture off. Read the data retention and routing warnings before enabling anything.
+[Check Claude-Mem’s custom endpoint](claude-mem-custom/) in an isolated test profile. The example starts with capture off. Read the data retention, extra request and routing warnings before enabling anything.
 
 See the [integration guides](https://kunavo.com/docs/integrations) for client-specific configuration. A custom base URL alone does not establish compatibility: check the client version, endpoint, model ID and required features. The examples here are not a certification of every client listed in those guides.
 
