@@ -36,7 +36,7 @@ On a build with the entry, the provider is `kunavo` and an example chat model is
 
 ## Gortex
 
-The [tested staging revision](https://github.com/zzet/gortex/commit/b568b69e4c924d23123eed1fdb9b313ff08dab41) includes the preset. [v0.64.14](https://github.com/zzet/gortex/releases/tag/v0.64.14) does not. Check your own binary from a trusted working directory.
+The [tested main commit](https://github.com/zzet/gortex/commit/47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff) includes the preset documented in the [Gortex LLM guide](https://github.com/zzet/gortex/blob/47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff/docs/llm.md). [v0.64.14](https://github.com/zzet/gortex/releases/tag/v0.64.14) does not. Check your own binary from a trusted working directory.
 
 ```sh
 gortex provider show kunavo | python3 -I check.py gortex
@@ -50,6 +50,23 @@ Keep this pipe local. A custom provider can include private headers. Do not past
 - **unknown (2)** covers missing files, empty input or unexpected layouts. If Gortex itself reported an unknown provider, the pipe received no usable report. Check that client's version and its own diagnostic.
 
 For a deeper check, [replay three turns through the Gortex agent loop on a local TLS server](gortex-tls/). It covers tool results, a retry and rejection paths. To run the nine local checker tests, use `python3 -B -m unittest -v`.
+
+### Using v0.64.14 without a built-in preset
+
+A build of main at `47c1ced` and a build of the release tag both printed `v0.64.14` locally. Check the actual provider as shown above. For these two revisions, use the project's source build instructions if you build from source. The module's replace directives prevented installing the CLI with a versioned `go install` in the test environment.
+
+If you have the older binary and need a local entry, choose an unused name such as `kunavo-manual`. The following command writes a custom provider. It stores the name of the environment variable and leaves the name `kunavo` available for the built-in preset after an upgrade.
+
+```sh
+gortex provider add kunavo-manual \
+  --base-url https://api.kunavo.com/v1 \
+  --model claude-haiku-4-5 \
+  --api-key-env KUNAVO_API_KEY \
+  --schema-mode prompt --prompt-profile frontier
+gortex provider show kunavo-manual
+```
+
+Check the displayed fields locally. Select the custom entry with `GORTEX_LLM_PROVIDER=kunavo-manual` only for the process where you want to use it. Supply the key separately. The five configuration fields matched the merged preset on a fresh test profile. This manual entry will still have a custom source.
 
 ## Before real use
 

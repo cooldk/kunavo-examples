@@ -1,6 +1,6 @@
 # Gortex preset test over local TLS
 
-This test exercises the Kunavo preset on [Gortex staging PR #2448](https://github.com/zzet/gortex/pull/2448), including [#2439](https://github.com/zzet/gortex/pull/2439). It uses the real provider factory, HTTP client and agent loop with Gortex’s `MockBackend` and scripted replies from a local Go TLS server. It needs no API key and makes no inference calls.
+This test exercises the Kunavo preset on [Gortex main at 47c1ced](https://github.com/zzet/gortex/commit/47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff), which includes [#2439](https://github.com/zzet/gortex/pull/2439) via [#2448](https://github.com/zzet/gortex/pull/2448). It uses the real provider factory, HTTP client and agent loop with Gortex’s `MockBackend` and scripted replies from a local Go TLS server. It needs no API key and makes no inference calls.
 
 ## Run
 
@@ -8,7 +8,7 @@ Use Python 3, Go 1.27.3 or newer, a C compiler and a platform that supports Go�
 
 ```sh
 git init gortex-src
-git -C gortex-src fetch --depth=1 https://github.com/zzet/gortex.git b568b69e4c924d23123eed1fdb9b313ff08dab41
+git -C gortex-src fetch --depth=1 https://github.com/zzet/gortex.git 47c1ced4ef373ac4c9d452f8b6e94e4bc5f965ff
 git -C gortex-src checkout --detach FETCH_HEAD
 (cd gortex-src && go mod download golang.org/x/sys github.com/pkoukk/tiktoken-go \
   github.com/pkoukk/tiktoken-go-loader github.com/dlclark/regexp2 github.com/google/uuid)

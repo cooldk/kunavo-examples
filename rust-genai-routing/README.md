@@ -4,6 +4,8 @@
 
 This example sends real HTTP requests to a server on `127.0.0.1`. It uses a placeholder token and synthetic responses. It needs no account or API key.
 
+[Compare the client input and request body in your browser](https://cooldk.github.io/kunavo-examples/routes/?client=rust).
+
 ## Run both versions
 
 Use a current stable Rust toolchain. Tested with Rust 1.97.0. From this directory, fetch the locked dependencies from crates.io and GitHub once. Both runs then work offline with loopback networking enabled.
