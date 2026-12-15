@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 const html=readFileSync('docs/routes/index.html','utf8')
 const js=readFileSync('docs/routes/compare.mjs','utf8')
-const fields={rust:['exec_chat','genai_1::'],native:['exec_chat','kunavo::'],aiplug:['AIPlug.fromModel','kunavo/'],gortex:['GORTEX_LLM_MODEL',''],chunkhound:['CHUNKHOUND_LLM_MODEL','']}
+const fields={rust:['exec_chat','genai_1::'],native:['exec_chat','kunavo::'],aiplug:['AIPlug.fromModel','kunavo/'],gortex:['GORTEX_LLM_MODEL',''],chunkhound:['CHUNKHOUND_LLM_MODEL',''],gisto:['AI Assistant → Model','']}
 assert.deepEqual(Array.from(html.matchAll(/option value="([^"]+)"/g),m=>m[1]),Object.keys(fields))
 assert.match(html,/"model": "claude-haiku-4-5"/)
 assert.doesNotMatch(js,/\b(fetch|localStorage|XMLHttpRequest|innerHTML)\b/)
@@ -33,6 +33,12 @@ for (const lang of ['en','zh','ja']) for (const start of [...Object.keys(fields)
     assert.equal(u.searchParams.get('utm_campaign'),'model_routes_1216')
     assert.ok(dom.scope.textContent.length>20 && dom.how.textContent.length>20)
     assert.equal(new URL(dom.replay.href).host,'github.com')
+    if(k==='gisto'){
+      assert.match(dom.scope.textContent,/v2\.20\.8/)
+      assert.match(dom.scope.textContent,/Local/)
+      assert.match(dom.how.textContent,/Claude Haiku 4\.5/)
+      assert.equal(dom.replay.href,'https://github.com/cooldk/kunavo-examples/tree/main/gisto/')
+    }
     n++
   }
 }

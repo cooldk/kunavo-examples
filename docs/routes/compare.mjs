@@ -49,6 +49,15 @@ const routes = {
     scope: t('Verified on 109b8da with Python 3.14. Versions 6.2.0 and 6.3.0a37 lack this preset. The LLM key is CHUNKHOUND_LLM_API_KEY. Research also needs embeddings and reranking.',
       '在 109b8da 和 Python 3.14 上验证。6.2.0 和 6.3.0a37 没有此预设。使用 CHUNKHOUND_LLM_API_KEY。Research 还需要嵌入模型与重排序。',
       '109b8da と Python 3.14 で確認しました。6.2.0 と 6.3.0a37 には未搭載です。CHUNKHOUND_LLM_API_KEY を使います。Research には埋め込みと再ランキングも必要です。')
+  },
+  gisto: {
+    field: 'AI Assistant → Model', prefix: '', example:repo+'gisto/',
+    how: t('Select Kunavo under Settings → AI Assistant, then select Claude Haiku 4.5. Gisto sends the model ID without a provider prefix.',
+      '在设置的 AI Assistant 中先选 Kunavo，再选 Claude Haiku 4.5。Gisto 发送的模型 ID 不带服务商前缀。',
+      '設定の AI Assistant で Kunavo を選び、次に Claude Haiku 4.5 を選びます。Gisto は接頭辞なしでモデル ID を送ります。'),
+    scope: t('Verified on Gisto v2.20.8. Switching providers clears the selected model. The live model list needs a Kunavo key. A snippet sent to the assistant can leave your device even in Local mode.',
+      '已在 Gisto v2.20.8 验证。切换服务商会清空模型选择。加载实时列表需要 Kunavo 密钥。在 Local 模式下，交给助手的代码片段也可能发到设备之外。',
+      'Gisto v2.20.8 で確認しました。接続先を変更するとモデルの選択が解除されます。一覧の更新には Kunavo のキーが必要です。Local モードでも、アシスタントに渡したコードは端末外に送られることがあります。')
   }
 }
 const copy = {
