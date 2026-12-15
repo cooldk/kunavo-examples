@@ -99,9 +99,9 @@ const search = {
       ...absent,
       scope: 'ChunkHound · 6.2.0 / 6.3.0a37',
       context: t(
-        'Neither tested source distribution lists Kunavo. Run this from the code-search folder using the same Python environment as ChunkHound. An unknown result can also mean you used a different interpreter.',
-        '这两个源码发行包都没有 Kunavo 预设。在 code-search 目录用安装 ChunkHound 的 Python 环境运行下方命令。若返回 unknown，先检查解释器是否正确。',
-        'この 2 つの配布ソースには Kunavo がありません。code-search 内で ChunkHound と同じ Python 環境を使ってください。unknown の場合はインタープリターを確認します。'
+        'The tested builds lack the preset. Version 6.2.0 supports Python 3.10–3.14. The 6.3.0a37 package requires Python 3.14. Run this from the code-search folder using the same Python environment as ChunkHound. An unknown result can also mean you used a different interpreter.',
+        '这两个版本都没有预设。6.2.0 支持 Python 3.10 至 3.14，6.3.0a37 要求 Python 3.14。在 code-search 目录用安装 ChunkHound 的 Python 环境运行下方命令。若返回 unknown，先检查解释器是否正确。',
+        '両方ともプリセットは未搭載です。6.2.0 は Python 3.10〜3.14 に対応し、6.3.0a37 には Python 3.14 が必要です。code-search 内で ChunkHound と同じ Python 環境を使ってください。unknown の場合はインタープリターを確認します。'
       ),
       pairs: [['code-search/', 'python3 -I check.py chunkhound']],
       href: searchGuide + '#chunkhound'
@@ -110,9 +110,9 @@ const search = {
       scope: 'ChunkHound · 109b8da',
       version: t('Select the LLM and model', '选择语言模型提供商和模型', 'LLM とモデルを選ぶ'),
       context: t(
-        'On a build with the preset, check role and base URL overrides before setting CHUNKHOUND_LLM_API_KEY. Research also needs separate embedding and reranking support.',
-        '仅适用于含预设的版本。设置 CHUNKHOUND_LLM_API_KEY 前，先检查角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
-        'プリセット搭載版で CHUNKHOUND_LLM_API_KEY を設定する前に、用途ごとの指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
+        'The tested commit 109b8da needs Python 3.14. Set CHUNKHOUND_LLM_API_KEY and a model. Check per-role and base URL overrides. Research also needs separate embedding and reranking support.',
+        '已验证的 109b8da 需要 Python 3.14。设置 CHUNKHOUND_LLM_API_KEY 和模型，并核对各角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
+        '検証した 109b8da は Python 3.14 が必要です。CHUNKHOUND_LLM_API_KEY とモデルを設定し、用途別の指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
       ),
       pairs: [['CHUNKHOUND_LLM_PROVIDER', 'kunavo'], ['CHUNKHOUND_LLM_MODEL', model]],
       warning: keyWarning, label: checkLabel, href: searchGuide + '#chunkhound',
