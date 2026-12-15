@@ -18,6 +18,27 @@ python -I -B check.py chunkhound
 
 For 6.2.0, see the [custom endpoint comparison](chunkhound-620.md). If the check reports `unknown`, make sure you used the right interpreter. A commit hash identifies a source snapshot. Check the actual package before selecting the provider.
 
+## Test the scanner separately
+
+On Python 3.14, `present` above only tells you the provider exists. A source install can mix Python code from one revision with a compiled scanner from another. If you see `scan_files() got an unexpected keyword argument 'max_depth'`, check that pairing before changing your API key.
+
+Run [check_chunkhound_scan.py](check_chunkhound_scan.py) in a trusted ChunkHound environment. It scans its own temporary files, takes no project path and needs no model key.
+
+```sh
+python -I -B check_chunkhound_scan.py
+```
+
+We tried a folder with one Python file at its root and another in a subdirectory on Apple Silicon. The [Python walker at 109b8da](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/chunkhound/utils/file_patterns.py#L500-L515) passes the depth keyword even on a default scan.
+
+| Python code | Native extension | What happened |
+| --- | --- | --- |
+| 6.3.0a37 | 6.3.0a37 | Default scan passed. This Python walker has no depth option. |
+| 109b8da | Built from 109b8da | Default scan found both files. Depth 1 found just the root file. |
+| 109b8da | [6.3.0a37](https://pypi.org/project/chunkhound-native/6.3.0a37/) | Both scans rejected the unexpected keyword. |
+| 109b8da | 6.2.0 | The Python code could not import `IgnoreMatcher`. |
+
+These failures apply to mixed builds. Keep released packages paired. When developing from a checkout, follow the [upstream build instructions](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/CONTRIBUTING.md#3-build-the-rust-extension) and run `make dev` there. Use the interpreter that contains the rebuilt extension. The [upstream Makefile](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/Makefile#L45-L58) uses `uv run --no-sync` after building so a sync does not replace that extension with a locked wheel. A version string alone can be misleading after a local build.
+
 ## Compare two requests without a key
 
 If the result is `present`, review [compare_preset.py](compare_preset.py). Run each command in a new process with assertions enabled.
@@ -44,4 +65,4 @@ The flag sets `CHUNKHOUND_LLM_SUPPORTS_STRUCTURED_OUTPUTS=true` only in the test
 - A project’s `.chunkhound.json` can override `CHUNKHOUND_LLM_BASE_URL` while retaining the environment key. The test resolves both settings against reserved `.invalid` names and makes no requests to them. Review project, role and CLI overrides in a trusted directory.
 - ChunkHound reads `CHUNKHOUND_LLM_API_KEY`. A `KUNAVO_API_KEY` set for Gortex alone leaves this preset unconfigured. Keep live credentials out of project files. Live requests may transmit code and incur charges.
 
-Tested with Python 3.14.7, an unpublished local Python wheel built from 109b8da, OpenAI SDK 2.33.0 and HTTPX 0.29.0. The checks cover request construction and synthetic response parsing. They skip network transport, hosted inference, native indexing, embedding, reranking and end-to-end research.
+Tested with Python 3.14.7, an unpublished local Python wheel built from 109b8da, OpenAI SDK 2.33.0 and HTTPX 0.29.0. The two request checks cover request construction and synthetic response parsing. They skip network transport, hosted inference, native indexing, embedding, reranking and end-to-end research.

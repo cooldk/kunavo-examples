@@ -26,6 +26,7 @@ for (const lang of ['zh','ja','en']) for(const client of ['chunkhound','gortex']
       assert.equal(dom.app.dataset.ready,(model==='claude-haiku-4-5' && mode==='builtin')?'yes':'no')
       assert.equal(dom.state.textContent.includes('POST /v1'),dom.app.dataset.ready==='yes')
       assert.equal(dom.state.textContent.includes('404'),model==='sonnet')
+      assert.equal(dom.context.textContent.includes('max_depth'),chunk && mode==='builtin')
       assert.equal(dom[chunk?'ch':'gx'].value,mode)
       assert.ok([dom.context,dom.scope,dom.warning,dom.explain,dom.result].every(x=>x.textContent?.length))
       assert.ok(dom.guide.href.startsWith('https://github.com/cooldk/kunavo-examples/tree/main/code-search/'))
@@ -44,6 +45,7 @@ for (const lang of ['zh','ja','en']) for(const client of ['chunkhound','gortex']
       assert.ok(langs.every(x=>!new URL(x.href).searchParams.has('build')))
       location.hash='#'+client
       vm.runInContext('render()',env)
+      assert.equal(dom.context.textContent.includes('max_depth'),chunk && mode==='builtin')
       assert.equal(dom[chunk?'ch':'gx'].value,mode)
       transitions+=2
     }

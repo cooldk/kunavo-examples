@@ -28,6 +28,8 @@ The script parses the provider type, the CLI choices and the registry without im
 | [6.3.0a37 source distribution](https://pypi.org/project/chunkhound/6.3.0a37/) | missing |
 | [109b8da, the merge of #658](https://github.com/chunkhound/chunkhound/commit/109b8dab04fa6dc651640dbea88e63819b9c757b) | present |
 
+A provider can be present even when scanning files fails. If you built from source, [check the Python and native scanner together](chunkhound-preset.md#test-the-scanner-separately) before indexing.
+
 Using 6.2.0? [Compare structured request formats on a local HTTP server](chunkhound-620.md) and check what the existing custom endpoint option can do.
 
 [Compare the preset across two LLM roles](chunkhound-preset.md) with Python 3.14. Check schema handling, shared defaults and base URL overrides without sending your code to a model.
