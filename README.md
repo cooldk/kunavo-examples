@@ -48,6 +48,7 @@ Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price ca
 
 These examples can be inspected and tested with synthetic data, without an account or API key:
 
+- [Rust model routing](rust-genai-routing/) compares the genai 0.7.7 custom adapter with the merged Kunavo adapter. Inspect discovery and two chat requests on loopback.
 - [Sonnet 404 replay](sonnet-404/) captures the paths sent by the Anthropic and OpenAI Python SDKs. Compare a duplicate or missing `/v1`, an unlisted alias and a model on the wrong endpoint with two working controls.
 - [Qwen Code URL checks](qwen-code-paths/) run the 0.29.10 CLI against a local streaming server. Compare six cases, including a gateway prefix, a trailing slash and a duplicated route.
 - [Provider price precision](mastra-provider-price-precision/) shows how whole-dollar rounding changes three input and output rates in provider tables.

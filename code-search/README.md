@@ -30,6 +30,8 @@ The script parses the provider type, the CLI choices and the registry without im
 
 Using 6.2.0? [Compare structured request formats on a local HTTP server](chunkhound-620.md) and check what the existing custom endpoint option can do.
 
+[Compare the preset across two LLM roles](chunkhound-preset.md) with Python 3.14. Check schema handling, shared defaults and base URL overrides without sending your code to a model.
+
 On a build with the entry, the provider is `kunavo` and an example chat model is `claude-haiku-4-5`. The corresponding environment variables are `CHUNKHOUND_LLM_PROVIDER`, `CHUNKHOUND_LLM_MODEL` and `CHUNKHOUND_LLM_API_KEY`. Check existing base URL and role-specific overrides first. This configures the LLM only. Research has [additional embedding and reranking requirements](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/chunkhound/api/cli/parsers/research_parser.py).
 
 ## Gortex
