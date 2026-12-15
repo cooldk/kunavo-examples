@@ -1,6 +1,6 @@
 # 在隔离环境检查 Claude-Mem 的 custom 配置
 
-Kunavo 运营团队借助 OpenAI Codex 编写并验证本指南。这里使用 Claude-Mem 已有的 [OpenAI 兼容接口](https://docs.claude-mem.ai/usage/openai-compatible-provider)及 `custom` 选项。已验证的本地 worker 版本为 [17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1)、[17.6.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.6.0) 和 [17.7.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.7.0)。这三个版本均未内置 Kunavo 具名预设。完整的[英文步骤和排错表](README.md)与本说明配套。
+Kunavo 运营团队借助 OpenAI Codex 编写并验证本指南。这里使用 Claude-Mem 已有的 [OpenAI 兼容接口](https://docs.claude-mem.ai/usage/openai-compatible-provider)及 `custom` 选项。已验证的本地 worker 版本为 [17.4.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.4.1)、[17.6.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.6.0)、[17.7.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.7.0)、[17.8.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.8.0) 和 [17.9.0](https://github.com/thedotmack/claude-mem/releases/tag/v17.9.0)。这五个版本均未内置 Kunavo 具名预设。完整的[英文步骤和排错表](README.md)与本说明配套。
 
 ## 先判断哪些内容能离开本机
 
@@ -10,14 +10,14 @@ Kunavo 运营团队借助 OpenAI Codex 编写并验证本指南。这里使用 C
 
 如工作要求限定供应渠道、缩短保留期或提供正式版条款，先保持观察关闭。只使用已获授权可外发的材料。可完全离线运行下面的合成测试，无需申请密钥。
 
-**升级旧样例时请注意**，17.6.0 和 17.7.0 开启普通观察后，默认会在本地保存对话原文片段，还可能在符合条件的轮次额外分析一次对话并产生费用。即使付费试跑，也请将以下两项保持为字符串 `"false"`。
+**升级旧样例时请注意**，17.6.0、17.7.0、17.8.0 和 17.9.0 开启普通观察后，默认会在本地保存对话原文片段，还可能在符合条件的轮次额外分析一次对话并产生费用。即使付费试跑，也请将以下两项保持为字符串 `"false"`。
 
 - `CLAUDE_MEM_TRANSCRIPT_SEGMENTS_ENABLED` 设为 `"false"` 会停止保存新的原文片段，已有数据会保留。
 - `CLAUDE_MEM_CONVERSATION_OBSERVER_ENABLED` 设为 `"false"` 会跳过额外对话分析。常规观察与摘要仍可能外发内容并计费。
 
 请同时更新配置片段和检查脚本，启用观察前检查启动环境是否覆盖这些字段。
 
-[复现五种开关组合](turn-check/)，只需 Node 24 和四个指定版本的 v17.7.0 源文件。无需启动 worker 或使用密钥。
+[复现五种开关组合](turn-check/)，只需 Node 24 和四个在 v17.7.0、v17.8.0 和 v17.9.0 中内容相同的源文件。无需启动 worker 或使用密钥。
 
 ## 在空白测试环境复核
 
@@ -45,4 +45,4 @@ python3 -I -S check-stage.py staged "$HOME/.claude-mem"
 - 在 URL 和密钥已就绪时，使用样例的默认模型 `none` 并关闭会话和宿主选模，才可在缺少模型名时停止。拼写错误或媒体 ID 仍可能被发出。遇到 404 应先核对完整 ID，修正设置后重启测试进程。
 - 服务管理器和编辑器可以覆盖配置。检查 `CLAUDE_MEM_*`、`OPENAI_COMPAT_*`、额外密钥池、配置档和替代端点，禁止把含凭据的完整环境打印到终端。
 
-三个版本的原始 worker 源码各通过 29 项合成测试，网络请求均被本地拦截。17.6.0 和 17.7.0 各另通过 6 项内存 SQLite 测试。新版样例开启普通观察后，测试轮次没有保存对话原文片段，也没有触发额外分析请求。未验证实际推理、账户权限或编辑器端到端行为。升级后需重新核对。
+五个版本的原始 worker 源码各通过 29 项合成测试，网络请求均被本地拦截。17.6.0、17.7.0、17.8.0 和 17.9.0 各另通过 6 项内存 SQLite 测试。新版样例开启普通观察后，测试轮次没有保存对话原文片段，也没有触发额外分析请求。未验证实际推理、账户权限或编辑器端到端行为。升级后需重新核对。

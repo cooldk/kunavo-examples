@@ -10,12 +10,12 @@ const model = 'claude-haiku-4-5'
 const repo = 'https://github.com/cooldk/kunavo-examples/tree/main/'
 const setup = {
   mpt: {
-    scope: t('Release · v1.3.12', '正式版 · v1.3.12', 'リリース版 · v1.3.12'),
+    scope: t('Release · v1.3.13', '正式版 · v1.3.13', 'リリース版 · v1.3.13'),
     version: t('Use the OpenAI settings', '使用 OpenAI 设置', 'OpenAI の設定を使う'),
     context: t(
-      'Create a new private MPT_HOME. In LLM Settings, choose OpenAI. Enter the base URL and model first. Add a separate Kunavo key only after checking both fields.',
-      '新建一个私有的 MPT_HOME 目录。在大模型设置中选择 OpenAI。先填地址和模型，核对后再填专用 Kunavo 密钥。',
-      '専用の MPT_HOME を作成し、LLM Settings で OpenAI を選択します。接続先とモデルを入力し、両方を確認してから専用の Kunavo キーを設定します。'
+      'Create a new private MPT_HOME. In LLM Settings, open OpenAI API. Check the URL and model before adding a separate Kunavo key. Click “Use this provider” if shown. A successful connection test alone leaves your previous provider active.',
+      '新建一个私有的 MPT_HOME 目录。在大模型设置中打开 OpenAI API，核对地址和模型后再填专用 Kunavo 密钥。如显示“设为当前服务商”，请点击。仅测试连接成功不会切换服务商。',
+      '専用の MPT_HOME を作成し、LLM Settings で OpenAI API を開きます。接続先とモデルを確認してから専用の Kunavo キーを入力し、「Use this provider」が表示されたら押します。接続テストだけでは利用先は切り替わりません。'
     ),
     pairs: [['openai_base_url', base], ['openai_model_name', model]],
     warning: t(
@@ -28,7 +28,7 @@ const setup = {
     retry: t('Check both the model and the saved URL before running another connection test.', '再次测试连接前，核对保存的模型和地址。', '再テストの前に保存済みのモデルと URL を確認します。')
   },
   mem: {
-    scope: '17.4.1 · 17.6.0 · 17.7.0',
+    scope: '17.4.1 · 17.6.0 · 17.7.0 · 17.8.0 · 17.9.0',
     version: t('Select the custom preset', '选择 custom 预设', 'custom プリセットを選ぶ'),
     context: t(
       'Stop the local worker. Use a fresh test account and keep observation off. Choose openai-compatible and custom. The two fields below are only part of the staged settings.',
@@ -37,9 +37,9 @@ const setup = {
     ),
     pairs: [['CLAUDE_MEM_OPENAI_COMPAT_BASE_URL', base], ['CLAUDE_MEM_OPENAI_COMPAT_MODEL', model]],
     warning: t(
-      'Observation can send code and session history repeatedly. Kunavo may retain prompts and outputs for up to 180 days. The full sample also switches off transcript segments and extra analysis in 17.6.0 and 17.7.0.',
-      '观察功能可能反复发送代码和会话历史。Kunavo 可能保留提示与输出最长 180 天。完整示例还会关闭 17.6.0 和 17.7.0 的原文片段保存和额外分析。',
-      '観察を有効にするとコードや会話履歴が繰り返し送られます。Kunavo は入出力を最大 180 日間保管する場合があります。設定例では 17.6.0 と 17.7.0 の発言保存と追加分析もオフにしています。'
+      'Observation can send code and session history repeatedly. Kunavo may retain prompts and outputs for up to 180 days. The full sample also switches off transcript segments and extra analysis in the four tested releases from 17.6.0 through 17.9.0.',
+      '观察功能可能反复发送代码和会话历史。Kunavo 对输入和输出的保留期最长为 180 天。在已验证的 17.6.0 至 17.9.0 四个版本中，完整示例还会关闭对话原文片段保存和额外分析。',
+      '観察を有効にするとコードや会話履歴が繰り返し送られます。Kunavo は入出力を最大 180 日間保管する場合があります。検証した 17.6.0 から 17.9.0 までの 4 バージョンでは、設定例に従うと発言の保存と追加分析もオフになります。'
     ),
     label: t('Review all settings', '核对完整配置', '設定例を確認する'),
     href: repo + 'claude-mem-custom/' + (language === 'zh' ? 'README.zh.md' : ''),

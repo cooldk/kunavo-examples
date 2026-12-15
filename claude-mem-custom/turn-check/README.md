@@ -1,8 +1,8 @@
 # Which Claude-Mem features are enabled?
 
-We operate Kunavo and built this check with OpenAI Codex. It works on the upstream v17.7.0 source without a Kunavo account. [日本語の手順と検証結果](README.ja.md)
+We operate Kunavo and built this check with OpenAI Codex. It works on the upstream v17.7.0, v17.8.0 and v17.9.0 sources without a Kunavo account. [日本語の手順と検証結果](README.ja.md)
 
-In Claude-Mem 17.7.0, disabling conversation signals alone leaves local transcript storage enabled. With normal observation on, the following five configurations give different results. Each value describes a decision in source code. Actual storage or an extra request also depends on the turn.
+In all three releases, disabling conversation signals alone leaves local transcript storage enabled. With normal observation on, the following five configurations give different results. Each value describes a decision in source code. Actual storage or an extra request also depends on the turn.
 
 | Settings | Observation | Local transcripts | Extra analysis |
 | --- | --- | --- | --- |
@@ -14,7 +14,7 @@ In Claude-Mem 17.7.0, disabling conversation signals alone leaves local transcri
 
 ## Reproduce locally
 
-Read [the script](check-turns.mjs) before running it. Use Node 24 on macOS or Linux from this directory. Set `root` to a clean [v17.7.0](https://github.com/thedotmack/claude-mem/tree/a42a878d2cd60169b5bde1757484b8fd74b5dddc) source tree, or use the first command in the [Japanese guide](README.ja.md) to fetch just four files. The check verifies their hashes before evaluating the three decision functions. Use a real Node executable in place of a version manager shim.
+Read [the script](check-turns.mjs) before running it. Use Node 24 on macOS or Linux from this directory. Set `root` to a clean [v17.9.0](https://github.com/thedotmack/claude-mem/tree/e742e7ea67f766ebf113d8417b385bb94ccaed90) source tree, or use the first command in the [Japanese guide](README.ja.md) to fetch just four files. The check verifies their hashes before evaluating the three decision functions. Use a real Node executable in place of a version manager shim.
 
 ```sh
 (
