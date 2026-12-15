@@ -19,6 +19,8 @@ Use only material you are authorized to share under those conditions. If your pr
 
 Update the sample and checker together. Check the worker’s launch environment for overrides before enabling capture.
 
+[Reproduce the five settings combinations](turn-check/) with Node 24 and four pinned v17.7.0 source files. No running worker or API key is needed.
+
 ## Prepare a clean profile with capture off
 
 1. Use a separate test account with a newly installed local worker, no saved sessions, no other provider logins and no cloud sync. Close connected editors and agents. Stop the worker with your installed `claude-mem stop` command. Verify the plugin and worker use the same tested release. Avoid changing a live profile. Disabling capture can discard buffered events and cannot retract a request already in flight.

@@ -106,6 +106,10 @@ The two conventions disagree about `/v1` on purpose, and getting it backwards is
 
 ## Using it from a tool instead of from code
 
+[Compare connection settings and 404 checks](https://cooldk.github.io/kunavo-examples/connect/) for three clients. Choose a client to see how to configure it, which calls can cost money and what to check before retrying.
+
+[Set up MoneyPrinterTurbo v1.3.12](moneyprinterturbo/) with a separate profile for scripts and search terms. Check the route with synthetic responses and a temporary configuration.
+
 [Check Claude-Mem’s custom endpoint](claude-mem-custom/) in an isolated test profile. The example starts with capture off. Read the data retention, extra request and routing warnings before enabling anything.
 
 See the [integration guides](https://kunavo.com/docs/integrations) for client-specific configuration. A custom base URL alone does not establish compatibility: check the client version, endpoint, model ID and required features. The examples here are not a certification of every client listed in those guides.
