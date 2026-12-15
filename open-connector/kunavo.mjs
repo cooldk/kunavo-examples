@@ -17,12 +17,13 @@ const list = defineProviderAction(service, {
   outputSchema: s.requiredObject('Current model IDs.', { ids: s.stringArray('Chat only.') }),
 })
 
+// Treat both message fields as sensitive in this version’s local action summaries.
 const ask = defineProviderAction(service, {
   name: 'ask',
   description: 'Billable. Send one short prompt to the single model configured by the host.',
   operationType: 'write',
-  inputSchema: s.requiredObject('One user message.', { prompt: s.nonWhitespaceString('At most 2000 UTF-16 code units.') }),
-  outputSchema: s.requiredObject('One response.', { answer: s.string('Assistant text.') }),
+  inputSchema: s.requiredObject('One user message.', { secretPrompt: s.nonWhitespaceString('At most 2000 UTF-16 code units.') }),
+  outputSchema: s.requiredObject('One response.', { secretAnswer: s.string('Assistant text.') }),
 })
 
 async function call({ apiKey, fetcher, signal }, path, body) {
@@ -76,7 +77,7 @@ export function kunavoLocal({ allowPaidChat = false, model } = {}) {
   }
   if (allowPaidChat) {
     handlers.ask = async (input, context) => {
-      const prompt = input?.prompt
+      const prompt = input?.secretPrompt
       if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 2000 || Object.keys(input).length !== 1) {
         throw error(400, 'Provide only a short, non-empty prompt.')
       }
@@ -91,7 +92,7 @@ export function kunavoLocal({ allowPaidChat = false, model } = {}) {
       if (choice?.finish_reason !== 'stop' || typeof answer !== 'string' || !answer.trim()) {
         throw error(502, 'No complete answer returned. Check usage before retrying.')
       }
-      return { answer }
+      return { secretAnswer: answer }
     }
   }
 

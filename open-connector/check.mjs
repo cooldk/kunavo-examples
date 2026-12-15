@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import dns from 'node:dns/promises'
 import { syncBuiltinESMExports } from 'node:module'
+import { DatabaseSync } from 'node:sqlite'
 import { randomUUID } from 'node:crypto'
 
 const model = 'claude-haiku-4-5'
@@ -100,7 +101,7 @@ async function check(options) {
     assert.equal(result.status, 200)
     assert.deepEqual(result.paths, ['/v1/models'])
     assert.deepEqual(result.json.data.ids, [model])
-    const run = (input = { prompt }) => send(ask, { input }, alias)
+    const run = (input = { secretPrompt: prompt }) => send(ask, { input }, alias)
     if (!options) {
       const disabled = await run()
       assert(disabled.status >= 400)
@@ -115,7 +116,7 @@ async function check(options) {
       console.log('PASS unavailable model: discovery only, no fallback')
       return
     }
-    for (const input of [{ prompt: ' ' }, { prompt: 'a'.repeat(2001) }, { prompt, model: 'unapproved' }]) {
+    for (const input of [{ secretPrompt: ' ' }, { secretPrompt: 'a'.repeat(2001) }, { secretPrompt: prompt, model: 'unapproved' }]) {
       const refused = await run(input)
       assert(refused.status >= 400)
       assert.deepEqual(refused.paths, [])
@@ -123,7 +124,7 @@ async function check(options) {
     const normal = await run()
     assert.equal(normal.status, 200)
     assert.deepEqual(normal.paths, ['/v1/models', '/v1/chat/completions'])
-    assert.equal(normal.json.data.answer, 'Hello!')
+    assert.equal(normal.json.data.secretAnswer, 'Hello!')
     for (mode of [401, 402, 404, 429, 503, 'redirect', 'invalid', 'length', 'content_filter', null]) {
       const bad = await run()
       assert(bad.status >= 400)
@@ -133,7 +134,29 @@ async function check(options) {
     console.log('PASS explicit chat: input limits, one pinned request, ten failures with no retry')
   } finally {
     await runtime?.close()
-    await rm(dataDir, { recursive: true, force: true })
+    try {
+      if (runtime && options?.model === model) {
+        // Check the stored action summaries, separately from the API response.
+        const db = new DatabaseSync(join(dataDir, 'connect.sqlite'), { readOnly: true })
+        try {
+          const rows = db.prepare('SELECT value FROM runs').all().map(row => JSON.parse(row.value))
+          const successful = rows.filter(row => row.outputSummary?.secretAnswer)
+          assert.equal(successful.length, 1)
+          assert.equal(successful[0].inputSummary.secretPrompt, '[redacted]')
+          assert.equal(successful[0].outputSummary.secretAnswer, '[redacted]')
+          const history = JSON.stringify(rows)
+          assert(!history.includes(prompt))
+          assert(!history.includes(rawKey))
+          assert(!history.includes('private-fixture'))
+          assert(!history.includes('Hello!'))
+          console.log('PASS local audit: no literal fixture prompt or answer in action history')
+        } finally {
+          db.close()
+        }
+      }
+    } finally {
+      await rm(dataDir, { recursive: true, force: true })
+    }
   }
 }
 
