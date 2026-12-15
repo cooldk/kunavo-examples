@@ -8,6 +8,24 @@ const clients = ['mpt', 'mem', 'oc']
 const base = 'https://api.kunavo.com/v1'
 const model = 'claude-haiku-4-5'
 const repo = 'https://github.com/cooldk/kunavo-examples/tree/main/'
+const native = {
+  scope: t('Source build · 7d1759d', '源码构建 · 7d1759d', 'ソース版 · 7d1759d'),
+  version: t('Keep the two keys separate', '分别保存两套密钥', 'キーを使い分ける'),
+  context: t(
+    'In LLM Settings choose Kunavo. These defaults apply when its URL and model are blank. Add a dedicated key and click “Use this provider”. Check that llm_provider is kunavo before generating text.',
+    '在大模型设置中选择 Kunavo。地址和模型留空时使用下列默认值。填入专用密钥，点击“设为当前服务商”，生成前确认 llm_provider 为 kunavo。',
+    'LLM Settings で Kunavo を選びます。URL とモデルが空欄の場合は以下の値が使われます。専用キーを入力し、「Use this provider」を押して、llm_provider が kunavo になったことを確認します。'
+  ),
+  pairs: [['kunavo_base_url', base], ['kunavo_model_name', model]],
+  warning: t(
+    'The test button can send a billable request even before activation. It leaves your active provider unchanged. Both keys are stored in plain text in config.toml. This preset covers text only.',
+    '启用之前测试也可能计费。测试不会切换当前服务商。两套密钥均明文保存在 config.toml 中。此预设仅处理文本。',
+    '有効化前のテストも課金対象になり得ます。テストだけでは利用先は切り替わりません。両方のキーが config.toml に平文で保存されます。対象はテキストのみです。'
+  ),
+  label: t('Test switching back offline', '离线验证切回原配置', '元の設定に戻すテストを見る'),
+  href: repo + 'moneyprinterturbo/#native',
+  retry: t('Check the saved Kunavo model override. A value here takes priority over the default.', '检查已保存的 Kunavo 模型名。手动填写的值优先于默认值。', 'Kunavo のモデル欄を確認します。入力した値が既定値より優先されます。')
+}
 const setup = {
   mpt: {
     scope: t('Release · v1.3.13', '正式版 · v1.3.13', 'リリース版 · v1.3.13'),
@@ -65,6 +83,9 @@ const setup = {
   }
 }
 const labels = {
+  modeLabel: t('Does your LLM provider list include Kunavo?', '大模型提供商列表里有 Kunavo 吗？', 'LLM の一覧に Kunavo がありますか？'),
+  legacy: t('No · OpenAI API', '没有 · 使用 OpenAI API', 'なし · OpenAI API'),
+  native: t('Yes · Kunavo', '有 · 直接选择 Kunavo', 'あり · Kunavo'),
   kicker: t('Compatibility guide', '客户端接入指南', 'クライアント設定ガイド'),
   headline: t('Check your chat setup', '检查聊天模型配置', 'チャットの設定を確認'),
   intro: t('Choose a client, then try three model IDs before sending a paid request. These examples run locally without a key.', '选择客户端，再试试三个模型 ID。示例只在本地运行，无需密钥，不会产生推理费用。','クライアントを選んで 3 種類のモデル ID を試せます。ブラウザ内で動くサンプルなので、キーも推論料金も不要です。'),
@@ -83,10 +104,14 @@ document.title = labels.headline + ' · MoneyPrinterTurbo, Claude-Mem & OpenConn
 function render() {
   const hash = location.hash.slice(1)
   const current = clients.includes(hash) ? hash : 'mpt'
-  const data = setup[current]
+  $('mode').hidden = current !== 'mpt'
+  const builtIn = current === 'mpt' && $('preset').value === 'native'
+  const data = builtIn ? native : setup[current]
   for (const a of document.querySelectorAll('header nav a')) {
     const url = new URL(a.href)
     url.hash = current
+    if (builtIn) url.searchParams.set('preset', 'native')
+    else url.searchParams.delete('preset')
     a.href = url.href
     if (a.lang === language) a.setAttribute('aria-current', 'page')
   }
@@ -107,7 +132,7 @@ function render() {
     return div
   }))
   const prefix = language === 'en' ? '' : language + '/'
-  $('modelList').href = 'https://kunavo.com/' + prefix + 'models?utm_source=github_pages&utm_medium=referral&utm_campaign=connect_1215&utm_content=' + current
+  $('modelList').href = 'https://kunavo.com/' + prefix + 'models?utm_source=github_pages&utm_medium=referral&utm_campaign=connect_1215&utm_content=' + (builtIn ? 'mpt_native' : current)
   const selected = $('model').value
   const ok = selected === model
   const media = selected === 'veo-3'
@@ -120,5 +145,7 @@ function render() {
   $('app').hidden = false
 }
 window.addEventListener('hashchange',render)
+$('preset').value = new URLSearchParams(location.search).get('preset') === 'native' ? 'native' : 'legacy'
+$('preset').addEventListener('change', render)
 $('model').addEventListener('change',render)
 render()

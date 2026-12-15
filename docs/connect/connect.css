@@ -56,3 +56,5 @@ footer a{white-space:nowrap;font-size:14px}
 @media(max-width:360px){.bar{flex-wrap:wrap;height:auto;padding:12px 0}.client a{flex-basis:100%}.panels>section{padding:16px}}
 [data-ready=no]{--result:#9c420a}
 [data-ready=yes]{--result:#09674c}
+#mode{margin-bottom:22px}
+#preset{font:inherit;font-weight:600}
