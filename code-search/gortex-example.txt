@@ -1,0 +1,7 @@
+name:             kunavo
+source:           gateway preset (built in; `gortex provider add kunavo --preset kunavo` to customise)
+base_url:         https://api.kunavo.com/v1
+model:            claude-haiku-4-5
+api_key_env:      KUNAVO_API_KEY
+schema_mode:      prompt
+prompt_profile:   frontier
