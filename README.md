@@ -49,6 +49,7 @@ Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price ca
 These examples can be inspected and tested with synthetic data, without an account or API key:
 
 - [Django transaction callbacks](django-on-commit/) follows a single callback through a test helper and a real commit. See two HTTP attempts with retries disabled, then run the one-request control.
+- [Who adds /v1?](https://cooldk.github.io/kunavo-examples/endpoints/) compares six request paths in DeepChat, AIPlug and the llama.vscode #292 proposal. No API key required.
 - [DeepChat custom provider](deepchat-routing/) replays a conversation on loopback. Check why a working model list can still lead to a different chat URL.
 - [AIPlug 0.2.5](aiplug-stream/) moves the same token record across three positions in a synthetic stream. The reply stays the same while the reported usage changes.
 - [Harness9 v2.1.1](harness9-model/) compares an empty SDK argument, an environment setting and an explicit model ID with four offline Go tests.
