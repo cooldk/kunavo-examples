@@ -107,12 +107,12 @@ const search = {
       href: searchGuide + '#chunkhound'
     },
     builtin: {
-      scope: 'ChunkHound · 109b8da',
+      scope: 'ChunkHound · 6.3.0a38–a42',
       version: t('Select the LLM and model', '选择语言模型提供商和模型', 'LLM とモデルを選ぶ'),
       context: t(
-        'Use Python 3.14 for 109b8da. Build its native scanner from the same commit. Pairing it with native 6.3.0a37 can fail on max_depth before any LLM request. Set CHUNKHOUND_LLM_API_KEY and a model. Check per-role and base URL overrides. Research also needs separate embedding and reranking support.',
-        '使用 Python 3.14 和同一提交编译的原生扫描器。109b8da 搭配旧扩展 6.3.0a37 会在调用模型前报 max_depth 错误。设置 CHUNKHOUND_LLM_API_KEY 和模型，并核对各角色和接口地址的覆盖配置。Research 还需要嵌入模型与重排序能力。',
-        '109b8da には Python 3.14 と同じコミットからビルドしたネイティブ拡張が必要です。拡張が 6.3.0a37 の場合、モデルを呼び出す前に max_depth エラーが出ます。CHUNKHOUND_LLM_API_KEY とモデルを設定し、用途別の指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
+        'Use Python 3.14. Match chunkhound-native to your pre-release. We tested 6.3.0a42 with its own scanner. The older a37 scanner can fail on max_depth. Set CHUNKHOUND_LLM_API_KEY and a model. Check role and URL overrides. Research needs embeddings and reranking.',
+        '使用 Python 3.14，确保预览版与 chunkhound-native 版本一致。6.3.0a42 配套安装已通过测试，混用 a37 扩展会报 max_depth 错误。设置 CHUNKHOUND_LLM_API_KEY 和模型，核对角色及接口地址的覆盖配置。Research 还需要嵌入模型与重排序。',
+        'Python 3.14 でプレリリース版と同じ版の chunkhound-native を使います。6.3.0a42 同士で動作を確認しました。a37 の拡張では max_depth エラーが出ます。CHUNKHOUND_LLM_API_KEY とモデルを設定し、役割別の指定と接続先を確認します。Research には埋め込みと再ランキングも必要です。'
       ),
       pairs: [['CHUNKHOUND_LLM_PROVIDER', 'kunavo'], ['CHUNKHOUND_LLM_MODEL', model]],
       warning: keyWarning, label: checkLabel, href: searchGuide + '#chunkhound',
@@ -165,7 +165,7 @@ const labels = {
   sdkLink: t('Compare model IDs across clients ↗', '对照各客户端的模型 ID 写法 ↗', 'クライアントごとのモデル ID を比較 ↗'),
   chLabel: t('Which build are you using?', '你使用哪个版本？', 'どの版を使っていますか？'),
   chPackage: t('6.2.0 / 6.3.0a37 or unsure', '6.2.0 / 6.3.0a37 或不确定', '6.2.0 / 6.3.0a37 または不明'),
-  chBuiltIn: t('Preset found locally', '已在本机找到预设', '手元でプリセットを確認済み'),
+  chBuiltIn: t('6.3.0a38–a42 / preset found', '6.3.0a38–a42 / 已确认有预设', '6.3.0a38–a42 / プリセットあり'),
   gxLabel: t('What does the source field say?', 'source 字段显示什么？', 'source 欄の表示は？'),
   gxPackage: t('Unknown provider or unsure', '未知提供商或不确定', 'プロバイダー不明・未確認'),
   gxBuiltIn: 'gateway preset',

@@ -46,9 +46,18 @@ const routes = {
     how: t('Set CHUNKHOUND_LLM_PROVIDER to kunavo on a build that includes the preset. Check for model overrides on both LLM roles.',
       '含预设的版本可设置 CHUNKHOUND_LLM_PROVIDER 为 kunavo。请检查两个角色是否各自指定了模型。',
       '対応版では CHUNKHOUND_LLM_PROVIDER に kunavo を指定します。両方の役割でモデルの上書きを確認します。'),
-    scope: t('Verified on 109b8da with Python 3.14. Versions 6.2.0 and 6.3.0a37 lack this preset. The LLM key is CHUNKHOUND_LLM_API_KEY. Research also needs embeddings and reranking.',
-      '在 109b8da 和 Python 3.14 上验证。6.2.0 和 6.3.0a37 没有此预设。使用 CHUNKHOUND_LLM_API_KEY。Research 还需要嵌入模型与重排序。',
-      '109b8da と Python 3.14 で確認しました。6.2.0 と 6.3.0a37 には未搭載です。CHUNKHOUND_LLM_API_KEY を使います。Research には埋め込みと再ランキングも必要です。')
+    scope: t('Tested on 6.3.0a42 with Python 3.14 and matching chunkhound-native. Versions 6.2.0 and 6.3.0a37 lack this preset. Set CHUNKHOUND_LLM_API_KEY. Research also needs embeddings and reranking.',
+      '已用 Python 3.14 和配套的 chunkhound-native 验证 6.3.0a42。6.2.0 和 6.3.0a37 没有此预设。使用 CHUNKHOUND_LLM_API_KEY。Research 还需要嵌入模型与重排序。',
+      '6.3.0a42 で同じ版の chunkhound-native と Python 3.14 を使って確認しました。6.2.0 と 6.3.0a37 には未搭載です。CHUNKHOUND_LLM_API_KEY を使います。Research には埋め込みと再ランキングも必要です。')
+  },
+  harness9: {
+    field: 'NewProviderFromEnv', prefix: '', example:repo+'harness9-model/',
+    how: t('Set LLM_PROVIDER=kunavo and pass this model ID as a string to the Go constructor. The request carries the same ID.',
+      '设置 LLM_PROVIDER=kunavo，把模型 ID 作为字符串传给 Go 构造函数。请求体会保留这个 ID。',
+      'LLM_PROVIDER=kunavo を設定し、モデル ID を文字列として Go のコンストラクターに渡します。リクエストでも同じ ID が使われます。'),
+    scope: t('Harness9 v2.1.1 defaults to Haiku when the argument is empty, even with LLM_MODEL set. To use the environment value in the SDK, pass os.Getenv("LLM_MODEL") explicitly.',
+      '在 Harness9 v2.1.1 中，即使设置了 LLM_MODEL，传入空字符串也会使用默认的 Haiku。要在 SDK 中采用环境变量值，请显式传入 os.Getenv("LLM_MODEL")。',
+      'Harness9 v2.1.1 では LLM_MODEL を設定していても空文字列を渡すと Haiku が選ばれます。SDK で環境変数を使うには os.Getenv("LLM_MODEL") を明示的に渡します。')
   },
   gisto: {
     field: 'AI Assistant → Model', prefix: '', example:repo+'gisto/',

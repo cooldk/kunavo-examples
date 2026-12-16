@@ -32,14 +32,23 @@ async def check(folder, strict):
     sys.addaudithook(deny_network)
 
     import chunkhound
-    import httpx
     import openai
+
+    # Both modules can be installed. Intercept the one the SDK actually uses.
+    backends = {cls.__module__.split(".")[0] for cls in openai.DefaultAsyncHttpxClient.__mro__}
+    if "httpx2" in backends:
+        import httpx2 as transport_api
+    elif "httpx" in backends:
+        import httpx as transport_api
+    else:
+        raise SystemExit("Unknown OpenAI transport. No requests made.")
+
     from chunkhound.core.config.config import Config
     from chunkhound.core.config.provider_registry import OPENAI_COMPATIBLE_PROVIDERS
     from chunkhound.llm_manager import LLMManager
 
     print("ChunkHound", chunkhound.__version__, "OpenAI SDK", openai.__version__,
-          "HTTPX", httpx.__version__, "Python", sys.version.split()[0])
+          transport_api.__name__, transport_api.__version__, "Python", sys.version.split()[0])
     if "kunavo" not in OPENAI_COMPATIBLE_PROVIDERS:
         raise SystemExit("This build lacks the Kunavo preset. No requests made.")
 
@@ -84,7 +93,7 @@ async def check(folder, strict):
         seen.append((request.method, str(request.url),
                      request.headers.get("authorization") == "Bearer " + KEY, data))
         content = "fixture-ready" if len(seen) == 1 else '{"fixture_id":17}'
-        return httpx.Response(200, request=request, json={
+        return transport_api.Response(200, request=request, json={
             "id": "fixture",
             "object": "chat.completion",
             "created": 1,
@@ -94,7 +103,7 @@ async def check(folder, strict):
             "usage": {"prompt_tokens": 4, "completion_tokens": 2, "total_tokens": 6},
         })
 
-    with patch.object(httpx.AsyncHTTPTransport, "handle_async_request", intercept):
+    with patch.object(transport_api.AsyncHTTPTransport, "handle_async_request", intercept):
         manager = LLMManager(*roles)
         utility = manager.get_utility_provider()
         writer = manager.get_synthesis_provider()

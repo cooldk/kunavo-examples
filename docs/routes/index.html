@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Compare model IDs for rust-genai, AIPlug, Gortex, ChunkHound and Gisto. Trace a single ID from client configuration to the Chat Completions request.">
+<meta name="description" content="Compare model IDs for rust-genai, AIPlug, Gortex, ChunkHound, Harness9 and Gisto. Trace a single ID from client configuration to the Chat Completions request.">
 <title>Model ID comparison · Kunavo Examples</title>
 <link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="../connect/connect.css">
@@ -21,7 +21,7 @@
 <div class="eyebrow"><span class="signal"></span><span id="tag">Local example</span></div>
 <h1 id="hero">Where does the prefix go?</h1>
 <p id="intro" class="intro">Follow one Claude model ID from your client to the gateway. These examples use local test results. No API key or network request is needed to switch clients.</p>
-<noscript><p>Compare the <a href="https://github.com/cooldk/kunavo-examples/tree/main/rust-genai-routing">Rust example</a> and the <a href="https://github.com/cooldk/kunavo-examples/tree/main/code-search">code search examples</a>.</p></noscript>
+<noscript><p>Compare the <a href="https://github.com/cooldk/kunavo-examples/tree/main/rust-genai-routing">Rust example</a>, the <a href="https://github.com/cooldk/kunavo-examples/tree/main/code-search">code search examples</a> and the <a href="https://github.com/cooldk/kunavo-examples/tree/main/harness9-model">Harness9 Go test</a>.</p></noscript>
 <section id="interactive" hidden>
 <div class="chooser"><label for="client" id="label"></label>
 <select id="client">
@@ -29,7 +29,8 @@
 <option value="native">rust-genai · 5e50070</option>
 <option value="aiplug">AIPlug · d636632 · PR #3</option>
 <option value="gortex">Gortex · 47c1ced</option>
-<option value="chunkhound">ChunkHound · 109b8da</option>
+<option value="chunkhound">ChunkHound · 6.3.0a42</option>
+<option value="harness9">Harness9 · v2.1.1</option>
 <option value="gisto">Gisto · v2.20.8</option>
 </select></div>
 <div class="board" aria-live="polite">
