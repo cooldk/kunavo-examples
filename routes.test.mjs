@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 const html=readFileSync('docs/routes/index.html','utf8')
 const js=readFileSync('docs/routes/compare.mjs','utf8')
-const fields={rust:['exec_chat','genai_1::'],native:['exec_chat','kunavo::'],aiplug:['AIPlug.fromModel','kunavo/'],gortex:['GORTEX_LLM_MODEL',''],chunkhound:['CHUNKHOUND_LLM_MODEL',''],harness9:['NewProviderFromEnv',''],gisto:['AI Assistant → Model','']}
+const fields={rust:['exec_chat','genai_1::'],native:['exec_chat','kunavo::'],aiplug:['AIPlug.fromModel','kunavo/'],gortex:['GORTEX_LLM_MODEL',''],chunkhound:['CHUNKHOUND_LLM_MODEL',''],harness9:['NewProviderFromEnv',''],gisto:['AI Assistant → Model',''],deepchat:['Model ID','']}
 assert.deepEqual(Array.from(html.matchAll(/option value="([^"]+)"/g),m=>m[1]),Object.keys(fields))
 assert.match(html,/"model": "claude-haiku-4-5"/)
 assert.doesNotMatch(js,/\b(fetch|localStorage|XMLHttpRequest|innerHTML)\b/)
@@ -45,6 +45,13 @@ for (const lang of ['en','zh','ja']) for (const start of [...Object.keys(fields)
       assert.match(dom.scope.textContent,/Local/)
       assert.match(dom.how.textContent,/Claude Haiku 4\.5/)
       assert.equal(dom.replay.href,'https://github.com/cooldk/kunavo-examples/tree/main/gisto/')
+    }
+    if(k==='deepchat'){
+      assert.match(dom.scope.textContent,/v1\.1\.5/)
+      assert.ok(dom.scope.textContent.includes('/responses'))
+      assert.ok(dom.scope.textContent.includes('/chat/completions'))
+      assert.ok(dom.how.textContent.includes('OpenAI Completions'))
+      assert.equal(dom.replay.href,'https://github.com/cooldk/kunavo-examples/tree/main/deepchat-routing/')
     }
     n++
   }

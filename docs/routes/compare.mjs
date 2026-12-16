@@ -67,6 +67,15 @@ const routes = {
     scope: t('Verified on Gisto v2.20.8. Switching providers clears the selected model. The live model list needs a Kunavo key. A snippet sent to the assistant can leave your device even in Local mode.',
       '已在 Gisto v2.20.8 验证。切换服务商会清空模型选择。加载实时列表需要 Kunavo 密钥。在 Local 模式下，交给助手的代码片段也可能发到设备之外。',
       'Gisto v2.20.8 で確認しました。接続先を変更するとモデルの選択が解除されます。一覧の更新には Kunavo のキーが必要です。Local モードでも、アシスタントに渡したコードは端末外に送られることがあります。')
+  },
+  deepchat: {
+    field: 'Model ID', prefix: '', example:repo+'deepchat-routing/',
+    how: t('In Add Custom Provider, choose OpenAI Completions and use https://api.kunavo.com/v1. Load models and select the chat model by its ID.',
+      '在添加自定义服务商时选择 OpenAI Completions，填入 https://api.kunavo.com/v1。加载模型，然后按 ID 选择聊天模型。',
+      'カスタムプロバイダーの追加で OpenAI Completions を選び、https://api.kunavo.com/v1 を入力します。一覧を読み込み、ID でチャットモデルを選びます。'),
+    scope: t('Tested on v1.1.5 with a local server. Both API types load /models. OpenAI sends chats to /responses and OpenAI Completions sends them to /chat/completions.',
+      '在 v1.1.5 上用本地服务验证。两种类型都能读取 /models。OpenAI 把聊天请求发往 /responses，OpenAI Completions 发往 /chat/completions。',
+      'v1.1.5 とローカルサーバーで確認しました。どちらも /models を読み込みます。チャットの送信先は OpenAI が /responses、OpenAI Completions が /chat/completions です。')
   }
 }
 const copy = {
