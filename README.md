@@ -107,10 +107,15 @@ Verify the four downloads and their two example results with the [workflow check
 
 `/v1/chat/completions` and `/v1/responses` expose their respective OpenAI-compatible request formats. `/v1/messages` exposes the Anthropic Messages format. Media endpoints have their own request and asynchronous-task contracts; consult the endpoint documentation instead of assuming every SDK method is supported.
 
-The two conventions disagree about `/v1` on purpose, and getting it backwards is the most common setup failure:
+Choose the base URL by client. Each SDK appends its own path.
 
-- **OpenAI-style clients** want `https://api.kunavo.com/v1` as the base URL.
-- **Anthropic-style clients** append `/v1/messages` themselves, so they want the origin alone: `https://api.kunavo.com`.
+| Client | Base URL | Client adds |
+| --- | --- | --- |
+| OpenAI Python SDK, Chat Completions | `https://api.kunavo.com/v1` | `/chat/completions` |
+| Anthropic Python SDK or `@anthropic-ai/sdk`, Messages | `https://api.kunavo.com` | `/v1/messages` |
+| Vercel AI SDK, `@ai-sdk/anthropic` | `https://api.kunavo.com/v1` | `/messages` |
+
+[Compare two JavaScript Messages clients](messages-paths/) or [replay both Python SDKs](sonnet-404/) without a live key. When reading a catalog, use the base URL with the adapter it names.
 
 ## Using it from a tool instead of from code
 
