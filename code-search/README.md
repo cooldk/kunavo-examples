@@ -26,7 +26,10 @@ The script parses the provider type, the CLI choices and the registry without im
 | --- | --- |
 | [6.2.0 source distribution](https://pypi.org/project/chunkhound/6.2.0/) | missing |
 | [6.3.0a37 source distribution](https://pypi.org/project/chunkhound/6.3.0a37/) | missing |
+| [6.3.0a38](https://pypi.org/project/chunkhound/6.3.0a38/) through [6.3.0a42](https://pypi.org/project/chunkhound/6.3.0a42/) pre-releases | present in both wheels and the source distribution of each version |
 | [109b8da, the merge of #658](https://github.com/chunkhound/chunkhound/commit/109b8dab04fa6dc651640dbea88e63819b9c757b) | present |
+
+To try the preset with Python 3.14, [install the matching pre-release packages](chunkhound-preset.md#try-the-a42-pre-release). Keep an existing stable environment separate.
 
 A provider can be present even when scanning files fails. If you built from source, [check the Python and native scanner together](chunkhound-preset.md#test-the-scanner-separately) before indexing.
 

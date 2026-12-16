@@ -14,9 +14,24 @@ python -I -B check.py chunkhound
 | --- | --- | --- |
 | [6.2.0](https://pypi.org/project/chunkhound/6.2.0/) | Missing in both wheels and the source package | 3.10 through 3.14 |
 | [6.3.0a37](https://pypi.org/project/chunkhound/6.3.0a37/) | Missing in both wheels and the source package | 3.14 |
+| [6.3.0a38](https://pypi.org/project/chunkhound/6.3.0a38/) through [6.3.0a42](https://pypi.org/project/chunkhound/6.3.0a42/) | Present in all 15 main-package archives across five pre-releases | 3.14 |
 | [109b8da](https://github.com/chunkhound/chunkhound/commit/109b8dab04fa6dc651640dbea88e63819b9c757b) | Present in the checkout and a local Python build | 3.14 |
 
 For 6.2.0, see the [custom endpoint comparison](chunkhound-620.md). If the check reports `unknown`, make sure you used the right interpreter. A commit hash identifies a source snapshot. Check the actual package before selecting the provider.
+
+## Try the a42 pre-release
+
+Start in this directory with a fresh disposable environment. Use a new directory name if `.venv` already exists. The commands below use `uv` on a POSIX shell. Installation downloads dependencies. The checks use local fixtures.
+
+```sh
+uv venv --python 3.14 .venv
+uv pip install --python .venv/bin/python 'chunkhound==6.3.0a42' 'chunkhound-native==6.3.0a42'
+uv pip check --python .venv/bin/python
+source .venv/bin/activate
+python -I -B check.py chunkhound
+```
+
+We tested the published a38 and a42 pairs on Apple Silicon. For a42 we used the PyPI source distribution and matching native wheel. A full dependency download timed out, so we reused cached dependencies and verified the environment with `uv pip check`. We inspected the intermediate archives without running them.
 
 ## Test the scanner separately
 
@@ -33,6 +48,9 @@ We tried a folder with one Python file at its root and another in a subdirectory
 | Python code | Native extension | What happened |
 | --- | --- | --- |
 | 6.3.0a37 | 6.3.0a37 | Default scan passed. This Python walker has no depth option. |
+| 6.3.0a38 | 6.3.0a38 | Both scans passed. |
+| 6.3.0a42 | 6.3.0a42 | Default found both files. Depth 1 found just the root file. |
+| 6.3.0a42 | 6.3.0a37 | The default scan failed on `max_depth` before the depth-limited scan could run. |
 | 109b8da | Built from 109b8da | Default scan found both files. Depth 1 found just the root file. |
 | 109b8da | [6.3.0a37](https://pypi.org/project/chunkhound-native/6.3.0a37/) | Both scans rejected the unexpected keyword. |
 | 109b8da | 6.2.0 | The Python code could not import `IgnoreMatcher`. |
@@ -48,7 +66,7 @@ python -I -B compare_preset.py
 python -I -B compare_preset.py --schema
 ```
 
-The script uses a temporary home and project, clears inherited environment settings and intercepts HTTPX requests in memory. A Python audit hook rejects DNS lookups through `getaddrinfo`, socket connections and datagram sends. A passing run ends with `2 intercepted requests, 0 network attempts`.
+The script uses a temporary home and project, clears inherited environment settings and intercepts requests through the HTTP transport used by the SDK (`httpx` or `httpx2`) in memory. A Python audit hook rejects DNS lookups through `getaddrinfo`, socket connections and datagram sends. A passing run ends with `2 intercepted requests, 0 network attempts`.
 
 Both roles use `POST https://api.kunavo.com/v1/chat/completions`. The [provider entry](https://github.com/chunkhound/chunkhound/blob/109b8dab04fa6dc651640dbea88e63819b9c757b/chunkhound/core/config/provider_registry.py#L258-L265) sends the token budget as `max_tokens`. The 6.2.0 custom endpoint uses `max_completion_tokens`.
 
@@ -65,4 +83,4 @@ The flag sets `CHUNKHOUND_LLM_SUPPORTS_STRUCTURED_OUTPUTS=true` only in the test
 - A project’s `.chunkhound.json` can override `CHUNKHOUND_LLM_BASE_URL` while retaining the environment key. The test resolves both settings against reserved `.invalid` names and makes no requests to them. Review project, role and CLI overrides in a trusted directory.
 - ChunkHound reads `CHUNKHOUND_LLM_API_KEY`. A `KUNAVO_API_KEY` set for Gortex alone leaves this preset unconfigured. Keep live credentials out of project files. Live requests may transmit code and incur charges.
 
-Tested with Python 3.14.7, an unpublished local Python wheel built from 109b8da, OpenAI SDK 2.33.0 and HTTPX 0.29.0. The two request checks cover request construction and synthetic response parsing. They skip network transport, hosted inference, native indexing, embedding, reranking and end-to-end research.
+On Python 3.14.7 with 6.3.0a42, both commands passed with OpenAI SDK 2.2.0 and httpx 0.28.1, and again with SDK 3.71.0 and httpx2 2.16.0. Together they intercepted eight requests with zero network attempts. An earlier check used a local wheel built from 109b8da with OpenAI SDK 2.33.0 and HTTPX 0.29.0. The two request checks cover request construction and synthetic response parsing. They skip network transport, hosted inference, native indexing, embedding, reranking and end-to-end research.
