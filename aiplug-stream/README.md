@@ -30,3 +30,7 @@ Check the outgoing request first. This script asserts `stream_options.include_us
 Our [proposed change to the shared parser](https://github.com/mgks/aiplug/pull/4) retains the usage record in both of these cases. A provider that sends a finish reason and leaves the stream open without any terminal frame or EOF may require caller cancellation. Use a timeout for live streams.
 
 For a live request, also check for interrupted streams and buffering proxies with the [streaming troubleshooting guide](https://kunavo.com/guides/llm-api-streaming-errors?utm_source=github.com&utm_medium=referral&utm_campaign=aiplug_stream_1217&utm_content=usage). Live requests may incur charges.
+
+## Check a URL separately
+
+After installing the dependencies, run `node paths.mjs` to see what the client appends to two base URLs. Both requests are intercepted in memory. [Compare the paths](https://cooldk.github.io/kunavo-examples/endpoints/?client=aiplug) with those of two other clients.

@@ -9,6 +9,8 @@ We operate Kunavo and used AI to build and test this example. In DeepChat’s cu
 
 The [form code](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue#L252-L266) removes trailing slashes before appending the preview suffix. The preview alone cannot verify credentials or model access.
 
+[Try both settings in the interactive comparison](https://cooldk.github.io/kunavo-examples/endpoints/?client=deepchat). It displays recorded requests without connecting to a gateway.
+
 ## Try a local conversation
 
 Use Node.js 24 and a disposable DeepChat profile. The [fixture](loopback.mjs) listens on a random IPv4 loopback port. It returns a fixed reply and prints only recognized routes. No gateway account is needed. Use synthetic input and keep tools, attachments and integrations off. Other DeepChat features may have their own network activity.

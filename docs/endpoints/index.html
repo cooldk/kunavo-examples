@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Who adds /v1? · Kunavo Examples</title>
+<meta name="description" content="Check Chat Completions paths in DeepChat, llama.vscode and AIPlug with six recorded client configurations. No key required.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../connect/connect.css">
+<link rel="stylesheet" href="paths.css">
+<script type="module" src="paths.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="https://github.com/cooldk/kunavo-examples"><img src="../mark.svg" width="26" height="26" alt="">Kunavo Examples</a>
+<nav aria-label="Language"><a lang="en" href="./">EN</a><a lang="zh" href="?lang=zh">中文</a><a lang="ja" href="?lang=ja">日本語</a></nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow"><span class="signal"></span><span id="kicker">Request paths</span></p>
+<h1 id="title">Who adds /v1?</h1>
+<p class="intro" id="intro">Compare local test results for three clients. Try each setting to see how it changes the final URL. No keys or API calls.</p>
+<noscript><p>Read the <a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/endpoints">tested configurations</a> in the repository.</p></noscript>
+<section hidden id="demo">
+<nav id="choices" class="client" aria-label="Clients"><a data-id="deepchat" href="?client=deepchat">DeepChat</a><a data-id="llama" href="?client=llama">llama.vscode</a><a data-id="aiplug" href="?client=aiplug">AIPlug</a></nav>
+<div id="card">
+<div class="inside">
+<p class="version" id="build"></p>
+<h2 id="field"></h2>
+<div id="options" role="group" aria-labelledby="field"><button id="opt1" type="button"></button><button id="opt2" type="button"></button></div>
+<p id="tip"></p>
+</div>
+<div id="receipt" aria-live="polite" aria-atomic="true">
+<div class="readout"><span id="status"></span><span>POST</span></div>
+<code id="url"><span id="base"></span><strong id="tail"></strong></code>
+<div class="keys"><span id="baseKey"></span><span id="tailKey"></span></div>
+<p id="explain"></p>
+</div>
+</div>
+<section id="footnotes">
+<h2 id="check"></h2><p id="note"></p>
+<div class="links"><a class="next" id="trace"></a><a id="docs"></a><a id="ids"></a></div>
+</section>
+</section>
+</main>
+<footer><div class="wrap"><p id="credit">Written and tested with AI by the Kunavo team.</p><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/endpoints" id="evidence">Method ↗</a></div></footer>
+</body>
+</html>
