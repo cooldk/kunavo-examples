@@ -1,0 +1,13 @@
+{
+  "providers": {
+    "kunavo": {
+      "models": {
+        "sonnet-messages": {
+          "modelID": "claude-sonnet-4-6",
+          "name": "Sonnet 4.6 (Messages)",
+          "package": "@opencode/ai/providers/anthropic-compatible"
+        }
+      }
+    }
+  }
+}
