@@ -1,8 +1,8 @@
 # Two OpenCode selectors for the same Claude model
 
-We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
+We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0 and v2.6.1 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
 
-In a clean v2.6.0 profile, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
+In a clean profile for either version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
 
 ## Add a second selector
 
@@ -36,7 +36,7 @@ OpenCode's built-in provider already supplies the versioned base URL. For this a
 
 ## Replay on macOS
 
-Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. From [OpenCode v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. Pass the path to the extracted executable directly.
+Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. From [OpenCode v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) or [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. Pass the path to the extracted executable directly.
 
 ```sh
 python3 replay.py /path/to/extracted/opencode
