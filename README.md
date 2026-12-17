@@ -50,6 +50,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 
 - [Django transaction callbacks](django-on-commit/) follows a single callback through a test helper and a real commit. See two HTTP attempts with retries disabled, then run the one-request control.
 - [Who adds /v1?](https://cooldk.github.io/kunavo-examples/endpoints/) compares six request paths in DeepChat, AIPlug and the llama.vscode #292 proposal. No API key required.
+- [GoModel setup guide](https://cooldk.github.io/kunavo-examples/gomodel/) builds an allowlist from 23 chat models and shows which model IDs the client should see. No credentials are needed to build the YAML.
 - [OpenCode v2.6.0 and v2.6.1](https://cooldk.github.io/kunavo-examples/opencode/) compares 36 recorded request paths for 23 models. Copy a per-model alias or [replay three requests](opencode-protocols/) on loopback.
 - [DeepChat custom provider](deepchat-routing/) replays a conversation on loopback. Check the difference between a custom entry and the built-in preset after an upgrade.
 - [AIPlug 0.2.5](aiplug-stream/) moves the same token record across three positions in a synthetic stream. The reply stays the same while the reported usage changes.

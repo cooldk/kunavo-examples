@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Connect Kunavo to GoModel | YAML setup and model check</title>
+<meta name="description" content="Configure GoModel v0.2.14 with Kunavo. Build a chat allowlist, keep the upstream key on the server and check the visible model IDs without a paid completion.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/gomodel/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="setup.css">
+<script src="setup.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="../"><img alt="" src="../mark.svg" width="29" height="29">Kunavo <span>Developer guides</span></a>
+<a class="repo" href="https://github.com/cooldk/kunavo-examples/tree/main/gomodel">Source on GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div class="eyebrow">GATEWAYS <span>/</span> <a href="https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14">GoModel v0.2.14</a></div>
+<h1>Connect Kunavo to GoModel</h1>
+<p class="lead">Give your client a short list of chat models. GoModel keeps the Kunavo key on the server and forwards each request with the upstream model ID.</p>
+</div>
+<section aria-label="Example request path" class="route">
+<div><small>01 &nbsp; CLIENT</small><b id="client-id">kunavo/claude-haiku-4-5</b><span>GoModel client key</span></div>
+<div><small>02 &nbsp; GOMODEL</small><b>127.0.0.1:8080/v1</b><span>Removes the kunavo/ prefix</span></div>
+<div><small>03 &nbsp; KUNAVO</small><b id="upstream-id">claude-haiku-4-5</b><span>Server-side Kunavo key</span></div>
+</section>
+<div class="body">
+<nav aria-label="Guide contents"><div><small>ON THIS PAGE</small>
+<a href="#gateway">Gateway YAML</a>
+<a href="#check">Check the model list</a>
+<a href="#client">Client settings</a>
+<a href="#errors">Troubleshooting</a>
+<hr>
+<a href="https://gomodel.enterpilot.io/docs/advanced/configuration">GoModel docs ↗</a>
+<a href="https://kunavo.com/models?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=gomodel_setup_0045">Kunavo models ↗</a>
+</div></nav>
+<article>
+<section id="gateway">
+<h2><span>1</span>Configure the gateway</h2>
+<p>Set <code>KUNAVO_TOKEN</code> to your <a href="https://kunavo.com/docs/quickstart?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=gomodel_setup_0045">Kunavo API key</a> in the environment that runs GoModel. Keep it out of your client, source files and browser.</p>
+<p>Use GoModel’s <a href="https://github.com/ENTERPILOT/GoModel/blob/v0.2.14/config/config.example.yaml#L933-L937">custom OpenAI provider</a>. Merge the example into the active YAML configuration, then restart GoModel. If you already have a <code>providers</code> section, add only the <code>kunavo</code> entry under it.</p>
+<details id="builder" hidden><summary>Choose chat models <span id="count">2 selected</span></summary>
+<p>From the <a href="https://kunavo.com/pricing.json">public catalog</a> on 18 December 2026. Selections stay in this tab. The example route uses the first selected model.</p>
+<div id="choices"></div>
+<button type="button" class="reset" id="reset">Restore the example pair</button></details>
+<div class="snippet"><div class="cap"><span>config.yaml</span><button hidden type="button" data-copy="yaml">Copy YAML</button></div>
+<pre><code id="yaml">providers:
+  kunavo:
+    type: openai
+    base_url: "https://api.kunavo.com/v1"
+    api_key: "${env:KUNAVO_TOKEN}"
+    models_mode: allowlist
+    models:
+      - claude-haiku-4-5
+      - claude-sonnet-4-6</code></pre></div>
+<p class="hint">Keep <code>models_mode: allowlist</code>. The full upstream inventory also contains media models. GoModel’s generic OpenAI provider can otherwise list those IDs alongside chat models.</p>
+</section>
+<section id="check">
+<h2><span>2</span>Check the model list</h2>
+<p>Set <code>GOMODEL_KEY</code> to a separate client key issued by GoModel. On the local gateway host, run this with curl and jq. It requests the catalog without generating a completion.</p>
+<div class="snippet"><div class="cap"><span>Local shell</span><button hidden type="button" data-copy="command">Copy command</button></div>
+<pre><code id="command">printf 'Authorization: Bearer %s\n' "${GOMODEL_KEY:?Set your GoModel client key}" |
+  curl --disable -fsS --noproxy 127.0.0.1 -H @- http://127.0.0.1:8080/v1/models |
+  jq -r '.data[].id | select(startswith("kunavo/"))'</code></pre></div>
+<p>With default naming and permission to use the selected models, expect these IDs in any order.</p>
+<pre class="output"><code id="expected">kunavo/claude-haiku-4-5
+kunavo/claude-sonnet-4-6</code></pre>
+</section>
+<section id="client">
+<h2><span>3</span>Point your client at GoModel</h2>
+<p>Use these settings in an OpenAI-compatible client on the same machine. For a remote gateway, substitute its HTTPS address. Sending a prompt can incur charges.</p>
+<dl><dt>Base URL</dt><dd><code>http://127.0.0.1:8080/v1</code></dd>
+<dt>API key</dt><dd>Your GoModel client key</dd>
+<dt>Example model</dt><dd><code id="model">kunavo/claude-haiku-4-5</code></dd></dl>
+</section>
+<section id="errors">
+<h2>Troubleshooting</h2>
+<h3>The list is empty</h3><p>Check the server environment, the loaded YAML and the client key’s model permissions. Compare the gateway inventory with the IDs returned in step 2.</p>
+<h3>GoModel returns a 404</h3><p>Use the exact ID from the client’s list, including the provider prefix. An image ID outside the allowlist can fail locally before Kunavo sees a request.</p>
+<h3>The model is listed but the prompt fails</h3><p>Check the forwarded route. Chat Completions should reach <code>/v1/chat/completions</code> with the unprefixed model ID. Look for a repeated <code>/v1</code> in the URL. Redact credentials and prompt content before sharing diagnostics.</p>
+</section>
+<aside><strong>What we tested</strong>
+<p>We operate Kunavo. We used Codex to test GoModel v0.2.14 against a local mock upstream. Ordinary and streaming Chat Completions and Responses reached their expected endpoints. The test covered routing with synthetic keys. It does not establish live model access, latency or pricing.</p>
+<a href="https://github.com/cooldk/kunavo-examples/tree/main/gomodel">See test scope and configuration sources ↗</a></aside>
+</article>
+</div>
+<p role="status" id="status"></p>
+</main>
+<footer class="wrap">Kunavo Developer guides <span>Checked 18 December 2026</span></footer>
+</body>
+</html>
