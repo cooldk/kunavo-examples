@@ -1,4 +1,4 @@
-"""Replay three requests from the official OpenCode v2.6.0 macOS arm64 executable."""
+"""Replay three requests from the verified OpenCode v2.6.0 or v2.6.1 macOS arm64 executable."""
 import hashlib
 import json
 import shutil
@@ -10,8 +10,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-VERSION = "opencode v2.6.0"
-BINARY_SHA256 = "d516ae82077d172528c8fd9e5cdc916c56f94122f45d1b46dce0fa20f3522c66"
+VERSIONS = {
+    "d516ae82077d172528c8fd9e5cdc916c56f94122f45d1b46dce0fa20f3522c66": "opencode v2.6.0",
+    "2acaa978bed7935411026d2bc7ccb99ba8cf3630f630bfffc6243ecced20b8d7": "opencode v2.6.1",
+}
 KEY = "fixture-only"
 SONNET = "claude-sonnet-4-6"
 EXPECTED = [
@@ -67,8 +69,9 @@ def check(binary, root, server):
     cli = root / "opencode"
     shutil.copyfile(binary, cli)
     with cli.open("rb") as source:
-        if hashlib.file_digest(source, "sha256").hexdigest() != BINARY_SHA256:
-            raise SystemExit("Use the extracted opencode-darwin-arm64.zip executable from v2.6.0")
+        version = VERSIONS.get(hashlib.file_digest(source, "sha256").hexdigest())
+    if version is None:
+        raise SystemExit("Use the extracted opencode-darwin-arm64.zip executable from v2.6.0 or v2.6.1")
     cli.chmod(0o700)
     env = dict(HOME=str(root / "home"), TMPDIR=str(root / "tmp"), PATH="/usr/bin:/bin",
                XDG_CONFIG_HOME=str(root / "config"), XDG_CACHE_HOME=str(root / "cache"),
@@ -86,8 +89,8 @@ def check(binary, root, server):
         return subprocess.run([*command, *args], cwd=root / "work", env=env, timeout=30,
                               check=True, text=True, stdout=subprocess.PIPE).stdout
 
-    if run("--version").strip() != VERSION:
-        raise SystemExit("This replay expects " + VERSION)
+    if run("--version").strip() != version:
+        raise SystemExit("This replay expects " + version)
     configured = json.loads((HERE / "opencode.json").read_text())
     configured["providers"]["kunavo"]["settings"] = {"baseURL": f"http://127.0.0.1:{server.server_port}/v1"}
     (root / "config/opencode/opencode.json").write_text(json.dumps(configured))
