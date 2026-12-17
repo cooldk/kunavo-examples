@@ -4,6 +4,8 @@ We operate Kunavo. We used Codex to prepare this guide and test the gateway agai
 
 [GoModel v0.2.14](https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14) can route Kunavo requests using its [custom OpenAI provider](https://github.com/ENTERPILOT/GoModel/blob/v0.2.14/config/config.example.yaml#L933-L937). Give the provider a local name, `kunavo`, and select the model IDs you want to expose. An unfiltered list can include image, video and music IDs.
 
+[Open the interactive configuration guide](https://cooldk.github.io/kunavo-examples/gomodel/) to select chat IDs, copy the YAML and preview the client names. The page never asks for either key.
+
 ## Configure the gateway
 
 Set `KUNAVO_TOKEN` to your Kunavo API key in the **GoModel server** environment. Merge this into your active [GoModel configuration](https://gomodel.enterpilot.io/docs/advanced/configuration) and restart the gateway. Keep the server key out of the client and source control. Requests to a live upstream can incur charges.
@@ -34,8 +36,8 @@ For the nested field in an authenticated Kunavo `/v1/models` response, use `.dat
 Set `GOMODEL_KEY` to a **GoModel-issued client key** with access to these models. The following check assumes a local gateway listening on its default port. Use HTTPS for any remote connection.
 
 ```sh
-curl -fsS http://127.0.0.1:8080/v1/models \
-  -H "Authorization: Bearer $GOMODEL_KEY" |
+printf 'Authorization: Bearer %s\n' "${GOMODEL_KEY:?Set your GoModel client key}" |
+  curl --disable -fsS --noproxy 127.0.0.1 -H @- http://127.0.0.1:8080/v1/models |
   jq -r '.data[].id | select(startswith("kunavo/"))'
 ```
 
