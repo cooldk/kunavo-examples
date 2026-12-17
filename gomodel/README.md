@@ -6,6 +6,8 @@ We operate Kunavo. We used Codex to prepare this guide and test the gateway agai
 
 [Open the interactive configuration guide](https://cooldk.github.io/kunavo-examples/gomodel/) to select chat IDs, copy the YAML and preview the client names. The page never asks for either key.
 
+For a local experiment, see [OpenCode model aliases](loopback/README.md) and [two 404s from Codex CLI](loopback/responses.md). Both exercises use actual clients, a loopback-only gateway build and a synthetic upstream. Neither needs an account or live key.
+
 ## Configure the gateway
 
 Set `KUNAVO_TOKEN` to your Kunavo API key in the **GoModel server** environment. Merge this into your active [GoModel configuration](https://gomodel.enterpilot.io/docs/advanced/configuration) and restart the gateway. Keep the server key out of the client and source control. Requests to a live upstream can incur charges.
