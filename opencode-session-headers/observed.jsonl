@@ -1,0 +1,4 @@
+{"version": "1.18.10", "config": "v1", "parent": ["A", "-", "-", "-"], "explore": ["B", "A", "-", "-"]}
+{"version": "1.19.6", "config": "v1", "parent": ["A", "-", "A", "-"], "explore": ["B", "A", "B", "A"]}
+{"version": "2.6.3", "config": "v1", "parent": ["A", "-", "A", "-"], "explore": ["A", "A", "B", "A"]}
+{"version": "2.6.3", "config": "v2", "parent": ["A", "-", "A", "-"], "explore": ["A", "A", "B", "A"]}
