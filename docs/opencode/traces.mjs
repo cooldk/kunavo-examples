@@ -1,4 +1,5 @@
-// OpenCode v2.6.0, macOS arm64. Loopback requests on 2026-12-17.
+// OpenCode v2.6.0, v2.6.1 and v2.6.3 on macOS arm64. Loopback verification on 2026-12-18.
+// Keep this array valid JSON so the Python replay can read it without evaluating JavaScript.
 export const models = [
   {"id": "claude-fable-5", "name": "Claude Fable 5", "default": ["claude-fable-5", "/v1/chat/completions", "Authorization"], "alias": ["claude-fable-5-native", "/v1/messages", "x-api-key"]},
   {"id": "claude-fable-5-1", "name": "Claude Fable 5.1", "default": ["claude-fable-5-1", "/v1/chat/completions", "Authorization"], "alias": ["claude-fable-5-1-native", "/v1/messages", "x-api-key"]},
@@ -16,11 +17,11 @@ export const models = [
   {"id": "gpt-5-5", "name": "GPT-5.5", "default": ["gpt-5-5", "/v1/chat/completions", "Authorization"]},
   {"id": "gpt-5-6-sol", "name": "GPT-5.6 Sol", "default": ["gpt-5-6-sol", "/v1/chat/completions", "Authorization"]},
   {"id": "gpt-5-6-terra", "name": "GPT-5.6 Terra", "default": ["gpt-5-6-terra", "/v1/chat/completions", "Authorization"]},
-  {"id": "gpt-6-1-sol", "name": "GPT-6.1 Sol", "default": ["gpt-6-1-sol", "/v1/chat/completions", "Authorization"]},
-  {"id": "gpt-6-1-terra", "name": "GPT-6.1 Terra", "default": ["gpt-6-1-terra", "/v1/chat/completions", "Authorization"]},
-  {"id": "gpt-6-2-astra", "name": "GPT-6.2 Astra", "default": ["gpt-6-2-astra", "/v1/chat/completions", "Authorization"]},
-  {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "default": ["gpt-6-2-sol", "/v1/chat/completions", "Authorization"]},
+  {"id": "gpt-6-1-sol", "name": "GPT-6.1 Sol", "default": ["gpt-6-1-sol", "/v1/chat/completions", "Authorization"], "alias": ["gpt-6-1-sol-responses", "/v1/responses", "Authorization"]},
+  {"id": "gpt-6-1-terra", "name": "GPT-6.1 Terra", "default": ["gpt-6-1-terra", "/v1/chat/completions", "Authorization"], "alias": ["gpt-6-1-terra-responses", "/v1/responses", "Authorization"]},
+  {"id": "gpt-6-2-astra", "name": "GPT-6.2 Astra", "default": ["gpt-6-2-astra", "/v1/chat/completions", "Authorization"], "alias": ["gpt-6-2-astra-responses", "/v1/responses", "Authorization"]},
+  {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "default": ["gpt-6-2-sol", "/v1/chat/completions", "Authorization"], "alias": ["gpt-6-2-sol-responses", "/v1/responses", "Authorization"]},
   {"id": "gpt-6-astra", "name": "GPT-6 Astra", "default": ["gpt-6-astra", "/v1/chat/completions", "Authorization"]},
   {"id": "gpt-6-luna", "name": "GPT-6 Luna", "default": ["gpt-6-luna", "/v1/chat/completions", "Authorization"]},
-  {"id": "gpt-6-sol", "name": "GPT-6 Sol", "default": ["gpt-6-sol", "/v1/chat/completions", "Authorization"]},
+  {"id": "gpt-6-sol", "name": "GPT-6 Sol", "default": ["gpt-6-sol", "/v1/chat/completions", "Authorization"]}
 ];
