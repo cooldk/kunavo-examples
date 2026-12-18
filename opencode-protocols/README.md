@@ -1,5 +1,7 @@
 # Choose an OpenCode route for one model
 
+[中文排查指南](README.zh-CN.md)
+
 We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0, v2.6.1 and v2.6.3 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
 
 In a clean profile for each version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
