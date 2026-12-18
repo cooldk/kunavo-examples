@@ -33,6 +33,11 @@ for (const requested of [...Object.keys(expected), '__proto__', 'unknown']) {
     vm.runInNewContext(script,{document,history,location,URLSearchParams})
     assert.equal(document.documentElement.lang,lang)
     assert.equal(dom.demo.hidden,false)
+    if (client === 'deepchat') {
+      assert.ok(dom.build.textContent.includes('v1.2.0'))
+      assert.ok(dom.tip.textContent.includes('Kunavo'))
+      assert.ok(dom.tip.textContent.includes(prefix+'/v1'))
+    }
     assert.equal(choices.filter(a=>a['aria-current']==='page')[0].dataset.id,client)
     const dest=new URL(dom.docs.href)
     assert.equal(dest.origin,'https://kunavo.com')

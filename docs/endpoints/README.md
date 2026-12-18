@@ -6,7 +6,7 @@ The target in this exercise is a Chat Completions endpoint at `/v1/chat/completi
 
 | Client and setting | Setting A → POST path | Setting B → POST path |
 | --- | --- | --- |
-| DeepChat v1.1.5, API Type | OpenAI → `/v1/responses` | OpenAI Completions → `/v1/chat/completions` |
+| DeepChat v1.1.5 and v1.2.0, API Type | OpenAI → `/v1/responses` | OpenAI Completions → `/v1/chat/completions` |
 | llama.vscode #292, Chat endpoint | Host with /v1 → `/v1/v1/chat/completions` | Host only → `/v1/chat/completions` |
 | AIPlug 0.2.5, openai-compatible | Host only → `/chat/completions` | Host with /v1 → `/v1/chat/completions` |
 

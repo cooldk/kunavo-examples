@@ -7,7 +7,9 @@ We operate Kunavo and used AI to build and test this example. In DeepChat’s cu
 | OpenAI | `https://api.kunavo.com/v1` | `https://api.kunavo.com/v1/responses` |
 | OpenAI Completions | `https://api.kunavo.com/v1` | `https://api.kunavo.com/v1/chat/completions` |
 
-The [form code](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue#L252-L266) removes trailing slashes before appending the preview suffix. The preview alone cannot verify credentials or model access.
+**On [DeepChat v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0)**, choose **Add Custom Provider**. The release was published on 18 December 2026 from [a revision six commits before the Kunavo preset](https://github.com/ThinkInAIXYZ/deepchat/compare/902a53187644ec6d135bd5d6f986cf3d7719cfdf...3bc8c9e1b570bc8fed5a2683c3c2baa23ddb7674). You can use the manual setup today.
+
+The [form code](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.0/src/renderer/settings/components/AddProviderFlow.vue#L252-L266) removes trailing slashes before appending the preview suffix. The preview alone cannot verify credentials or model access.
 
 [Try both settings in the interactive comparison](https://cooldk.github.io/kunavo-examples/endpoints/?client=deepchat). It displays recorded requests without connecting to a gateway.
 
@@ -83,7 +85,7 @@ In a separate 47-entry fixture, each custom provider returned all 47 IDs, includ
 
 ## What changes when the preset reaches your build?
 
-The [Kunavo preset](https://github.com/ThinkInAIXYZ/deepchat/pull/2703) merged into `dev` on 17 December 2026. The v1.1.5 and v1.2.0-beta.8 releases predate the merge. Check your installed build before looking for the preset. The custom setup above still works independently.
+The [Kunavo preset](https://github.com/ThinkInAIXYZ/deepchat/pull/2703) merged into `dev` on 17 December 2026. The v1.1.5, v1.2.0-beta.8 and v1.2.0 tags all point to earlier commits. Check your installed build before looking for the preset. The custom setup above still works independently.
 
 **Two entries named Kunavo can represent two connections.** In v1.1.5 the [form generates a custom ID](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue#L225). At startup, the [new settings code](https://github.com/ThinkInAIXYZ/deepchat/blob/16bfc2f65ab4c78ce0a3b4b671d70ac4a0849cf1/src/main/provider/settings.ts#L439-L442) compares IDs. Changing a display name doesn't change the ID.
 
