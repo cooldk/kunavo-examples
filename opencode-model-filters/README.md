@@ -2,6 +2,8 @@
 
 Kunavo’s operator tested this with Codex. This independent experiment uses placeholder credentials and the CLI model list. No paid requests are needed.
 
+[Try all four configurations in your browser](https://py.cafe/snippet/streamlit/v1?pycafe-app-view#code=https%3A//raw.githubusercontent.com/cooldk/kunavo-examples/e8c1a10d59bc31028dc6325673311cb4097052a8/opencode-model-filters/app.py). PyCafe runs a pinned copy of this viewer. Allow a moment for Streamlit to load. You can switch cases without installing the CLI or signing in. The setup link uses a campaign tag.
+
 A teammate uses a provider called `team`. You want to show two models on a gateway while keeping your teammate’s entry. Which settings affect everyone else?
 
 We ran a fresh CLI for each row and column on macOS arm64. Each cell counts only entries whose ID starts with `kunavo/`, `desk/` or `team/`, in that order. The same underlying ID can occur in two groups.
