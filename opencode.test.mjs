@@ -47,3 +47,73 @@ test('the documented Responses alias keeps the GPT model ID and bearer header',(
  assert.deepEqual(row.alias,[name,'/v1/responses','Authorization']);
  assert.equal(config.package,'@opencode/ai/providers/openai-compatible/responses');
 });
+
+test('the version panel pairs each package with its tested list command',()=>{
+ const page=readFileSync(new URL('./docs/opencode/index.html',import.meta.url),'utf8');
+ const panel=page.match(/<details id="versions">([\s\S]*?)<\/details>/)[1];
+ assert.ok(page.indexOf(panel)>page.indexOf('id="example"'));
+ assert.match(panel,/<code>opencode --version<\/code>/);
+ assert.match(panel,/opencode-ai v1\.19\.6 .*<code>opencode models<\/code>/);
+ assert.match(panel,/@opencode\/cli v2\.6\.3 .*<code>opencode models --standalone<\/code>/);
+ assert.doesNotMatch(panel,/\b(?:href|src)=|<(?:button|form|input)\b/i);
+});
+
+test('the version panel follows changes and history in all three languages',async t=>{
+ const html=readFileSync(new URL('./docs/opencode/index.html',import.meta.url),'utf8');
+ const onlyV2=new Set(['claude-fable-5-2','claude-haiku-5-5','claude-sonnet-5-5',
+                      'gpt-6-1-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-2-sol']);
+ const words={en:['Listed','Not listed'],zh:['已列出','未列出'],ja:['掲載あり','掲載なし']};
+ // The page runs against a minimal DOM. No browser, CLI, server or API key is required.
+ const globals=['document','location','history','window','Option','fetch'];
+ const saved=new Map(globals.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+ t.after(()=>{
+  for(const key of globals){
+   if(saved.get(key))Object.defineProperty(globalThis,key,saved.get(key));
+   else delete globalThis[key];
+  }
+ });
+ globalThis.fetch=()=>assert.fail('unexpected network request');
+ globalThis.Option=class{};
+ for(const [lang,[yes,no]] of Object.entries(words)){
+  const handlers={};
+  const elements=Object.fromEntries([...html.matchAll(/ id="([^"]+)"/g)].map(([,id])=>
+   [id,{add(){},addEventListener(event,callback){handlers[id+event]=callback}}]));
+  const keys=[...html.matchAll(/data-k="([^"]+)"[^>]*>([^<]+)/g)]
+   .map(([,k,value])=>({dataset:{k},textContent:value}));
+  const label=k=>keys.find(el=>el.dataset.k===k).textContent;
+  globalThis.document={documentElement:{},getElementById:id=>elements[id],
+   querySelectorAll:q=>q==='[data-k]'?keys:[]};
+  globalThis.location={search:'?model=gpt-6-2-sol&lang='+lang};
+  globalThis.history={pushState:(_,__,search)=>{location.search=search}};
+  globalThis.window={addEventListener(event,callback){handlers[event]=callback}};
+  await import('./docs/opencode/app.mjs?version-test='+lang);
+  assert.equal(document.documentElement.lang,lang);
+  assert.equal(elements.resultV1.textContent,no);
+  assert.equal(elements.resultV2.textContent,yes);
+  assert.match(label('countV1'),/16/);
+  assert.match(label('countV2'),/23/);
+  assert.match(label('providerKeys'),/provider\b.*providers\b/);
+  assert.match(label('mixedList'),/image/);
+  assert.match(label('catalogScope'),/macOS arm64/);
+  if(lang==='zh')assert.equal(label('versions'),'模型不见了？先查版本');
+  const counts=[0,0];
+  for(const m of models){
+   elements.models.value=m.id;
+   handlers.modelschange();
+   assert.equal(elements.versionModel.textContent,'kunavo/'+m.id);
+   assert.equal(elements.resultV1.textContent,onlyV2.has(m.id)?no:yes);
+   assert.equal(elements.resultV2.textContent,yes);
+   if(elements.resultV1.textContent===yes)counts[0]++;
+   if(elements.resultV2.textContent===yes)counts[1]++;
+   assert.equal(elements.example.hidden,!m.alias);
+   assert.equal(new URL(elements.pricing.href).searchParams.get('utm_content'),lang+'_'+m.id);
+   assert.equal(new URL(elements.guide.href).searchParams.get('utm_campaign'),'opencode_paths_1845');
+  }
+  assert.deepEqual(counts,[16,23]);
+  location.search='?model=claude-haiku-5-5&lang='+lang;
+  handlers.popstate();
+  assert.equal(elements.versionModel.textContent,'kunavo/claude-haiku-5-5');
+  assert.equal(elements.resultV1.textContent,no);
+  assert.equal(elements.resultV2.textContent,yes);
+ }
+});

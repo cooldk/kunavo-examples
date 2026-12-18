@@ -29,6 +29,20 @@
   </div>
   <div class="references"><a id="pricing" href="https://kunavo.com/models/claude-sonnet-4-6" data-k="pricing">Model pricing and limits</a><a id="guide" href="https://kunavo.com/docs/messages">Messages guide</a><a href="https://github.com/cooldk/kunavo-examples/tree/main/opencode-protocols" data-k="replay">Replay on macOS</a><a id="share" href="./" data-k="share">Permalink</a></div>
   <section id="example"><div class="codeHead"><h2 data-k="config">Add an alias for this model</h2><button id="copy" data-k="copy">Copy JSON</button></div><p class="sub" data-k="how">Merge this entry into your settings. Keep any existing providers and model entries.</p><pre tabindex="0"><code id="json"></code></pre><p role="status" id="status"></p></section>
+  <details id="versions">
+   <summary data-k="versions">Missing a model? Check your version first</summary>
+   <p><span data-k="checkVersion">Check your CLI version</span> · <code>opencode --version</code></p>
+   <div aria-live="polite" aria-atomic="true">
+    <p><span data-k="lookFor">Look for this built-in selector</span> · <code id="versionModel"></code></p>
+    <dl>
+     <div><dt>opencode-ai v1.19.6 <span data-k="countV1">16 Kunavo IDs</span></dt><dd id="resultV1"></dd><dd><code>opencode models</code></dd></div>
+     <div><dt>@opencode/cli v2.6.3 <span data-k="countV2">23 Kunavo IDs</span></dt><dd id="resultV2"></dd><dd><code>opencode models --standalone</code></dd></div>
+    </dl>
+   </div>
+   <p data-k="providerKeys">In our minimal custom gateway test, v1.19.6 loaded “provider” and ignored “providers”. v2.6.3 accepted both forms.</p>
+   <p data-k="mixedList">With discovery on in v2.6.3, adding a chat ID still left the image ID in the list. Mark the image model as “image”, disable it, or turn off discovery and list only chat IDs.</p>
+   <p data-k="catalogScope">Offline on macOS arm64, 18 Dec 2026. A listed ID does not guarantee account access.</p>
+  </details>
  </section>
  <details><summary data-k="method">How we checked the paths</summary><p data-k="limits">On 18 Dec 2026, we tested OpenCode v2.6.0, v2.6.1 and v2.6.3 on macOS arm64. Each version sent 23 Chat Completions, 13 Messages and 4 Responses requests to a loopback server. The replies were synthetic. Current model access and billing were not tested.</p><p><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode" data-k="raw">Recorded paths and test details</a></p></details>
 </main>
