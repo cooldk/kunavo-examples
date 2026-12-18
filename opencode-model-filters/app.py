@@ -5,7 +5,7 @@ import streamlit as st
 
 
 SOURCE = "https://github.com/cooldk/kunavo-examples/tree/main/opencode-model-filters"
-GUIDE = "https://kunavo.com/docs/integrations/opencode"
+GUIDE = "https://kunavo.com/docs/integrations/opencode?utm_source=kunavo-examples&utm_medium=referral&utm_campaign=opencode_filter_1219"
 UPSTREAM = "https://github.com/anomalyco/opencode/issues/49986"
 NAMES = ["kunavo", "desk", "team"]
 # Counts in the order above. See observed.jsonl and test_app.py in the source repository.
