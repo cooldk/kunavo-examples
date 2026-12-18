@@ -8,11 +8,11 @@ const suffix = '/chat/completions'
 const source = 'https://github.com/cooldk/kunavo-examples/tree/main/'
 const cases = {
   deepchat: {
-    build: 'DeepChat v1.1.5  ·  Add Custom Provider',
+    build: 'DeepChat v1.2.0  ·  Add Custom Provider',
     field: 'API Type',
-    tip: t('Keep the API Base URL at '+v1+'. Both options can load the model list.',
-      'API Base URL 保持为 '+v1+'。两个选项都能加载模型列表。',
-      'API Base URL に '+v1+' を指定します。どちらもモデル一覧を取得できます。'),
+    tip: t('v1.2.0 has no built-in Kunavo preset. Add a custom provider and keep the API Base URL at '+v1+'. Both options can load the model list.',
+      'v1.2.0 未内置 Kunavo。添加自定义服务商后，API Base URL 填 '+v1+'。两个选项都能加载模型列表。',
+      'v1.2.0 に Kunavo のプリセットはありません。カスタムプロバイダーを追加し、API Base URL に '+v1+' を指定します。どちらもモデル一覧を取得できます。'),
     options: [
       ['OpenAI',v1,'/responses',t('This setting selects the Responses API. A working model list does not tell you which chat path is in use.',
         '此设置选择 Responses 接口。模型列表能加载，仍需核对聊天请求的路径。',

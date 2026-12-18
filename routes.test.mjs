@@ -47,7 +47,8 @@ for (const lang of ['en','zh','ja']) for (const start of [...Object.keys(fields)
       assert.equal(dom.replay.href,'https://github.com/cooldk/kunavo-examples/tree/main/gisto/')
     }
     if(k==='deepchat'){
-      assert.match(dom.scope.textContent,/v1\.1\.5/)
+      assert.match(dom.scope.textContent,/v1\.2\.0/)
+      assert.ok(dom.scope.textContent.includes("Kunavo"))
       assert.ok(dom.scope.textContent.includes('/responses'))
       assert.ok(dom.scope.textContent.includes('/chat/completions'))
       assert.ok(dom.how.textContent.includes('OpenAI Completions'))
