@@ -1,8 +1,8 @@
-# Two OpenCode selectors for the same Claude model
+# Choose an OpenCode route for one model
 
-We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0 and v2.6.1 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
+We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0, v2.6.1 and v2.6.3 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
 
-In a clean profile for either version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
+In a clean profile for each version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
 
 ## Add a second selector
 
@@ -24,7 +24,7 @@ Merge the following [JSON](opencode.json) into your existing OpenCode v2 setting
 }
 ```
 
-With a configured credential such as `KUNAVO_API_KEY`, check the list with `opencode models --standalone`. The v2.6.0 CLI rejects the older `--refresh` flag. A real prompt can incur charges. The local check below needs no account.
+With a configured credential such as `KUNAVO_API_KEY`, check the list with `opencode models --standalone`. All three tested versions reject the older `--refresh` flag. A real prompt can incur charges. The local check below needs no account.
 
 | OpenCode selector | Request path in the replay | Credential header | Model in the JSON body |
 | --- | --- | --- | --- |
@@ -34,14 +34,42 @@ With a configured credential such as `KUNAVO_API_KEY`, check the list with `open
 
 OpenCode's built-in provider already supplies the versioned base URL. For this adapter, a custom `settings.baseURL` needs to include `/v1`. The Anthropic SDK in the [Messages guide](https://kunavo.com/docs/messages?utm_source=github.com&utm_medium=referral&utm_campaign=opencode_messages_1217) adds the version itself. Copying that SDK's unversioned host into this adapter would omit `/v1`.
 
-## Replay on macOS
+## Try Responses for one GPT model
 
-Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. From [OpenCode v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) or [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. Pass the path to the extracted executable directly.
+For example, the built-in `kunavo/gpt-6-2-sol` sends Chat Completions. Merge this separate alias to send Responses with `kunavo/gpt-6-2-sol-responses`. The alias uses the same bearer credential and sends the original model ID to `/v1/responses`.
 
-```sh
-python3 replay.py /path/to/extracted/opencode
+```json
+{
+  "providers": {
+    "kunavo": {
+      "models": {
+        "gpt-6-2-sol-responses": {
+          "modelID": "gpt-6-2-sol",
+          "name": "gpt-6-2-sol (Responses)",
+          "package": "@opencode/ai/providers/openai-compatible/responses"
+        }
+      }
+    }
+  }
+}
 ```
 
-The script checks the executable's SHA-256 before launch. It copies the binary into a temporary directory, sets fresh home and data paths, disables remote model fetching and restricts the child process to loopback. The temporary configuration adds one setting to the example above, a local replacement for the API host ending in `/v1`.
+The [full comparison](../docs/opencode/) covers the four IDs whose catalog entries listed this adapter on December 18, 2026. They are `gpt-6-1-sol`, `gpt-6-1-terra`, `gpt-6-2-astra` and `gpt-6-2-sol`.
 
-Each successful line prints the selector, path, authentication scheme, model and `7+3`. Those seven input and three output tokens come from the fixture. The server sends Chat Completions usage after the final choice and Messages usage across two events. The check requires exactly one model request per selector, the expected reply and both counts. Real credentials, tool execution, billing and service availability are outside this check.
+## Replay on macOS
+
+Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. From [OpenCode v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) or [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. From this directory, pass the path to the extracted executable.
+
+```sh
+# Check the three selectors in the first table.
+python3 replay.py /path/to/extracted/opencode
+
+# Check the complete comparison from this repository.
+python3 replay.py --all /path/to/extracted/opencode
+```
+
+The script checks the executable's SHA-256 before launch. It copies the binary into a temporary directory, sets fresh home and data paths, disables remote model fetching and restricts the child process to loopback. Both modes replace the API host with a local address ending in `/v1`.
+
+The default command uses [opencode.json](opencode.json). The `--all` option reads the JSON array in [the comparison table](../docs/opencode/traces.mjs) without running JavaScript. Keep both directories in their repository layout. The script checks 23 built-in selectors, adds 13 Messages and four Responses aliases together and checks those 17 aliases. For example, the table calls the Sonnet alias `claude-sonnet-4-6-native`. Both that name and the shorter `sonnet-messages` above send `claude-sonnet-4-6`. Expect 3 or 40 output lines on success.
+
+Each successful line prints the selector, path, authentication scheme, model and `7+3`. Those seven input and three output tokens come from the fixture. The server sends Chat Completions usage after the final choice, Messages usage across two events and Responses usage in `response.completed`. The check requires exactly one model request per selector, the expected credential header, the expected reply and both counts. Real credentials, tool execution, billing and service availability are outside this check.

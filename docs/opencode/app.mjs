@@ -1,8 +1,8 @@
 import {models} from './traces.mjs';
 const $=id=>document.getElementById(id);
 const translations={
- zh:{title:'OpenCode 会调用哪个接口？',intro:'选一个模型，比较内置配置和本地别名发出的请求。这里展示离线实测记录，无需密钥，也不会调用模型。',pick:'选择模型',evidence:'36 条本机请求记录',default:'内置模型',selector:'OpenCode 中的名称',header:'认证请求头',alias:'本地别名',noAlias:'实测目录只为这个模型列出 Chat Completions。请保留内置选项。对整个服务商切换协议，可能会把 GPT 请求发到错误的接口。',config:'为这个模型添加别名',copy:'复制 JSON',how:'把这一项合并到配置里，保留已有的服务商和模型。',share:'当前对照链接',replay:'在 macOS 复测',method:'如何验证请求路径',limits:'2026 年 12 月 17 日，我们在 macOS arm64 上运行 OpenCode v2.6.0 和 v2.6.1，将基地址指向本机测试服务，每版捕获 23 条内置模型请求和 13 条别名请求。回复均为模拟数据，未验证实时权限或计费。',raw:'请求记录与测试说明',footer:'由 Kunavo 运营方维护，Codex 协助制作。与 OpenCode 项目无隶属关系。',body:'请求体中的模型 ID',copied:'已复制配置片段。',manual:'已选中配置，请手动复制。',guide:'接口文档'},
- ja:{title:'OpenCode はどの API を呼び出す？',intro:'組み込みモデルとローカルの別名で送信先を比較します。表示するのはローカルで記録したリクエストです。API キーや外部通信は不要です。',pick:'モデル',evidence:'ローカル検証 36 件',default:'組み込みモデル',selector:'OpenCode での指定',header:'認証ヘッダー',alias:'ローカルの別名',noAlias:'検証したカタログで、このモデルにあるのは Chat Completions のみです。組み込みの指定を使ってください。プロバイダー全体のアダプターを変えると GPT の送信先も変わることがあります。',config:'このモデルに別名を追加',copy:'JSON をコピー',how:'既存のプロバイダーとモデルの設定を残し、この項目を追加します。',share:'この結果へのリンク',replay:'macOS で再現',method:'検証方法',limits:'2026 年 12 月 17 日に macOS arm64 で OpenCode v2.6.0 と v2.6.1 を実行し、ベース URL をローカルサーバーに変更しました。各版で組み込み 23 件と別名 13 件を記録しました。応答はテスト用で、利用権限や料金は検証していません。',raw:'リクエスト記録とテスト内容',footer:'Kunavo 運営者が Codex を利用して作成しました。OpenCode の公式ツールではありません。',body:'リクエストのモデル ID',copied:'設定をコピーしました。',manual:'選択した設定を手動でコピーしてください。',guide:'のガイド'},
+ zh:{pricing:'模型价格与上下文上限',title:'OpenCode 会调用哪个接口？',intro:'选一个模型，比较内置配置和本地别名发出的请求。这里展示离线实测记录，无需密钥，也不会调用模型。',pick:'选择模型',evidence:'40 条本机请求记录',default:'内置模型',selector:'OpenCode 中的名称',header:'认证请求头',alias:'本地别名',noAlias:'这个模型测试了内置的 Chat Completions 路径。如果要更改其他模型的路径，单独给它们添加别名即可。',config:'为这个模型添加别名',copy:'复制 JSON',how:'把这一项合并到配置里，保留已有的服务商和模型。',share:'当前对照链接',replay:'在 macOS 复测',method:'如何验证请求路径',limits:'2026 年 12 月 18 日，我们在 macOS arm64 上测试了 OpenCode v2.6.0、v2.6.1 和 v2.6.3。每个版本都向本机测试服务发送了 23 条 Chat Completions、13 条 Messages 和 4 条 Responses 请求。回复均为模拟数据，未验证实时权限或计费。',raw:'请求记录与测试说明',footer:'由 Kunavo 运营方维护，Codex 协助制作。与 OpenCode 项目无隶属关系。',body:'请求体中的模型 ID',copied:'已复制配置片段。',manual:'已选中配置，请手动复制。',guide:'接口文档'},
+ ja:{pricing:'モデルの料金と上限',title:'OpenCode はどの API を呼び出す？',intro:'組み込みモデルとローカルの別名で送信先を比較します。表示するのはローカルで記録したリクエストです。API キーや外部通信は不要です。',pick:'モデル',evidence:'ローカル検証 40 件',default:'組み込みモデル',selector:'OpenCode での指定',header:'認証ヘッダー',alias:'ローカルの別名',noAlias:'このモデルでは組み込みの Chat Completions を検証しました。他のモデルの送信先を変更する場合は、そのモデルに別名を追加してください。',config:'このモデルに別名を追加',copy:'JSON をコピー',how:'既存のプロバイダーとモデルの設定を残し、この項目を追加します。',share:'この結果へのリンク',replay:'macOS で再現',method:'検証方法',limits:'2026 年 12 月 18 日に macOS arm64 で OpenCode v2.6.0、v2.6.1、v2.6.3 をテストしました。各バージョンからローカルサーバーに Chat Completions 23 件、Messages 13 件、Responses 4 件のリクエストを送りました。応答はテスト用で、利用権限や料金は検証していません。',raw:'リクエスト記録とテスト内容',footer:'Kunavo 運営者が Codex を利用して作成しました。OpenCode の公式ツールではありません。',body:'リクエストのモデル ID',copied:'設定をコピーしました。',manual:'選択した設定を手動でコピーしてください。',guide:'のガイド'},
  en:{body:'Request model ID',copied:'Configuration copied.',manual:'Text selected. Copy it manually.',guide:' guide'}
 };
 const params=new URLSearchParams(location.search);
@@ -34,10 +34,18 @@ function show(){
   $(mode+'Path').textContent=record?.[1]||'';
   $(mode+'Auth').textContent=record?.[2]||'';
  }
- $('json').textContent=m.alias ? JSON.stringify({providers:{kunavo:{models:{[m.alias[0]]:{modelID:m.id,name:m.id+' (Messages)',package:'@opencode/ai/providers/anthropic-compatible'}}}}},null,2):'';
- const base='https://kunavo.com/'+(lang==='en'?'':lang+'/')+'docs/';
- $('guide').href=base+(m.alias?'messages':'chat')+'?utm_source=github_pages&utm_medium=referral&utm_campaign=opencode_paths_1845&utm_content='+lang;
- $('guide').textContent=(m.alias?'Messages':'Chat Completions')+(lang==='zh'?' ':'')+t.guide;
+ const messages=m.alias?.[1]==='/v1/messages';
+ const protocol=messages?'Messages':'Responses';
+ const adapter=messages?'@opencode/ai/providers/anthropic-compatible':'@opencode/ai/providers/openai-compatible/responses';
+ const config={modelID:m.id,name:m.id+' ('+protocol+')',package:adapter};
+ $('json').textContent=m.alias ? JSON.stringify({providers:{kunavo:{models:{[m.alias[0]]:config}}}},null,2):'';
+ const site='https://kunavo.com/'+(lang==='en'?'':lang+'/');
+ $('pricing').href=site+'models/'+encodeURIComponent(m.id)+'?'+new URLSearchParams({
+  utm_source:'github_pages',utm_medium:'referral',utm_campaign:'opencode_model_0925',utm_content:lang+'_'+m.id
+ });
+ const base=site+'docs/';
+ $('guide').href=base+(messages?'messages':'chat')+'?utm_source=github_pages&utm_medium=referral&utm_campaign=opencode_paths_1845&utm_content='+lang;
+ $('guide').textContent=(messages?'Messages':'Chat Completions')+(lang==='zh'?' ':'')+t.guide;
  $('view').hidden=false;
 }
 $('models').addEventListener('change',()=>{history.pushState(null,'',permalink($('models').value));show()});
