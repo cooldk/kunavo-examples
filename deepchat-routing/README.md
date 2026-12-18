@@ -1,5 +1,7 @@
 # Why does DeepChat show /responses for a Chat Completions URL?
 
+[简体中文](README.zh-CN.md)
+
 We operate Kunavo and used AI to build and test this example. In DeepChat’s custom provider form, **API Type** controls the suffix shown in the URL preview. For a Chat Completions endpoint, choose **OpenAI Completions**. Leave the base URL at the version prefix.
 
 | API Type | Base URL | Preview in the form |
@@ -87,9 +89,13 @@ In a separate 47-entry fixture, each custom provider returned all 47 IDs, includ
 
 The [Kunavo preset](https://github.com/ThinkInAIXYZ/deepchat/pull/2703) merged into `dev` on 17 December 2026. The v1.1.5, v1.2.0-beta.8 and v1.2.0 tags all point to earlier commits. Check your installed build before looking for the preset. The custom setup above still works independently.
 
-**Two entries named Kunavo can represent two connections.** In v1.1.5 the [form generates a custom ID](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue#L225). At startup, the [new settings code](https://github.com/ThinkInAIXYZ/deepchat/blob/16bfc2f65ab4c78ce0a3b4b671d70ac4a0849cf1/src/main/provider/settings.ts#L439-L442) compares IDs. Changing a display name doesn't change the ID.
+### Which Kunavo entry should I use?
 
-In a local simulation, both startup and settings repair preserved the enabled custom connection. The new built-in entry started disabled with an empty key. A second load added no further entries. The same three synthetic models produced different lists.
+The [custom form](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.0/src/renderer/settings/components/AddProviderFlow.vue#L223) generates a new ID. DeepChat [matches IDs at startup](https://github.com/ThinkInAIXYZ/deepchat/blob/e02e320c5360579c8dadeae37660761319a7eccf/src/main/provider/settings.ts#L438-L446). In an offline upgrade test from v1.2.0 to that development snapshot, **Browse all providers** showed two entries named Kunavo. The custom entry kept its test key, models and on/off state. The new preset started disabled with an empty key. Restarting did not add another entry.
+
+Keep the working entry marked **Configured**. Give it a distinct name with [**… → Rename**](https://github.com/ThinkInAIXYZ/deepchat/blob/e02e320c5360579c8dadeae37660761319a7eccf/src/renderer/settings/components/ModelProviderSettings.vue#L133-L148). If you picked **Save without testing**, it may still say **Off**. Choose **… → Enable** when ready. The test used a temporary SQLite database and mocked services. We did not test a desktop installer or your operating system’s key store.
+
+In a separate simulation we gave both connections the same three synthetic models.
 
 | Entry with the same displayed name | Returned IDs |
 | --- | --- |
@@ -98,4 +104,4 @@ In a local simulation, both startup and settings repair preserved the enabled cu
 
 The [catalog filter](https://github.com/ThinkInAIXYZ/deepchat/blob/16bfc2f65ab4c78ce0a3b4b671d70ac4a0849cf1/src/main/provider/providers/aiSdkProvider.ts#L421-L432) checks the provider ID. A hand-edited entry already using the internal ID is a different case. Our simulation preserved it as one entry.
 
-Give the custom connection a distinct name such as `Kunavo (custom)`. Keep the working connection while you check any new preset. If you switch, configure its credentials separately and verify the selected model before changing the default. The simulation used mocked storage and a synthetic catalog. It did not migrate a real profile.
+If you switch, configure its credentials separately and verify the selected model before changing the default. The simulation used mocked storage and a synthetic catalog. It did not migrate a real profile.
