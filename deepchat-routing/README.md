@@ -34,6 +34,45 @@ A successful `GET /v1/models` only checks discovery. The fixture deliberately re
 
 Create a separate custom provider with the base URL from the table, your own key and a chat model available to your account. A custom name such as “Kunavo” still gets a [generated provider ID](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.1.5/src/renderer/settings/components/AddProviderFlow.vue#L225). Review the model list before enabling entries. A gateway can also return image, video or music models. See the [Chat Completions guide](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_routes_1217&utm_content=custom) for the live request format. Live requests can send data off your machine and incur charges.
 
+### Keep media IDs out of DeepChat with GoModel
+
+1. On the gateway, follow the [two-model GoModel example](../gomodel/README.md#configure-the-gateway). Keep `models_mode: allowlist` and list bare chat IDs under `models`. Restart GoModel. Keep the Kunavo key on the server.
+2. In DeepChat, leave your working provider in place. Add a custom provider named `GoModel (chat)`. Choose **OpenAI Completions**, set **API Base URL** to `http://127.0.0.1:8080/v1` for a local default gateway (HTTPS for a remote one), and enter a **GoModel client key**. We use manual setup because confirming an empty-key import can trigger model discovery before you enter a key.
+3. Choose **Connect and load models** → **View models**. Enable `kunavo/claude-haiku-4-5` and check it in a new chat before switching defaults. GoModel forwards `claude-haiku-4-5`. The client key needs access to `GET /v1/models` and `POST /v1/chat/completions`. Choosing **OpenAI** sends `POST /v1/responses` instead.
+
+If other clients need the full catalog, leave the gateway unfiltered and [restrict just the DeepChat key](https://github.com/ENTERPILOT/GoModel/blob/v0.2.14/docs/advanced/admin-endpoints.mdx#L81-L86). Use qualified IDs in `allowed_models`, such as `kunavo/claude-haiku-4-5` and `kunavo/claude-sonnet-4-6`.
+
+With DeepChat v1.1.5 and GoModel v0.2.14, either two-model setup returned 2 IDs. Allowlisting every chat ID returned 23. Without either filter, DeepChat saw all 47, including 24 non-chat IDs. These counts describe a loopback fixture with synthetic keys and streamed replies. Title generation produced a separate request.
+
+### Preview the model list for one key
+
+Run these commands from this directory with Node 22 or 24. The first command reads a public price export. The [preview script](chat-list.mjs) reads JSON on stdin and only prints model IDs. It does not call an admin API, write a key or change permissions.
+
+```sh
+curl -fsSL https://kunavo.com/pricing.json |
+  node chat-list.mjs kunavo claude-haiku-4-5 claude-sonnet-4-6
+```
+
+```json
+{
+  "allowed_models": [
+    "kunavo/claude-haiku-4-5",
+    "kunavo/claude-sonnet-4-6"
+  ]
+}
+```
+
+The first argument is the GoModel instance name. Replace it if you used a different name. To try the filter offline, pipe this small fixture to the same script.
+
+```sh
+printf '%s' '{"data":[{"id":"small","kunavo":{"endpoint":"chat"}},{"id":"video","kunavo":{"endpoint":"video"}}]}' |
+  node chat-list.mjs demo --all-chat
+```
+
+This prints only `demo/small`. The script accepts simple, unqualified IDs from a Kunavo price export or model list. It rejects wildcards, unknown selections and duplicate IDs. A public catalog cannot tell you which models your account can call.
+
+**Check the output before using it.** GoModel v0.2.14 treats `allowed_models: []` as lifting the model restriction on that key. If no chat ID matches, the script exits with an error and prints no JSON. Use a dedicated non-admin client key. Recheck `GET /v1/models` with that key before enabling a model in DeepChat. Other gateway policies still apply.
+
 ## What we verified
 
 We tested the form component from [v1.1.5](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.1.5), [v1.2.0-beta.8](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0-beta.8) and the [v1.2.0 source tag](https://github.com/ThinkInAIXYZ/deepchat/tree/v1.2.0). All three showed the two paths above. The tests used stubbed controls and settings stores.
