@@ -1,6 +1,6 @@
 # 模型列出来了，为什么在 OpenCode 发消息还会遇到 404？
 
-[English](README.md) · [打开请求路径对照表](https://cooldk.github.io/kunavo-examples/opencode/?lang=zh)
+[English](README.md) · [Português do Brasil](README.pt-BR.md) · [打开请求路径对照表](https://cooldk.github.io/kunavo-examples/opencode/?lang=zh)
 
 我们运营 Kunavo，用 Codex 编写并验证了这个独立示例。模型列表加载成功只能说明发现模型的步骤完成了。排查对话请求时，先看实际发出的路径，再看请求体里的模型 ID。
 
@@ -31,4 +31,4 @@
 
 [按说明运行本机回放](README.md#replay-on-macos)。默认校验三条请求，加 `--all` 后校验全部 40 条。脚本使用临时配置、占位密钥和模拟回复。输出里的 `7+3` 来自本地测试数据。
 
-我们分别在 macOS arm64 的 OpenCode 2.6.0、2.6.1、2.6.3 上验证了 23 个内置项和 17 个别名。换版本、供应商或插件后请重新核对。以上测试不能证明你的账号有权限，也不能验证线上计费。真实调用可能产生费用。
+我们分别在 macOS arm64 的 OpenCode 2.6.0、2.6.1、2.6.3 和 2.6.4 上验证了 23 个内置项和 17 个别名。换版本、供应商或插件后请重新核对。以上测试不能证明你的账号有权限，也不能验证线上计费。真实调用可能产生费用。

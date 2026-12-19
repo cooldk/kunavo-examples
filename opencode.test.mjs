@@ -58,11 +58,11 @@ test('the version panel pairs each package with its tested list command',()=>{
  assert.doesNotMatch(panel,/\b(?:href|src)=|<(?:button|form|input)\b/i);
 });
 
-test('the version panel follows changes and history in all three languages',async t=>{
+test('the version panel follows changes and history in all four languages',async t=>{
  const html=readFileSync(new URL('./docs/opencode/index.html',import.meta.url),'utf8');
  const onlyV2=new Set(['claude-fable-5-2','claude-haiku-5-5','claude-sonnet-5-5',
                       'gpt-6-1-sol','gpt-6-1-terra','gpt-6-2-astra','gpt-6-2-sol']);
- const words={en:['Listed','Not listed'],zh:['已列出','未列出'],ja:['掲載あり','掲載なし']};
+ const words={en:['Listed','Not listed'],zh:['已列出','未列出'],ja:['掲載あり','掲載なし'],'pt-BR':['Na lista','Fora da lista']};
  // The page runs against a minimal DOM. No browser, CLI, server or API key is required.
  const globals=['document','location','history','window','Option','fetch'];
  const saved=new Map(globals.map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
@@ -107,7 +107,15 @@ test('the version panel follows changes and history in all three languages',asyn
    if(elements.resultV2.textContent===yes)counts[1]++;
    assert.equal(elements.example.hidden,!m.alias);
    assert.equal(new URL(elements.pricing.href).searchParams.get('utm_content'),lang+'_'+m.id);
-   assert.equal(new URL(elements.guide.href).searchParams.get('utm_campaign'),'opencode_paths_1845');
+   const guide=new URL(elements.guide.href);
+   const price=new URL(elements.pricing.href);
+   const prefix=lang==='en'?'':'/'+lang;
+   const messages=m.alias?.[1]==='/v1/messages';
+   assert.equal(guide.pathname,prefix+'/docs/'+(messages?'messages':'chat'));
+   assert.equal(price.pathname,prefix+'/models/'+m.id);
+   assert.equal(guide.searchParams.get('utm_campaign'),lang==='pt-BR'?'opencode_br_1416':'opencode_paths_1845');
+   assert.equal(price.searchParams.get('utm_campaign'),lang==='pt-BR'?'opencode_br_1416':'opencode_model_0925');
+   if(lang==='pt-BR')assert.equal(elements.guide.textContent,messages?'Guia de Messages':m.alias?'Rota padrão · Guia de Chat Completions':'Guia de Chat Completions');
   }
   assert.deepEqual(counts,[16,23]);
   location.search='?model=claude-haiku-5-5&lang='+lang;
