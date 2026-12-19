@@ -52,6 +52,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [Who adds /v1?](https://cooldk.github.io/kunavo-examples/endpoints/) compares six request paths in DeepChat, AIPlug and the llama.vscode #292 proposal. No API key required.
 - [GoModel setup guide](https://cooldk.github.io/kunavo-examples/gomodel/) builds an allowlist from 23 chat models and shows which model IDs the client should see. No credentials are needed to build the YAML.
 - [OpenCode session headers](opencode-session-headers/) captures parent and child IDs on 1.18.10, 1.19.6 and 2.6.3 with one synthetic delegation.
+- [OpenCode cache settings](opencode-cache-scope/) shows where to place explicit Claude cache markers when a custom provider also serves GPT.
 - [OpenCode model filters](opencode-model-filters/) compares two CLI versions across eight isolated profiles. See which settings also hide a second provider.
 - [OpenCode v2.6.0, v2.6.1 and v2.6.3](https://cooldk.github.io/kunavo-examples/opencode/) compares 40 requests for 23 models across Chat Completions, Messages and Responses. Copy a per-model alias or [replay three or all 40 requests](opencode-protocols/) on loopback.
 - [DeepChat custom provider](deepchat-routing/) ([简体中文](deepchat-routing/README.zh-CN.md)) replays a conversation on loopback. Check the difference between a custom entry and the built-in preset after an upgrade.
