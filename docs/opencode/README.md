@@ -6,7 +6,7 @@ Kunavo's operator prepared the comparison with Codex. It is independent of OpenC
 
 ## Evidence
 
-On December 18, 2026, we tested the official macOS arm64 executables for OpenCode [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) and [v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3). We used a fresh profile, the bundled catalog and a placeholder credential for each run. The only host was a loopback server with a base URL ending in `/v1`.
+On December 18, 2026, we tested the official macOS arm64 executables for OpenCode [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) and [v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3). On December 19 we repeated all 40 checks with `@opencode/cli-darwin-arm64@2.6.4`. [Abrir a comparação em português](https://cooldk.github.io/kunavo-examples/opencode/?lang=pt-BR). We used a fresh profile, the bundled catalog and a placeholder credential for each run. The only host was a loopback server with a base URL ending in `/v1`.
 
 Each version sent Chat Completions for all 23 built-in selectors. We then added 17 aliases together. The 13 Claude aliases used Messages and the four GPT aliases used Responses. Every request kept the original model ID. Selectors, paths and credential header types matched across all three versions, so the table lists each route once.
 

@@ -1,4 +1,4 @@
-"""Replay three or all 40 requests from the verified OpenCode v2.6.0, v2.6.1 or v2.6.3 macOS arm64 executable."""
+"""Replay three or all 40 requests from the verified OpenCode v2.6.0, v2.6.1, v2.6.3 or v2.6.4 macOS arm64 executable."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VERSIONS = {
+    "e0b1bf9d9ff274667f11b3041672dd6ecde25e3ddd6dab2b178c3e7cdfb88593": "opencode v2.6.4",
     "d516ae82077d172528c8fd9e5cdc916c56f94122f45d1b46dce0fa20f3522c66": "opencode v2.6.0",
     "2acaa978bed7935411026d2bc7ccb99ba8cf3630f630bfffc6243ecced20b8d7": "opencode v2.6.1",
     "99a61f3dac81fe531319c2f9212927d53d52d69cf7d70993a1aed650a9587bae": "opencode v2.6.3",
@@ -113,6 +114,8 @@ def checks(full):
         return
 
     traces = HERE.parent / "docs/opencode/traces.mjs"
+    if not traces.is_file():
+        raise SystemExit("For --all, keep docs/opencode/traces.mjs beside the opencode-protocols directory in the repository.")
     _, marker, array = traces.read_text(encoding="utf-8").partition("export const models =")
     if not marker:
         raise SystemExit("Expected the model array from docs/opencode/traces.mjs")
@@ -144,7 +147,7 @@ def check(binary, root, server, full=False):
     with cli.open("rb") as source:
         version = VERSIONS.get(hashlib.file_digest(source, "sha256").hexdigest())
     if version is None:
-        raise SystemExit("Use the extracted opencode-darwin-arm64.zip executable from v2.6.0, v2.6.1 or v2.6.3")
+        raise SystemExit("Use an approved OpenCode macOS arm64 binary from v2.6.0, v2.6.1, v2.6.3 or v2.6.4")
     cli.chmod(0o700)
     env = dict(HOME=str(root / "home"), TMPDIR=str(root / "tmp"), PATH="/usr/bin:/bin",
                XDG_CONFIG_HOME=str(root / "config"), XDG_CACHE_HOME=str(root / "cache"),
