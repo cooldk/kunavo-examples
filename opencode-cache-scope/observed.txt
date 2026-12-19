@@ -1,0 +1,7 @@
+scope model messages tools total
+default claude-sonnet-4-6 0 0 0
+default gpt-5.5 0 0 0
+model claude-sonnet-4-6 3 1 4
+model gpt-5.5 0 0 0
+provider claude-sonnet-4-6 3 1 4
+provider gpt-5.5 3 1 4
