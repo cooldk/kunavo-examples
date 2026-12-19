@@ -1,6 +1,14 @@
-# DeepChat 自定义服务商排错与升级
+# DeepChat 升级后出现两个 Kunavo，怎么选？
 
-[English](README.md) · Kunavo 团队使用 AI 协助编写和测试。本文区分 [DeepChat v1.2.0 正式版](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) 和加入 [Kunavo 预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703) 的开发版。
+[English](README.md) · 我们是 Kunavo 运营团队，使用 AI 协助编写和测试。
+
+| 你看到的情况 | 建议操作 |
+| --- | --- |
+| [正式版 v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | 这个版本需要手动添加。要用 Chat Completions，选 **OpenAI Completions**。 |
+| [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
+| 升级后搜到两个同名条目 | 保留原来能用、标有「已配置」的条目。可以给它改名，无需再填一次密钥。 |
+
+预设[按聊天能力筛选模型](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431)。如果之前通过 GoModel 限制某把客户端密钥只能用两个模型，请保留网关上的白名单。切换到预设不会继承这项限制。连接真实服务前可以先核对[聊天请求与流式响应格式](https://kunavo.com/zh/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=zh)。
 
 ## 为什么地址预览里出现了 /responses？
 
@@ -25,7 +33,7 @@ v1.2.0 需要手工添加 Kunavo。打开「服务商中心」→「添加自定
 
 ## 升级后搜到两个 Kunavo，该选哪一个？
 
-在带预设的[开发版快照](https://github.com/ThinkInAIXYZ/deepchat/blob/e02e320c5360579c8dadeae37660761319a7eccf/src/main/provider/settings.ts#L438-L446)中，DeepChat 按 ID 区分服务商。手动添加的条目即使叫 Kunavo，依然有自己的 ID。我们把 v1.2.0 的手工配置迁到这个快照，查看了「浏览全部服务商」里的结果。
+在[预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/settings.ts#L438-L446)中，DeepChat 按 ID 区分服务商。手动添加的条目即使叫 Kunavo，依然有自己的 ID。我们把 v1.2.0 的手工配置迁到这个版本的源码测试环境，查看了「浏览全部服务商」里的结果。
 
 | 升级前做过什么 | 原来的自定义条目 | 新的内置预设 |
 | --- | --- | --- |
@@ -34,4 +42,4 @@ v1.2.0 需要手工添加 Kunavo。打开「服务商中心」→「添加自定
 
 保留原来能用的连接。在侧边栏选择它的「更多」→「重命名」，改成「Kunavo（手动）」。若侧边栏显示「停用」，确认配置无误后再点「更多」→「启用」。切换预设前先检查默认模型。手工项可能列出非聊天模型，预设会筛选聊天模型。
 
-离线复测使用临时 SQLite 数据库和模拟密钥。原来的模型和开关得到保留，重启没有再添加同名项。没有迁移用户配置或测试桌面安装包、系统密钥服务和真实推理。手动修改过内部 ID 的配置不在这次测试范围内。
+离线复测使用临时 SQLite 数据库和模拟密钥。原来的模型和开关得到保留，重启没有再添加同名项。另核对两个版本的 Linux arm64 安装包，正式版只有模型资料提及 Kunavo，预发布版已包含预设和模型筛选。未安装应用或迁移真实用户配置，也没有调用系统密钥服务或发起真实推理。手动修改过内部 ID 的配置不在这次测试范围内。
