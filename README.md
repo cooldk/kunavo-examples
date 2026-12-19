@@ -61,6 +61,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [Harness9 v2.1.1](harness9-model/) compares an empty SDK argument, an environment setting and an explicit model ID with four offline Go tests.
 - [Gisto v2.20.8](gisto/) shows where to find the Kunavo key link, how to restore a cleared model selection and why a model can be missing from the chat list.
 - [Model ID comparison](https://cooldk.github.io/kunavo-examples/routes/) shows which part of a model name belongs to the client and which part reaches the gateway. Compare rust-genai, AIPlug, Gortex, ChunkHound, Harness9, Gisto and DeepChat.
+- [Does aimux include the Kunavo preset?](aimux-provider-check/) checks the local Rust registry when two revisions share a version number. [简体中文](aimux-provider-check/README.zh-CN.md)
 - [Rust model routing](rust-genai-routing/) compares the genai 0.7.7 custom adapter with the merged Kunavo adapter. Inspect discovery and two chat requests on loopback.
 - [Sonnet 404 replay](sonnet-404/) captures the paths sent by the Anthropic and OpenAI Python SDKs. Compare a duplicate or missing `/v1`, an unlisted alias and a model on the wrong endpoint with two working controls.
 - [Qwen Code URL checks](qwen-code-paths/) run the 0.29.10 CLI against a local streaming server. Compare six cases, including a gateway prefix, a trailing slash and a duplicated route.
