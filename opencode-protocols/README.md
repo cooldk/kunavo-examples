@@ -6,6 +6,8 @@ We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0,
 
 In a clean profile for each version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
 
+[Check whether a PNG or PDF was sent](attachments.md) when a reply ignores the attached file.
+
 ## Add a second selector
 
 Merge the following [JSON](opencode.json) into your existing OpenCode v2 settings. The original selector stays available. The alias is local to OpenCode. Its `modelID` is the value the provider receives.

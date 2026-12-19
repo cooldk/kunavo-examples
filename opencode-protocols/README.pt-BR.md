@@ -4,6 +4,8 @@ Somos a equipe da Kunavo. Com a ajuda do Codex, testamos o que o OpenCode envia 
 
 [Abrir o comparador em português](https://cooldk.github.io/kunavo-examples/opencode/?model=claude-sonnet-4-6&lang=pt-BR) · [English](README.md) · [中文](README.zh-CN.md)
 
+[Confira em inglês se o OpenCode enviou o anexo PNG ou PDF](attachments.md).
+
 ## Confira o caminho e o nome do modelo
 
 Execute `opencode --version` e, no OpenCode 2.6.4, use `opencode models --standalone`. Confira qual nome você selecionou. No nosso teste, os dois nomes abaixo enviaram o mesmo ID no corpo da requisição.
