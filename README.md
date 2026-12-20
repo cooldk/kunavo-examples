@@ -46,6 +46,8 @@ Use [live pricing](https://kunavo.com/pricing) or the [machine-readable price ca
 
 ## Start without making a live API call
 
+- [Fabric 1.4.620 model discovery](fabric-discovery/) ([简体中文](fabric-discovery/README.zh-CN.md)) checks why only two of six sample models appear, then captures a separate chat request on loopback.
+
 These examples can be inspected and tested with synthetic data, without an account or API key:
 
 - [Django transaction callbacks](django-on-commit/) follows a single callback through a test helper and a real commit. See two HTTP attempts with retries disabled, then run the one-request control.
