@@ -1,4 +1,4 @@
-"""Replay three or all 40 requests from the verified OpenCode v2.6.0, v2.6.1, v2.6.3 or v2.6.4 macOS arm64 executable."""
+"""Replay three or all 40 requests from the verified OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4 or v2.6.6 macOS arm64 executable."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VERSIONS = {
+    "6cf372013e95085a93ebfad70addd126c32fa7c4792d3c933021fb38f158756f": "opencode v2.6.6",
     "e0b1bf9d9ff274667f11b3041672dd6ecde25e3ddd6dab2b178c3e7cdfb88593": "opencode v2.6.4",
     "d516ae82077d172528c8fd9e5cdc916c56f94122f45d1b46dce0fa20f3522c66": "opencode v2.6.0",
     "2acaa978bed7935411026d2bc7ccb99ba8cf3630f630bfffc6243ecced20b8d7": "opencode v2.6.1",
@@ -147,7 +148,7 @@ def check(binary, root, server, full=False):
     with cli.open("rb") as source:
         version = VERSIONS.get(hashlib.file_digest(source, "sha256").hexdigest())
     if version is None:
-        raise SystemExit("Use an approved OpenCode macOS arm64 binary from v2.6.0, v2.6.1, v2.6.3 or v2.6.4")
+        raise SystemExit("Use an approved OpenCode macOS arm64 binary from v2.6.0, v2.6.1, v2.6.3, v2.6.4 or v2.6.6")
     cli.chmod(0o700)
     env = dict(HOME=str(root / "home"), TMPDIR=str(root / "tmp"), PATH="/usr/bin:/bin",
                XDG_CONFIG_HOME=str(root / "config"), XDG_CACHE_HOME=str(root / "cache"),

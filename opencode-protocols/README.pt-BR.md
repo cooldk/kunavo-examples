@@ -29,4 +29,4 @@ O arquivo de exemplo usa o alias curto `sonnet-messages`. Se você copiar o JSON
 python3 replay.py --all /caminho/para/opencode
 ```
 
-Nas versões 2.6.0, 2.6.1, 2.6.3 e 2.6.4, verificamos 23 modelos integrados e 17 aliases por versão. Os valores de uso `7+3` são simulados. Uma chamada real pode gerar cobrança. Consulte o [formato de Messages](https://kunavo.com/pt-BR/docs/messages?utm_source=github.com&utm_medium=referral&utm_campaign=opencode_br_1416&utm_content=readme) antes de trocar a URL local.
+Nas versões 2.6.0, 2.6.1, 2.6.3, 2.6.4 e 2.6.6, verificamos 23 modelos integrados e 17 aliases por versão. Os valores de uso `7+3` são simulados. Uma chamada real pode gerar cobrança. Consulte o [formato de Messages](https://kunavo.com/pt-BR/docs/messages?utm_source=github.com&utm_medium=referral&utm_campaign=opencode_br_1416&utm_content=readme) antes de trocar a URL local.

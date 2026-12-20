@@ -2,7 +2,7 @@
 
 [中文排查指南](README.zh-CN.md) · [Português do Brasil](README.pt-BR.md)
 
-We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0, v2.6.1, v2.6.3 and v2.6.4 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
+We operate Kunavo. Codex prepared and tested this example using OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4 and v2.6.6 on Apple silicon. The test uses a loopback HTTP server, a placeholder credential and synthetic replies.
 
 In a clean profile for each version, selecting `kunavo/claude-sonnet-4-6` uses Chat Completions. The [OpenCode catalog](https://models.opencode.ai/experimental/v2.0/providers/kunavo.json) also lists Messages. To try both, give just that model a second selector. A provider-wide package change can also reroute your GPT models.
 
@@ -62,7 +62,7 @@ The [full comparison](../docs/opencode/) covers the four IDs whose catalog entri
 
 ## Replay on macOS
 
-Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. For [v2.6.4](https://github.com/anomalyco/opencode/releases/tag/v2.6.4), use `package/bin/opencode` from the official `@opencode/cli-darwin-arm64@2.6.4` npm tarball. For [OpenCode v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) or [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. From this directory, pass the path to the extracted executable.
+Use Python 3.11 or newer and macOS with `/usr/bin/sandbox-exec`. For [v2.6.6](https://github.com/anomalyco/opencode/releases/tag/v2.6.6) and [v2.6.4](https://github.com/anomalyco/opencode/releases/tag/v2.6.4), use `package/bin/opencode` from the matching `@opencode/cli-darwin-arm64` npm tarball. For [OpenCode v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) or [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), extract `opencode-darwin-arm64.zip`. From this directory, pass the path to the extracted executable.
 
 ```sh
 # Check the three selectors in the first table.

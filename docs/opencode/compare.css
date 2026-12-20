@@ -38,3 +38,10 @@ footer{font-size:13px;padding:18px 0 32px;border-top:1px solid var(--line)}
  .eyebrow{flex-wrap:wrap;gap:5px}
  .eyebrow span+span{border:0;padding:0}
 }
+#fileModel{overflow-wrap:anywhere;font-weight:650;color:#182f56}
+#files dl{margin:12px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#files dl div{display:flex;justify-content:space-between;gap:3px 16px;flex-wrap:wrap;padding:11px 14px;background:white}
+#files dl div+div{border-top:1px solid var(--line)}
+#files dd{margin:0;font-weight:650}
+#files .sent{color:var(--green)}
+#files .omitted{color:#924600}

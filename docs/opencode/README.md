@@ -6,11 +6,15 @@ Kunavo's operator prepared the comparison with Codex. It is independent of OpenC
 
 ## Evidence
 
-On December 18, 2026, we tested the official macOS arm64 executables for OpenCode [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) and [v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3). On December 19 we repeated all 40 checks with `@opencode/cli-darwin-arm64@2.6.4`. [Abrir a comparação em português](https://cooldk.github.io/kunavo-examples/opencode/?lang=pt-BR). We used a fresh profile, the bundled catalog and a placeholder credential for each run. The only host was a loopback server with a base URL ending in `/v1`.
+On December 18, 2026, we tested the official macOS arm64 executables for OpenCode [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) and [v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3). On December 19 we repeated all 40 checks with `@opencode/cli-darwin-arm64@2.6.4`. On December 21 all 40 checks also passed for `@opencode/cli-darwin-arm64@2.6.6`. [Abrir a comparação em português](https://cooldk.github.io/kunavo-examples/opencode/?lang=pt-BR). We used a fresh profile, the bundled catalog and a placeholder credential for each run. The only host was a loopback server with a base URL ending in `/v1`.
 
 Each version sent Chat Completions for all 23 built-in selectors. We then added 17 aliases together. The 13 Claude aliases used Messages and the four GPT aliases used Responses. Every request kept the original model ID. Selectors, paths and credential header types matched across all three versions, so the table lists each route once.
 
 [The table](traces.mjs) records public model names and IDs, selectors, paths and credential header names. To check every record, run the [macOS replay](../../opencode-protocols/) with `--all`. Its default three-request check uses the shorter name `sonnet-messages` for the same upstream Sonnet 4.6 ID. Synthetic replies let us check streaming and usage parsing. Live model access, pricing and behavior are outside the test.
+
+## Check a missing file
+
+[Compare an attachment on GPT-6 Sol](https://cooldk.github.io/kunavo-examples/opencode/?model=gpt-6-sol&lang=en#files). Switch models to see how two CLI builds handled a PNG and a PDF with their bundled catalogs and with the same public catalog. The [184 local requests](../../opencode-protocols/attachments.md) measured the built-in selectors only. These findings do not establish server support for a file format.
 
 ## Check a missing model
 
