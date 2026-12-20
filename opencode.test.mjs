@@ -125,3 +125,25 @@ test('the version panel follows changes and history in all four languages',async
   assert.equal(elements.resultV2.textContent,yes);
  }
 });
+
+test('the attachment panel agrees with both full captures, without inferring new models',async()=>{
+ const {fileTrace}=await import('./docs/opencode/files.mjs');
+ assert.deepEqual(fileTrace('claude-future'),['unknown','unknown','unknown']);
+ const covered=new Set();
+ for(const [suffix,column] of [['',0],['-266',1]]){
+  const csv=readFileSync(new URL('./opencode-protocols/attachments'+suffix+'.csv',import.meta.url),'utf8');
+  const lines=csv.trim().split(/\r?\n/).slice(1);
+  assert.equal(lines.length,92);
+  for(const line of lines){
+   const [catalog,id,kind,sent,warning]=line.split(',');
+   assert.ok(['bundled','file'].includes(catalog));
+   assert.ok(['png','pdf'].includes(kind));
+   assert.ok(models.some(m=>m.id===id));
+   assert.ok(['01','10'].includes(sent+warning));
+   const observed=fileTrace(id)[catalog==='file'?2:column];
+   assert.equal(observed,sent==='1'?'sent':'omitted',line);
+   covered.add([column,catalog,id,kind].join(':'));
+  }
+ }
+ assert.equal(covered.size,184);
+});

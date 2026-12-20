@@ -71,8 +71,8 @@ def check(server, binary, catalog, ids, mode, kind):
         shutil.copyfile(binary, cli)
         with cli.open("rb") as src:
             digest = hashlib.file_digest(src, "sha256").hexdigest()
-        if VERSIONS.get(digest) != "opencode v2.6.4":
-            raise SystemExit("Expected the verified macOS arm64 OpenCode v2.6.4 binary.")
+        if VERSIONS.get(digest) not in ("opencode v2.6.4", "opencode v2.6.6"):
+            raise SystemExit("Expected the verified macOS arm64 OpenCode v2.6.4 or v2.6.6 binary.")
         cli.chmod(0o700)
         for folder in ("work", "home", "tmp", "config/opencode", "cache", "data", "state"):
             (root / folder).mkdir(parents=True)
