@@ -5,10 +5,16 @@
 | 你看到的情况 | 建议操作 |
 | --- | --- |
 | [正式版 v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | 这个版本需要手动添加。要用 Chat Completions，选 **OpenAI Completions**。 |
-| [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) 和 [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
+| [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1)、[v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2)、[v1.2.1-beta.3](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.3) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
 | 升级后搜到两个同名条目 | 保留原来能用、标有「已配置」的条目。可以给它改名，无需再填一次密钥。 |
 
 预设[按聊天能力筛选模型](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431)。如果之前通过 GoModel 限制某把客户端密钥只能用两个模型，请保留网关上的白名单。切换到预设不会继承这项限制。连接真实服务前可以先核对[聊天请求与流式响应格式](https://kunavo.com/zh/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=zh)。
+
+## beta.3 的地址还要写 /v1 吗？
+
+**通过自定义地址访问 Kunavo 时，请保留 `/v1`。** [beta.3 的地址修复](https://github.com/ThinkInAIXYZ/deepchat/blob/7cbaeea8402a1bdc641574bb8f7a34469e6ca1c0/src/main/agent/dim/modelCatalog.ts#L533-L553)只适用于 **New API** 类型。用模拟代理分别测试 Kunavo 预设和手工添加的 **OpenAI Completions** 连接，地址填到 `/prefix/` 时，两者都向 `/prefix/models` 取模型。填到 `/prefix/v1/` 时，两者都向 `/prefix/v1/models` 取模型。直接使用 Kunavo 预设的默认地址已经包含版本号。
+
+内置模型资料和代理返回的模型列表是两个来源。用缺少一个模型的旧缓存离线复测，beta.3 选中了更新的内置资料，原手工项也保留了模型选择。代理返回的记录仍需带聊天标记。
 
 ## 代理返回了模型，预设列表为什么是空的？
 
