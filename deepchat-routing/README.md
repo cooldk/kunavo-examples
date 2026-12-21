@@ -7,10 +7,16 @@ We operate Kunavo and tested these configurations with AI assistance.
 | Your installation | What to do |
 | --- | --- |
 | [v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | Choose **Add Custom Provider** and **OpenAI Completions** for a Chat Completions endpoint. The preset is absent in this release. |
-| [v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) and [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) · prerelease | Open **Browse all providers** and search for **Kunavo**. The built-in entry starts disabled with no key. Configure it only if you want a new connection. |
+| [v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1), [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) and [v1.2.1-beta.3](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.3) · prerelease | Open **Browse all providers** and search for **Kunavo**. The built-in entry starts disabled with no key. Configure it only if you want a new connection. |
 | Two entries after an upgrade | Keep the working one marked **Configured**. [Check how the two entries differ](#which-kunavo-entry-should-i-use) before changing anything. |
 
-The beta’s [built-in filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431) lists only models marked as chat. If you use GoModel to restrict a client to two specific models, keep that allowlist. The preset filters by capability and cannot enforce a per-client policy. See the [request format and streaming example](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=en) before sending live traffic. Requests can incur charges.
+The [built-in filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431) lists only models marked as chat. If you use GoModel to restrict a client to two specific models, keep that allowlist. The preset filters by capability and cannot enforce a per-client policy. See the [request format and streaming example](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=en) before sending live traffic. Requests can incur charges.
+
+## Does beta.3 add /v1 for me?
+
+**Keep `/v1` in a custom Kunavo base URL.** The [beta.3 path fix](https://github.com/ThinkInAIXYZ/deepchat/blob/7cbaeea8402a1bdc641574bb8f7a34469e6ca1c0/src/main/agent/dim/modelCatalog.ts#L533-L553) applies to the **New API** type. We gave the Kunavo preset and a manual **OpenAI Completions** provider a simulated proxy ending in `/prefix/`. Both requested `/prefix/models`. With `/prefix/v1/` both requested `/prefix/v1/models`. The default Kunavo preset already includes the version.
+
+The bundled model database and a proxy's model list are separate. In an offline upgrade with an older cache missing a model, beta.3 chose the newer bundled database. The manual connection retained its selected model. A proxy still needs to pass the chat marker described below.
 
 ## Why can a proxy return models but the preset lists none?
 
