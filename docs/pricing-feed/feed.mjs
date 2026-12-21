@@ -46,13 +46,51 @@ export function readCatalog(doc) {
   }
   return doc.models;
 }
+// Only emit a shell command and a direct path for a simple catalog slug.
+// Unknown future formats can still be inspected in the raw JSON panel.
+export function lookup(id) {
+  if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9.-]{0,127}$/.test(id)) return null;
+  const url = new URL('/models/' + id, 'https://kunavo.com');
+  url.search = new URLSearchParams({
+    utm_source: 'github_pages', utm_medium: 'referral', utm_campaign: 'feed_lookup_2310', utm_content: id
+  });
+  return {
+    href: url.href,
+    command: `curl -fsS https://kunavo.com/pricing.json | jq -e --arg id '${id}' '.models[] | select(.id == $id)'`
+  };
+}
+
 function init() {
   const byId = id => document.getElementById(id);
   const status = byId('status'), load = byId('load'), results = byId('results');
   const unit = byId('unit'), model = byId('model');
   let rows = [];
+  const copy = byId('copy-command'), state = byId('copy-state'), query = byId('query');
+  const link = byId('model-link'), panel = byId('lookup');
+  copy.addEventListener('click', async () => {
+    const text = query.textContent;
+    if (panel.hidden || !text || results.hidden) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (query.textContent === text) state.textContent = 'Copied. ';
+    } catch {
+      if (query.textContent !== text) return;
+      const range = document.createRange();
+      range.selectNodeContents(query);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      state.textContent = 'Selected. Use your keyboard to copy. ';
+    }
+  });
   function show() {
     const item = rows.find(r => r.id === model.value);
+    const view = lookup(item.id);
+    panel.hidden = !view;
+    query.textContent = view?.command || '';
+    state.textContent = '';
+    link.href = view?.href || 'https://kunavo.com/models';
+    link.textContent = view ? 'View ' + item.id + ' details on Kunavo →' : 'Model details';
     byId('record').textContent = JSON.stringify(item, null, 2);
     byId('prices').replaceChildren(...details(item).map((line, i) => {
       const element = document.createElement(i ? 'p' : 'strong');
@@ -62,7 +100,9 @@ function init() {
   }
   function filter() {
     const matching = rows.filter(r => !unit.value || r.pricing.unit === unit.value);
+    const previous = model.value;
     model.replaceChildren(...matching.map(r => new Option(r.id, r.id)));
+    if (matching.some(r => r.id === previous)) model.value = previous;
     show();
   }
   unit.addEventListener('change', filter);
@@ -79,7 +119,9 @@ function init() {
       if (!res.ok) throw new Error('Request failed');
       rows = readCatalog(await res.json());
       const units = [...unitNames.keys()].filter(u => rows.some(r => r.pricing.unit === u));
+      const previous = unit.value;
       unit.replaceChildren(new Option('All units', ''), ...units.map(u => new Option(u, u)));
+      if (units.includes(previous)) unit.value = previous;
       filter();
       status.textContent = rows.length + ' models · ' + units.length + ' billing units';
       results.hidden = false;
