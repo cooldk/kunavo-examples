@@ -1,0 +1,153 @@
+{
+  "version": "19.8.6",
+  "platform": "darwin-arm64",
+  "sha256": "de4fa2003e334dcf82eaef09349a62117fb0d822e4d280b785dfa7560f52e26f",
+  "api_cases": [
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "name",
+      "environment": "set",
+      "base_path": "/v1",
+      "credential": "env_value",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "name",
+      "environment": "unset",
+      "base_path": "/v1",
+      "credential": "name_literal",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "name",
+      "environment": "empty",
+      "base_path": "/v1",
+      "credential": "name_literal",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "expression",
+      "environment": "set",
+      "base_path": "/v1",
+      "credential": "expression_literal",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "expression",
+      "environment": "unset",
+      "base_path": "/v1",
+      "credential": "expression_literal",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "expression",
+      "environment": "empty",
+      "base_path": "/v1",
+      "credential": "expression_literal",
+      "post_path": "/v1/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    },
+    {
+      "source": "fixed",
+      "selector": "desk/claude-sonnet-4-6",
+      "api_key_form": "name",
+      "environment": "set",
+      "base_path": "/",
+      "credential": "env_value",
+      "post_path": "/chat/completions",
+      "model": "claude-sonnet-4-6",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 6,
+      "local_reply": true
+    }
+  ],
+  "catalog_cases": [
+    {
+      "source": "fixed",
+      "command": "models desk",
+      "listed": [
+        "claude-sonnet-4-6"
+      ],
+      "posts": 0
+    },
+    {
+      "source": "discovered",
+      "command": "models desk",
+      "listed": [
+        "claude-sonnet-4-6",
+        "fixture-picture-1",
+        "fixture-film-1"
+      ],
+      "posts": 0
+    },
+    {
+      "source": "discovered",
+      "selector": "desk/fixture-picture-1",
+      "api_key_form": "name",
+      "environment": "set",
+      "base_path": "/v1",
+      "credential": "env_value",
+      "post_path": "/v1/chat/completions",
+      "model": "fixture-picture-1",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 7,
+      "local_reply": true
+    },
+    {
+      "source": "discovered",
+      "selector": "desk/fixture-film-1",
+      "api_key_form": "name",
+      "environment": "set",
+      "base_path": "/v1",
+      "credential": "env_value",
+      "post_path": "/v1/chat/completions",
+      "model": "fixture-film-1",
+      "stream": true,
+      "marked_posts": 1,
+      "other_posts": 7,
+      "local_reply": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{"config": "provider", "setting": "name", "env": "set", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "provider", "setting": "template", "env": "set", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["value"], "success": true}
+{"config": "provider", "setting": "name", "env": "empty", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "provider", "setting": "template", "env": "empty", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["no-header"], "success": true}
+{"config": "provider", "setting": "name", "env": "unset", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "provider", "setting": "template", "env": "unset", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["no-header"], "success": true}
+{"config": "provider", "setting": "template", "env": "set", "path": "/chat/completions", "model": "claude-sonnet-4-6", "requests": ["value"], "success": true}
+{"config": "providers", "setting": "name", "env": "set", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "providers", "setting": "template", "env": "set", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["value"], "success": true}
+{"config": "providers", "setting": "name", "env": "empty", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "providers", "setting": "template", "env": "empty", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["no-header"], "success": true}
+{"config": "providers", "setting": "name", "env": "unset", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["literal-name"], "success": true}
+{"config": "providers", "setting": "template", "env": "unset", "path": "/v1/chat/completions", "model": "claude-sonnet-4-6", "requests": ["no-header"], "success": true}
+{"config": "providers", "setting": "template", "env": "set", "path": "/chat/completions", "model": "claude-sonnet-4-6", "requests": ["value"], "success": true}

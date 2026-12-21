@@ -56,6 +56,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [OpenCode session headers](opencode-session-headers/) captures parent and child IDs on 1.18.10, 1.19.6 and 2.6.3 with one synthetic delegation.
 - [OpenCode compaction after a model switch](opencode-compaction/) ([简体中文](opencode-compaction/README.zh-CN.md)) replays two turns locally. Check where a fixed reserve crosses a long-input price tier.
 - [OpenCode cache settings](opencode-cache-scope/) shows where to place explicit Claude cache markers when a custom provider also serves GPT.
+- [Move a custom provider between OpenCode and Oh My Pi](client-variables/) ([简体中文](client-variables/README.zh-CN.md)). Check variable syntax, the /v1 path and a mixed model list with two released clients and a local receiver.
 - [OpenCode model filters](opencode-model-filters/) compares two CLI versions across eight isolated profiles. See which settings also hide a second provider.
 - [OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4 and v2.6.6](https://cooldk.github.io/kunavo-examples/opencode/) compares 40 requests for 23 models across Chat Completions, Messages and Responses. Copy a per-model alias or [replay three or all 40 requests](opencode-protocols/) on loopback.
 - [DeepChat v1.2.0 and v1.2.1-beta.1](deepchat-routing/) ([简体中文](deepchat-routing/README.zh-CN.md)) replays a conversation on loopback. Check the difference between a custom entry and the built-in preset after an upgrade.
