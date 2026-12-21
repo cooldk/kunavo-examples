@@ -5,10 +5,26 @@
 | 你看到的情况 | 建议操作 |
 | --- | --- |
 | [正式版 v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | 这个版本需要手动添加。要用 Chat Completions，选 **OpenAI Completions**。 |
-| [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
+| [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) 和 [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
 | 升级后搜到两个同名条目 | 保留原来能用、标有「已配置」的条目。可以给它改名，无需再填一次密钥。 |
 
 预设[按聊天能力筛选模型](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431)。如果之前通过 GoModel 限制某把客户端密钥只能用两个模型，请保留网关上的白名单。切换到预设不会继承这项限制。连接真实服务前可以先核对[聊天请求与流式响应格式](https://kunavo.com/zh/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=zh)。
+
+## 代理返回了模型，预设列表为什么是空的？
+
+[beta.2 的筛选代码](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.2/src/main/provider/providers/aiSdkProvider.ts#L420-L431)要求 `kunavo.endpoint` 等于 `chat`。只保留 ID 的代理可能丢掉该字段。先在本地检查已保存的 `GET /v1/models` 响应正文，下面的命令只输出总数和带聊天标记的条数。
+
+```sh
+jq -e '
+  .data | if type == "array" then
+    {rows: length, marked_chat: ([.[] | select(.kunavo.endpoint? == "chat")] | length)}
+  else error("Expected a model list in .data") end
+' models.json
+```
+
+用同一份 47 条记录的目录回放，两版预设都显示 23 个聊天模型。去掉接口标记后，预设都显示 0 个，使用独立 ID 的自定义连接两次都显示 47 个。这里检查的是目录字段，模型访问权限还要单独确认。
+
+我们使用模拟配置，从 v1.2.0 分别直接升级到 beta.2 和经 beta.1 再升级到 beta.2。两条路径都保留了原手工项的启用状态、占位密钥和选中模型。再次启动模拟流程没有新增重复项。另静态核实了 Linux arm64 的 beta.2 安装包包含该预设。
 
 ## 为什么地址预览里出现了 /responses？
 
