@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-18T10:05:17+08:00",
+  "build": {
+    "commit": "9b256cb9454bbc035a950f9d36f2262aa9adf307",
+    "created_at": "2026-12-18T02:04:22Z",
+    "status": "built",
+    "updated_at": "2026-12-18T02:04:41Z"
+  },
+  "wanted": "9b256cb9454bbc035a950f9d36f2262aa9adf307",
+  "source": "https://cooldk.github.io/kunavo-examples/opencode/",
+  "assets": [
+    {
+      "path": "",
+      "code": 200,
+      "sha": "455d3294887c9ee9dafbeb68a527a4bbf714ad804c1273e14d79e498b6f3454a",
+      "expected": "455d3294887c9ee9dafbeb68a527a4bbf714ad804c1273e14d79e498b6f3454a",
+      "same": true
+    },
+    {
+      "path": "app.mjs",
+      "code": 200,
+      "sha": "938fdf455f996739beb7214178ed8df9d79c0e3aceb756e1e536b1328e21b965",
+      "expected": "938fdf455f996739beb7214178ed8df9d79c0e3aceb756e1e536b1328e21b965",
+      "same": true
+    },
+    {
+      "path": "traces.mjs",
+      "code": 200,
+      "sha": "edb76d32fe6420de222f9e29a4c5126e384f5592c8f78f1dfedc0a71232084f8",
+      "expected": "edb76d32fe6420de222f9e29a4c5126e384f5592c8f78f1dfedc0a71232084f8",
+      "same": true
+    }
+  ],
+  "verified": true
+}
