@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Wallet balance and API limits · Kunavo Examples</title>
+<meta name="description" content="Compare a job estimate with funds after holds and the remaining key, group and account limits. Explore four local examples without a key.">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/balance/">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<header><div class="wrap"><a href="../" class="brand"><img src="../mark.svg" alt="" width="29" height="29"> Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a href="?lang=en" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=id" lang="id">ID</a></nav></div></header>
+<main class="wrap">
+<div class="overline"><span></span><b data-t="topic">API BILLING</b><i></i>GET /v1/balance</div>
+<h1 data-t="title">Why can a $5 job fail with $14 left?</h1>
+<p class="lead" data-t="lead">Pending jobs hold funds. Your key, group or account may have its own monthly limit. Change the example to see which amount matters.</p>
+<noscript>JavaScript is needed for the sliders. In the first example the wallet has $14, pending jobs hold $4, and the key has only $3 remaining this month. A $5 estimate exceeds that last amount by $2.</noscript>
+<div id="demo" hidden>
+<div id="scenarios" role="group" aria-label="Choose an example">
+<button type="button" data-mode="key" data-t="keyCase">Key limit</button>
+<button type="button" data-mode="group" data-t="groupCase">Shared group</button>
+<button type="button" data-mode="holds" data-t="holdsCase">Pending jobs</button>
+<button type="button" data-mode="missing" data-t="missingCase">Missing field</button>
+</div>
+<div class="grid">
+<section class="inputs">
+<div class="row"><h2 data-t="job">Job estimate</h2><button id="reset" data-t="reset" type="button">Reset</button></div>
+<label for="amount" class="amount"><output id="cost" for="amount"></output><span>USD</span></label>
+<input type="range" id="amount" min="1" max="15" step="1" value="5" aria-label="Job estimate in USD">
+<div class="range"><span>$1</span><span>$15</span></div>
+<div class="row hold"><label for="held" data-t="held">Amount held</label><output for="held" id="hold"></output></div>
+<input type="range" id="held" min="0" max="14" step="1" value="4">
+<div class="range"><span>$0</span><span>$14</span></div>
+<div class="formula"><span data-t="calc">Wallet − holds = available</span><strong id="math"></strong></div>
+</section>
+<section class="check"><div id="result" role="status" aria-live="polite" aria-atomic="true"><h2 id="verdict"></h2><p id="reason"></p></div>
+<div id="bars"></div>
+<div class="legend"><i></i><span id="target"></span></div>
+</section>
+</div>
+<details><summary data-t="record">View the sample response fields</summary><pre tabindex="0" id="raw"></pre></details>
+</div>
+<section class="help"><h2 data-t="next">When a field is missing</h2><p data-t="notes">An explicit null means no cap. Missing fields are unknown. Kunavo MCP 0.1.0 omits the shared group limit. Check the API response before relying on it.</p>
+<a id="guide" href="https://kunavo.com/docs/usage#balance" data-t="guide">Read the balance API documentation →</a></section>
+<footer><p data-t="disclosure">Kunavo's operator built this example with Codex. Synthetic USD amounts only. The simulator runs locally without an API key, model request or payment.</p>
+<a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/balance" data-t="source">Source and tests</a></footer>
+</main>
+</body></html>
