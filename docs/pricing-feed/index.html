@@ -6,8 +6,8 @@
 <meta name="description" content="Read the free Kunavo price feed. Import one anonymous GET in OpenAPI 3.1, inspect model rates in USD and distinguish token, image, call and second pricing.">
 <title>Kunavo pricing feed API · Free JSON reference</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="styles.css">
-<script type="module" src="feed.mjs"></script>
+<link rel="stylesheet" href="styles.css?v=2">
+<script type="module" src="feed.mjs?v=2"></script>
 </head>
 <body>
 <header><nav><a class="brand" href="https://github.com/cooldk/kunavo-examples"><img src="../mark.svg" width="25" height="25" alt="">Kunavo Examples</a><a href="openapi.json" download>OpenAPI 3.1 ↓</a></nav></header>
@@ -23,6 +23,15 @@
 <div id="results" hidden>
 <div class="picker"><label>Billing unit<select id="unit"><option value="">All units</option></select></label><label>Full model ID<select id="model"></select></label></div>
 <div id="prices" aria-live="polite"></div>
+<div id="lookup" hidden>
+<div class="record-head">
+  <h3>Extract this model with jq</h3>
+  <button type="button" id="copy-command">Copy command</button>
+</div>
+<pre tabindex="0"><code id="query"></code></pre>
+<div class="record-note"><span id="copy-state" role="status"></span>Uses curl and jq. The filter runs on your machine.</div>
+<a id="model-link" href="https://kunavo.com/models">Model details</a>
+</div>
 <details><summary>Inspect this JSON record</summary><pre id="record"></pre></details>
 </div>
 <noscript><p>Use the link above or run the command below to read the feed.</p></noscript>
