@@ -1,0 +1,102 @@
+name: APIDex 121 catalog comparison
+on:
+  push:
+    branches: [codex/verify-apidex-121]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      BASE: edce7b2565fc930f13c46b62cefe71c6e68365fd
+      PR_HEAD: 06633acfd1a00f739e6a8a11ddecc551b74dc63e
+    steps:
+      - name: Fetch PR 121 from the public upstream repository and pin both revisions
+        run: |
+          set -eu
+          git init -q head
+          git -C head fetch -q --no-tags --depth=2 https://github.com/ThanhNguyxnOrg/apidex-hub.git refs/pull/121/head
+          git -C head checkout -q --detach FETCH_HEAD
+          git -C head log -2 --format='%H %s'
+          test "$(git -C head rev-parse HEAD)" = "$PR_HEAD"
+          test "$(git -C head rev-parse HEAD^)" = "$BASE"
+          test "$(git -C head diff --name-only HEAD^ HEAD)" = apis/ai-llm-models.md
+          git -C head diff --check HEAD^ HEAD
+          git -C head diff HEAD^ HEAD -- apis/ai-llm-models.md
+          git -C head worktree add -q --detach ../base "$BASE"
+      - name: Run the upstream regression suites
+        working-directory: head
+        run: |
+          set -eu
+          python3 -m unittest discover -s scripts/tests -v
+          node --test scripts/tests/link-checker.test.cjs
+      - name: Generate both catalogs with the repository CLI and check repeatability
+        run: |
+          set -eu
+          for tree in base head; do
+            ( cd "$tree"
+              python3 scripts/parse_readme.py --readme apis --output site/src/data/apis.json
+              cp site/src/data/apis.json "../$tree.json"
+              python3 scripts/parse_readme.py --readme apis --output site/src/data/apis.json
+              cmp site/src/data/apis.json "../$tree.json"
+            )
+          done
+      - name: Verify the six-column block and compare all existing parsed rows
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          name = "Kunavo Pricing Feed"
+          source = Path("head/apis/ai-llm-models.md").read_text().splitlines()
+          pos, = [i for i, line in enumerate(source) if "**" + name + "**" in line]
+          def cells(line):
+              return [text.strip() for text in line.strip("|").split("|")]
+          assert cells(source[pos-2]) == ["API Name", "Description", "Auth", "HTTPS", "API Endpoint", "Documentation"]
+          assert len(cells(source[pos-1])) == len(cells(source[pos])) == 6
+          for line in source[pos-2:pos+1]:
+              print(line)
+          def read(file):
+              obj = json.loads(Path(file).read_text())
+              assert all(c["api_count"] == len(c["apis"]) for c in obj["categories"])
+              assert obj["meta"]["total_apis"] == sum(c["api_count"] for c in obj["categories"])
+              return obj
+          orig, new = read("base.json"), read("head.json")
+          key = "ai-llm-models"
+          old, = [c for c in orig["categories"] if c["id"] == key]
+          updated, = [c for c in new["categories"] if c["id"] == key]
+          row, = [e for c in new["categories"] for e in c["apis"] if e["name"] == name]
+          assert row == updated["apis"][-1]
+          assert row["endpoint"] == "https://kunavo.com/pricing.json"
+          assert row["documentation_url"] == row["link"] == "https://cooldk.github.io/kunavo-examples/pricing-feed/"
+          assert row["auth"] == "No" and row["https"] is True
+          assert row["description"] == cells(source[pos])[1]
+          a, b = orig["meta"], new["meta"]
+          assert (a["total_apis"], b["total_apis"]) == (4253, 4254)
+          assert (old["api_count"], updated["api_count"]) == (104, 105)
+          for k in ("api_endpoint_count", "no_auth_count", "https_count"):
+              assert b[k] == a[k] + 1
+          for k in ("total_categories", "api_key_count", "oauth_count"):
+              assert b[k] == a[k]
+          record = {"head": os.environ["PR_HEAD"], "base": os.environ["BASE"], "before": a, "after": b,
+                    "category": key, "counts": [old["api_count"], updated["api_count"]], "row": row,
+                    "head_json_sha256": hashlib.sha256(Path("head.json").read_bytes()).hexdigest()}
+          updated["apis"].pop()
+          updated["api_count"] -= 1
+          assert orig["categories"] == new["categories"]
+          text = json.dumps(record, indent=2, ensure_ascii=False)
+          print(text)
+          print("All 4253 prior entries and their order are unchanged.")
+          Path("comparison.json").write_text(text + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("## APIDex PR 121\n\nAll 4,253 previous entries preserved. One new entry, with separate endpoint and documentation.\n\n```json\n"+text+"\n```", file=out)
+          PY
+      - name: Attach the complete catalogs and the comparison
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apidex-121-catalogs
+          path: |
+            base.json
+            head.json
+            comparison.json
+          if-no-files-found: error
+          retention-days: 30
