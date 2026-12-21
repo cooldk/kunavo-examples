@@ -55,6 +55,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 - [Who adds /v1?](https://cooldk.github.io/kunavo-examples/endpoints/) compares six request paths in DeepChat, AIPlug and the llama.vscode #292 proposal. No API key required.
 - [GoModel setup guide](https://cooldk.github.io/kunavo-examples/gomodel/) builds an allowlist from 23 chat models and shows which model IDs the client should see. No credentials are needed to build the YAML.
 - [OpenCode session headers](opencode-session-headers/) captures parent and child IDs on 1.18.10, 1.19.6 and 2.6.3 with one synthetic delegation.
+- [Tokscale 4.27.0 with OpenCode records](tokscale-opencode/) ([简体中文](tokscale-opencode/README.zh-CN.md)). Compare 80 offline cases across two releases to see why a 300,000-token request can cost more than two smaller requests.
 - [OpenCode compaction after a model switch](opencode-compaction/) ([简体中文](opencode-compaction/README.zh-CN.md)) replays two turns locally. Check where a fixed reserve crosses a long-input price tier.
 - [OpenCode cache settings](opencode-cache-scope/) shows where to place explicit Claude cache markers when a custom provider also serves GPT.
 - [Move a custom provider between OpenCode and Oh My Pi](client-variables/) ([简体中文](client-variables/README.zh-CN.md)). Check variable syntax, the /v1 path and a mixed model list with two released clients and a local receiver.

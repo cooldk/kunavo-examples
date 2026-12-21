@@ -1,0 +1,44 @@
+{
+  "retrieved_date_beijing": "2026-12-22",
+  "pricing_currency": "USD",
+  "units": "per 1 million tokens",
+  "observed_sources": [
+    {
+      "url": "https://kunavo.com/pricing.json",
+      "bytes": 22938,
+      "sha256": "836d3e4bbca4edb264d843077764a50b678812ee8053829cb719cfbc2fae238b"
+    },
+    {
+      "url": "https://models.dev/api.json",
+      "bytes": 7382289,
+      "sha256": "d913466bf7aba46ce6a944798eb35c3be32a7f1970b57dc6950e9ae076425878"
+    },
+    {
+      "url": "https://models.opencode.ai/experimental/v2.0/providers/kunavo.json",
+      "bytes": 29948,
+      "sha256": "6dd082a84d34f152b5bd9792f1d4ad315a02d1f242e5c4f394813be5531c4bc4"
+    }
+  ],
+  "packages": [
+    {
+      "name": "@tokscale/cli-darwin-arm64",
+      "version": "4.26.1",
+      "url": "https://registry.npmjs.org/@tokscale/cli-darwin-arm64/-/cli-darwin-arm64-4.26.1.tgz",
+      "gitHead": "fa4556adde26cad9631d6f888556d4ff27306977",
+      "digest": "sha512-zc5HCaAou4tz2sAx3BBv47svLbhEIqwRKf4y0Er0T7nEUdL3yA/JMygWjTC/7nGA26uvClSbwqW+WmX3KTwqDg==",
+      "file": "package/bin/tokscale",
+      "sha256": "138428182f7b8dbf1783a882b70f7d9b04834389c9a970d61813f17a01c4cba6"
+    },
+    {
+      "name": "@tokscale/cli-darwin-arm64",
+      "version": "4.27.0",
+      "url": "https://registry.npmjs.org/@tokscale/cli-darwin-arm64/-/cli-darwin-arm64-4.27.0.tgz",
+      "gitHead": "1e125b0e9d70f4314745a43aa0a621dba2d489a6",
+      "digest": "sha512-ZCPEe5bfQAo7jAy4vqrKlJ5izY3sIoz9J5yg4rsWaz0JvSY+M9/kvaRhx1kYxmDkKPH9PNY/+n+z6zfl/bGSOg==",
+      "file": "package/bin/tokscale",
+      "sha256": "f02d8e6a52b29e8823554cc0ef87c9342c1684fcbb1a453f050be48886cb0b2e"
+    }
+  ],
+  "rate_fixture_sha256": "1672bbc929294fcb18385c305b1be2de4ef9ac8547bcf154a1778ab4aa3aefd1",
+  "result_sha256": "e45aab19d5ad750a1c82890672d7536e515cf67fae4b320575a283441b9d8cc6"
+}
