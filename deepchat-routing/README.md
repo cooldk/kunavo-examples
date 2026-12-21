@@ -7,10 +7,26 @@ We operate Kunavo and tested these configurations with AI assistance.
 | Your installation | What to do |
 | --- | --- |
 | [v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | Choose **Add Custom Provider** and **OpenAI Completions** for a Chat Completions endpoint. The preset is absent in this release. |
-| [v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) · prerelease | Open **Browse all providers** and search for **Kunavo**. The built-in entry starts disabled with no key. Configure it only if you want a new connection. |
+| [v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1) and [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) · prerelease | Open **Browse all providers** and search for **Kunavo**. The built-in entry starts disabled with no key. Configure it only if you want a new connection. |
 | Two entries after an upgrade | Keep the working one marked **Configured**. [Check how the two entries differ](#which-kunavo-entry-should-i-use) before changing anything. |
 
 The beta’s [built-in filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431) lists only models marked as chat. If you use GoModel to restrict a client to two specific models, keep that allowlist. The preset filters by capability and cannot enforce a per-client policy. See the [request format and streaming example](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=en) before sending live traffic. Requests can incur charges.
+
+## Why can a proxy return models but the preset lists none?
+
+The [beta.2 filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.2/src/main/provider/providers/aiSdkProvider.ts#L420-L431) looks for `kunavo.endpoint` equal to `chat`. A proxy that returns IDs alone can strip this field. Before changing your key, inspect a saved response body from `GET /v1/models` locally. This command only prints counts.
+
+```sh
+jq -e '
+  .data | if type == "array" then
+    {rows: length, marked_chat: ([.[] | select(.kunavo.endpoint? == "chat")] | length)}
+  else error("Expected a model list in .data") end
+' models.json
+```
+
+In a local replay of 47 entries, the built-in provider listed 23 chat models in both betas. Removing the endpoint hints left zero. A custom provider with its own ID showed all 47 in both cases. The count above checks one filter. It cannot confirm model access.
+
+We replayed an upgrade from v1.2.0 directly to beta.2 and another through beta.1 with synthetic settings. Both kept the existing custom provider, its enabled state, placeholder key and selected model. A second launch added no duplicates. We also verified the Kunavo preset in the Linux arm64 beta.2 package without starting the application.
 
 ## Why does the preview show /responses?
 
