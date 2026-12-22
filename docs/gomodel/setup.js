@@ -1,5 +1,5 @@
 'use strict';
-// Chat IDs in the 2026-12-18 public pricing feed. Only these literal IDs enter the YAML.
+// Chat IDs in the 2026-12-22 public pricing feed. Only these literal IDs enter the YAML.
 const ids = [
   "claude-haiku-4-5",
   "claude-sonnet-4-6",

@@ -27,3 +27,20 @@ test('the page builds configuration locally and does not ask for credentials', (
   assert.doesNotMatch(script, /innerHTML|fetch\(|localStorage|sessionStorage/);
   assert.match(script, /box.type = 'checkbox'/);
 });
+
+test('the OpenCode example hands off the allowlisted gateway ID',()=>{
+  const source=read('gomodel/loopback/replay.py');
+  const protocols=read('opencode-protocols/replay.py');
+  for (const v of ['2.6.1','2.6.6']) {
+    const hash=protocols.split(': "opencode v'+v+'"')[0].split('"').at(-2);
+    assert.match(hash,/^[a-f0-9]{64}$/);
+    assert.ok(source.includes('"'+hash+'"'));
+  }
+  assert.match(guide,/id="opencode"/);
+  assert.match(guide,/href="#opencode"/);
+  assert.ok(guide.includes('kunavo/claude-haiku-4-5'));
+  const url=new URL(guide.match(/href="(https:\/\/kunavo\.com\/docs\/integrations\/gomodel[^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(url.searchParams.get('utm_campaign'),'gm_cli_1522');
+  assert.equal(url.searchParams.get('utm_source'),'github_pages');
+  assert.equal(url.searchParams.get('utm_medium'),'referral');
+});

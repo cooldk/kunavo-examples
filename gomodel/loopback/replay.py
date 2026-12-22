@@ -18,7 +18,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 HOST = "127.0.0.1"
-OPEN_CODE = "2acaa978bed7935411026d2bc7ccb99ba8cf3630f630bfffc6243ecced20b8d7"
+OPEN_CODE = {
+    "2acaa978bed7935411026d2bc7ccb99ba8cf3630f630bfffc6243ecced20b8d7",  # 2.6.1
+    "6cf372013e95085a93ebfad70addd126c32fa7c4792d3c933021fb38f158756f",  # 2.6.6
+}
 GO_MODEL = "15fe047d1b264f2b8ccbc2277f82cdb25936c29752f861b33e68899d671a485d"
 HAIKU = "claude-haiku-4-5"
 SONNET = "claude-sonnet-4-6"
@@ -37,7 +40,8 @@ def prepare(root, name, source, expected):
     exe = root / name
     shutil.copyfile(source, exe)
     with exe.open("rb") as f:
-        require(hashlib.file_digest(f, "sha256").hexdigest() == expected,
+        allowed = expected if isinstance(expected, set) else {expected}
+        require(hashlib.file_digest(f, "sha256").hexdigest() in allowed,
                 "Unexpected " + name + " binary. See README for exact build instructions.")
     exe.chmod(0o700)
     command = ["/usr/bin/sandbox-exec", "-D", "ROOT=" + str(root), "-D", "PROGRAM=" + str(exe),

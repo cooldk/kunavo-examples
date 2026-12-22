@@ -32,6 +32,7 @@
 <a href="#gateway">Gateway YAML</a>
 <a href="#check">Check the model list</a>
 <a href="#client">Client settings</a>
+<a href="#opencode">OpenCode selectors</a>
 <a href="#errors">Troubleshooting</a>
 <hr>
 <a href="https://gomodel.enterpilot.io/docs/advanced/configuration">GoModel docs ↗</a>
@@ -43,7 +44,7 @@
 <p>Set <code>KUNAVO_TOKEN</code> to your <a href="https://kunavo.com/docs/quickstart?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=gomodel_setup_0045">Kunavo API key</a> in the environment that runs GoModel. Keep it out of your client, source files and browser.</p>
 <p>Use GoModel’s <a href="https://github.com/ENTERPILOT/GoModel/blob/v0.2.14/config/config.example.yaml#L933-L937">custom OpenAI provider</a>. Merge the example into the active YAML configuration, then restart GoModel. If you already have a <code>providers</code> section, add only the <code>kunavo</code> entry under it.</p>
 <details id="builder" hidden><summary>Choose chat models <span id="count">2 selected</span></summary>
-<p>From the <a href="https://kunavo.com/pricing.json">public catalog</a> on 18 December 2026. Selections stay in this tab. The example route uses the first selected model.</p>
+<p>From the <a href="https://kunavo.com/pricing.json">public catalog</a> on 22 December 2026. Selections stay in this tab. The example route uses the first selected model.</p>
 <div id="choices"></div>
 <button type="button" class="reset" id="reset">Restore the example pair</button></details>
 <div class="snippet"><div class="cap"><span>config.yaml</span><button hidden type="button" data-copy="yaml">Copy YAML</button></div>
@@ -76,6 +77,12 @@ kunavo/claude-sonnet-4-6</code></pre>
 <dt>API key</dt><dd>Your GoModel client key</dd>
 <dt>Example model</dt><dd><code id="model">kunavo/claude-haiku-4-5</code></dd></dl>
 </section>
+<section id="opencode">
+<h2>Check the OpenCode selector</h2>
+<p>If GoModel lists <code>kunavo/claude-haiku-4-5</code> and you name the client provider <code>gomodel</code>, a local alias <code>gomodel/quick</code> must map to that full listed ID. The mock upstream then receives <code>claude-haiku-4-5</code>.</p>
+<p>In our OpenCode 2.6.6 replay, a missing selector returned <code>provider.no-route</code>. A selector mapped to an unlisted media model returned <code>provider.invalid-request</code>. Neither reached the simulated model provider.</p>
+<p><a href="https://github.com/cooldk/kunavo-examples/tree/main/gomodel/loopback">Replay locally with synthetic keys</a> · <a href="https://kunavo.com/docs/integrations/gomodel?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=gm_cli_1522&amp;utm_content=selector">Read the official Kunavo setup guide ↗</a></p>
+</section>
 <section id="errors">
 <h2>Troubleshooting</h2>
 <h3>The list is empty</h3><p>Check the server environment, the loaded YAML and the client key’s model permissions. Compare the gateway inventory with the IDs returned in step 2.</p>
@@ -89,6 +96,6 @@ kunavo/claude-sonnet-4-6</code></pre>
 </div>
 <p role="status" id="status"></p>
 </main>
-<footer class="wrap">Kunavo Developer guides <span>Checked 18 December 2026</span></footer>
+<footer class="wrap">Kunavo Developer guides <span>Checked 22 December 2026</span></footer>
 </body>
 </html>
