@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>OpenCode session cost calculator | Kunavo Examples</title>
+<meta name="description" content="Compare one continuing conversation with separate requests. See where old turns are billed again and when longer prompts change rates. Runs locally with no key.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/session/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="session.css">
+<script type="module" src="session.mjs"></script>
+</head>
+<body>
+<header><a href="../" id="back"><img width="27" height="27" alt="" src="../../mark.svg"> <span>OpenCode</span> <span aria-hidden="true">/</span> <span data-i="routes">Request paths</span></a>
+<nav aria-label="Language"><a lang="en" href="./">EN</a><a lang="zh" href="?lang=zh">中文</a><a lang="ja" href="?lang=ja">日本語</a><a lang="pt-BR" href="?lang=pt-BR">PT-BR</a></nav></header>
+<main>
+<div class="mast"><div><div class="tag">KUNAVO &nbsp; / &nbsp; OPENCODE</div>
+<h1 data-i="title">What does chat history cost?</h1>
+<p data-i="intro">Compare a continuous session with fresh requests. Each request includes the same project context. Only the continuous session carries earlier turns.</p></div>
+<button type="button" id="reset" data-i="reset">Reset example</button></div>
+<noscript>JavaScript runs the local calculation. Read the <a href="https://github.com/cooldk/kunavo-examples/tree/main/opencode-session">offline example</a> instead.</noscript>
+<section id="inputs" aria-label="Parameters">
+<label class="wide"><span data-i="model">Model</span><select id="model"></select></label>
+<label><span data-i="turns">Turns</span><input type="number" min="1" max="24" step="1" value="6" id="turns" inputmode="numeric"></label>
+<label><span data-i="shared">Project tokens</span><input type="number" min="0" max="2000000" value="80000" step="1" id="shared" inputmode="numeric"></label>
+<label><span data-i="prompt">New input / turn</span><input type="number" min="1" max="2000000" value="5000" step="1" id="prompt" inputmode="numeric"></label>
+<label><span data-i="reply">Output / turn</span><input type="number" min="1" max="2000000" value="1000" step="1" id="reply" inputmode="numeric"></label>
+</section>
+<p id="notice" role="alert" hidden></p>
+<div id="results" hidden>
+<div class="totals" aria-live="polite" aria-atomic="true">
+<div><span data-i="same">One session</span><strong id="one"></strong></div>
+<div><span data-i="fresh">Separate requests</span><strong id="many"></strong></div>
+<div><span data-i="difference">Added cost</span><strong id="extra"></strong></div></div>
+<section class="plot"><div class="line"><h2 data-i="chart">Input tokens by turn</h2>
+<p><span class="key original"></span><span data-i="initial">Project + new input</span> <span class="key past"></span><span data-i="history">Earlier turns</span></p></div>
+<svg id="bars" viewBox="0 0 820 208" role="img" aria-describedby="insight"></svg>
+<div class="caption"><span id="insight"></span><span id="scale"></span></div></section>
+<details><summary data-i="breakdown">See the calculation for each turn</summary>
+<div class="scroll"><table><thead><tr><th data-i="turn">Turn</th><th data-i="total">Total input</th><th data-i="carried">Reused text</th><th data-i="band">Rate</th><th data-i="charge">Cost (USD)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="math"></p></details>
+</div>
+<div class="action"><div><b data-i="next">Using this model in OpenCode?</b><p data-i="nextLine">Check your route and key setup before making a paid request.</p></div>
+<div class="links"><a id="setup" data-i="setup" href="https://kunavo.com/docs/integrations/opencode">Open setup guide</a><a id="pricing" href="https://kunavo.com/pricing" data-i="price">Model rates</a></div>
+</div>
+<footer><p data-i="limits">Illustrative USD estimate using Kunavo prices on 22 Dec 2026. One request per turn, full history, no caching, summaries, tools, retries or extra instructions. Real sessions vary. Separate requests lose prior answers.</p>
+<p data-i="local">Made by the Kunavo operator with Codex. Inputs stay in this tab. No key, upload or model call.</p>
+<a href="https://github.com/cooldk/kunavo-examples/tree/main/opencode-session" data-i="proof">See the OpenCode 2.6.6 local replay</a> · <a href="https://kunavo.com/pricing.json" data-i="feed">Price data</a></footer>
+</main>
+</body>
+</html>
