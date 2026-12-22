@@ -1,4 +1,4 @@
-// OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4 and v2.6.6 on macOS arm64. Loopback checks on 2026-12-18, 2026-12-19 and 2026-12-21.
+// OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4, v2.6.6 and v2.6.7 on macOS arm64. Loopback checks on 2026-12-18, 2026-12-19, 2026-12-21 and 2026-12-22.
 // Keep this array valid JSON so the Python replay can read it without evaluating JavaScript.
 export const models = [
   {"id": "claude-fable-5", "name": "Claude Fable 5", "default": ["claude-fable-5", "/v1/chat/completions", "Authorization"], "alias": ["claude-fable-5-native", "/v1/messages", "x-api-key"]},

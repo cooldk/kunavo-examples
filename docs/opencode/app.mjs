@@ -59,15 +59,15 @@ const translations={
   share:"Link desta comparação",
   replay:"Reproduzir no macOS",
   method:"Como conferimos as rotas",
-  limits:"Em 18, 19 e 21 de dezembro de 2026, testamos o OpenCode 2.6.0, 2.6.1, 2.6.3, 2.6.4 e 2.6.6 no macOS arm64. Cada versão enviou 23 requisições de Chat Completions, 13 de Messages e 4 de Responses a um servidor local. Usamos respostas simuladas. O teste não verifica acesso nem cobrança.",
+  limits:"Em 18, 19, 21 e 22 de dezembro de 2026, testamos o OpenCode 2.6.0, 2.6.1, 2.6.3, 2.6.4, 2.6.6 e 2.6.7 no macOS arm64. Cada versão enviou 23 requisições de Chat Completions, 13 de Messages e 4 de Responses a um servidor local. Usamos respostas simuladas. O teste não verifica acesso nem cobrança.",
   raw:"Registros e método de teste",
   footer:"Mantido pela equipe da Kunavo com auxílio do Codex. Projeto independente do OpenCode.",
   body:"ID no corpo da requisição",
   copied:"Configuração copiada.",
   manual:"Texto selecionado. Copie a configuração manualmente.",
  },
- zh:{pricing:'模型价格与上下文上限',title:'OpenCode 会调用哪个接口？',intro:'选一个模型，比较内置配置和本地别名发出的请求。这里展示离线实测记录，无需密钥，也不会调用模型。',pick:'选择模型',evidence:'40 条本机请求记录',default:'内置模型',selector:'OpenCode 中的名称',header:'认证请求头',alias:'本地别名',noAlias:'这个模型测试了内置的 Chat Completions 路径。如果要更改其他模型的路径，单独给它们添加别名即可。',config:'为这个模型添加别名',copy:'复制 JSON',how:'把这一项合并到配置里，保留已有的服务商和模型。',share:'当前对照链接',replay:'在 macOS 复测',method:'如何验证请求路径',limits:'2026 年 12 月 18、19 和 21 日，我们在 macOS arm64 上测试了 OpenCode v2.6.0、v2.6.1、v2.6.3、v2.6.4 和 v2.6.6。每个版本都向本机测试服务发送了 23 条 Chat Completions、13 条 Messages 和 4 条 Responses 请求。回复均为模拟数据，未验证实时权限或计费。',raw:'请求记录与测试说明',footer:'由 Kunavo 运营方维护，Codex 协助制作。与 OpenCode 项目无隶属关系。',body:'请求体中的模型 ID',copied:'已复制配置片段。',manual:'已选中配置，请手动复制。',guide:'接口文档'},
- ja:{pricing:'モデルの料金と上限',title:'OpenCode はどの API を呼び出す？',intro:'組み込みモデルとローカルの別名で送信先を比較します。表示するのはローカルで記録したリクエストです。API キーや外部通信は不要です。',pick:'モデル',evidence:'ローカル検証 40 件',default:'組み込みモデル',selector:'OpenCode での指定',header:'認証ヘッダー',alias:'ローカルの別名',noAlias:'このモデルでは組み込みの Chat Completions を検証しました。他のモデルの送信先を変更する場合は、そのモデルに別名を追加してください。',config:'このモデルに別名を追加',copy:'JSON をコピー',how:'既存のプロバイダーとモデルの設定を残し、この項目を追加します。',share:'この結果へのリンク',replay:'macOS で再現',method:'検証方法',limits:'2026 年 12 月 18 日、19 日、21 日に macOS arm64 で OpenCode v2.6.0、v2.6.1、v2.6.3、v2.6.4、v2.6.6 をテストしました。各バージョンからローカルサーバーに Chat Completions 23 件、Messages 13 件、Responses 4 件のリクエストを送りました。応答はテスト用で、利用権限や料金は検証していません。',raw:'リクエスト記録とテスト内容',footer:'Kunavo 運営者が Codex を利用して作成しました。OpenCode の公式ツールではありません。',body:'リクエストのモデル ID',copied:'設定をコピーしました。',manual:'選択した設定を手動でコピーしてください。',guide:'のガイド'},
+ zh:{pricing:'模型价格与上下文上限',title:'OpenCode 会调用哪个接口？',intro:'选一个模型，比较内置配置和本地别名发出的请求。这里展示离线实测记录，无需密钥，也不会调用模型。',pick:'选择模型',evidence:'40 条本机请求记录',default:'内置模型',selector:'OpenCode 中的名称',header:'认证请求头',alias:'本地别名',noAlias:'这个模型测试了内置的 Chat Completions 路径。如果要更改其他模型的路径，单独给它们添加别名即可。',config:'为这个模型添加别名',copy:'复制 JSON',how:'把这一项合并到配置里，保留已有的服务商和模型。',share:'当前对照链接',replay:'在 macOS 复测',method:'如何验证请求路径',limits:'2026 年 12 月 18、19、21 和 22 日，我们在 macOS arm64 上测试了 OpenCode v2.6.0、v2.6.1、v2.6.3、v2.6.4、v2.6.6 和 v2.6.7。每个版本都向本机测试服务发送了 23 条 Chat Completions、13 条 Messages 和 4 条 Responses 请求。回复均为模拟数据，未验证实时权限或计费。',raw:'请求记录与测试说明',footer:'由 Kunavo 运营方维护，Codex 协助制作。与 OpenCode 项目无隶属关系。',body:'请求体中的模型 ID',copied:'已复制配置片段。',manual:'已选中配置，请手动复制。',guide:'接口文档'},
+ ja:{pricing:'モデルの料金と上限',title:'OpenCode はどの API を呼び出す？',intro:'組み込みモデルとローカルの別名で送信先を比較します。表示するのはローカルで記録したリクエストです。API キーや外部通信は不要です。',pick:'モデル',evidence:'ローカル検証 40 件',default:'組み込みモデル',selector:'OpenCode での指定',header:'認証ヘッダー',alias:'ローカルの別名',noAlias:'このモデルでは組み込みの Chat Completions を検証しました。他のモデルの送信先を変更する場合は、そのモデルに別名を追加してください。',config:'このモデルに別名を追加',copy:'JSON をコピー',how:'既存のプロバイダーとモデルの設定を残し、この項目を追加します。',share:'この結果へのリンク',replay:'macOS で再現',method:'検証方法',limits:'2026 年 12 月 18 日、19 日、21 日、22 日に macOS arm64 で OpenCode v2.6.0、v2.6.1、v2.6.3、v2.6.4、v2.6.6、v2.6.7 をテストしました。各バージョンからローカルサーバーに Chat Completions 23 件、Messages 13 件、Responses 4 件のリクエストを送りました。応答はテスト用で、利用権限や料金は検証していません。',raw:'リクエスト記録とテスト内容',footer:'Kunavo 運営者が Codex を利用して作成しました。OpenCode の公式ツールではありません。',body:'リクエストのモデル ID',copied:'設定をコピーしました。',manual:'選択した設定を手動でコピーしてください。',guide:'のガイド'},
  en:{body:'Request model ID',copied:'Configuration copied.',manual:'Text selected. Copy it manually.',guide:' guide'}
 };
 const params=new URLSearchParams(location.search);
@@ -142,6 +142,12 @@ function show(){
  $('setupLink').textContent=actions[lang][1];
  $('sessionCost').href='./session/?'+new URLSearchParams({model:m.id,lang});
  $('setupLink').href=outbound(lang,m.id,'setup');
+ $('titleCheck').textContent={
+  en:'Why a failed run can still request a title in 2.6.7',
+  zh:'为什么 2.6.7 运行失败仍可能请求标题',
+  ja:'2.6.7 でエラー時もタイトル生成を要求する条件',
+  'pt-BR':'Por que a versão 2.6.7 pode pedir um título mesmo após uma falha'
+ }[lang];
  $('view').hidden=false;
 }
 $('models').addEventListener('change',()=>{history.pushState(null,'',permalink($('models').value));show()});

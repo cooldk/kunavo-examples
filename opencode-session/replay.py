@@ -13,7 +13,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 POLICY = Path(__file__).resolve().parent.parent / "opencode-protocols" / "loopback.sb"
-SHA256 = "6cf372013e95085a93ebfad70addd126c32fa7c4792d3c933021fb38f158756f"
+SHA256 = {
+    "6cf372013e95085a93ebfad70addd126c32fa7c4792d3c933021fb38f158756f",
+    "c9590fb67689521185e5f7d640c34ac40a7bde4a4cd5bc11aefb5c73d78e2edc",
+}
 KEY = "fixture-only"
 TURNS = range(1, 5)
 
@@ -60,8 +63,8 @@ def run(binary, server, mode, writer):
         cli = root / "opencode"
         shutil.copyfile(binary, cli)
         with cli.open("rb") as f:
-            if hashlib.file_digest(f, "sha256").hexdigest() != SHA256:
-                raise SystemExit("Expected @opencode/cli-darwin-arm64@2.6.6 package/bin/opencode")
+            if hashlib.file_digest(f, "sha256").hexdigest() not in SHA256:
+                raise SystemExit("Expected @opencode/cli-darwin-arm64 2.6.6 or 2.6.7 package/bin/opencode")
         cli.chmod(0o700)
         for name in ("work", "home", "tmp", "config/opencode", "data", "cache", "state"):
             (root / name).mkdir(parents=True)

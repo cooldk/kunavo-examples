@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="compare.css?v=267">
-<script type="module" src="app.mjs?v=267"></script>
+<script type="module" src="app.mjs?v=267-title"></script>
 </head>
 <body>
 <header class="box">
@@ -17,7 +17,7 @@
  <nav aria-label="Language"><a hreflang="en" lang="en" href="./">EN</a><a hreflang="zh" lang="zh" href="?lang=zh">中文</a><a hreflang="ja" lang="ja" href="?lang=ja">日本語</a><a hreflang="pt-BR" lang="pt-BR" href="?lang=pt-BR">PT-BR</a></nav>
 </header>
 <main class="box">
- <p class="eyebrow"><span>OPENCODE 2.6.0 / 2.6.1 / 2.6.3 / 2.6.4 / 2.6.6</span> <span data-k="evidence">40 LOCAL REQUESTS</span></p>
+ <p class="eyebrow"><span>OPENCODE 2.6.0 / 2.6.1 / 2.6.3 / 2.6.4 / 2.6.6 / 2.6.7</span> <span data-k="evidence">40 LOCAL REQUESTS</span></p>
  <h1 id="title" data-k="title">Which API will OpenCode call?</h1>
  <p data-k="intro" class="lead">Compare a built-in model with a local alias. See what changes before you edit opencode.json. No API key or live request.</p>
  <noscript><p><a href="https://github.com/cooldk/kunavo-examples/tree/main/opencode-protocols">See how to replay the comparison on GitHub</a>. The built-in Sonnet 4.6 model used Chat Completions. A local alias switched only that model to Messages.</p></noscript>
@@ -61,7 +61,8 @@
    <p data-k="catalogScope">Offline on macOS arm64, 18 Dec 2026. A listed ID does not guarantee account access.</p>
   </details>
  </section>
- <details><summary data-k="method">How we checked the paths</summary><p data-k="limits">On 18, 19 and 21 Dec 2026, we tested OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4 and v2.6.6 on macOS arm64. Each version sent 23 Chat Completions, 13 Messages and 4 Responses requests to a loopback server. The replies were synthetic. Current model access and billing were not tested.</p><p><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode" data-k="raw">Recorded paths and test details</a></p></details>
+ <p class="sub"><a id="titleCheck" href="https://github.com/cooldk/kunavo-examples/blob/main/opencode-protocols/titles.md">Why a failed run can still request a title in 2.6.7</a></p>
+ <details><summary data-k="method">How we checked the paths</summary><p data-k="limits">On 18, 19, 21 and 22 Dec 2026, we tested OpenCode v2.6.0, v2.6.1, v2.6.3, v2.6.4, v2.6.6 and v2.6.7 on macOS arm64. Each version sent 23 Chat Completions, 13 Messages and 4 Responses requests to a loopback server. The replies were synthetic. Current model access and billing were not tested.</p><p><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode" data-k="raw">Recorded paths and test details</a></p></details>
 </main>
 <footer class="box"><p data-k="footer">Maintained by Kunavo's operator with Codex. Independent of the OpenCode project.</p></footer>
 </body>
