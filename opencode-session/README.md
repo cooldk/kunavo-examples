@@ -17,9 +17,11 @@ Each U marks a user prompt. Each A marks a synthetic reply. Across the four cont
 
 For a multi-turn budget, account for the history each request carries, including past output that returns as input. The marker counts do not measure tokens, cache hits or money. System text and tool definitions can add input even in a new session. Compaction was off in this run. Starting over also loses context.
 
+On December 22 I repeated both four-turn runs on 2.6.7. The output matched the 2.6.6 CSV byte for byte.
+
 ## Replay offline
 
-Use Python 3.11 or newer on macOS with the Apple silicon executable from `@opencode/cli-darwin-arm64@2.6.6`. From this directory, point the script at the extracted binary.
+Use Python 3.11 or newer on macOS with the Apple silicon executable from `@opencode/cli-darwin-arm64@2.6.6` or `@opencode/cli-darwin-arm64@2.6.7`. From this directory, point the script at the extracted binary.
 
 ```sh
 python3 -IB replay.py /path/to/package/bin/opencode > trial.csv

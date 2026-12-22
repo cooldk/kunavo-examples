@@ -1,0 +1,13 @@
+version,setting,selector,named,exit,chat,title,title_had_prompt
+2.6.7,small,desk/missing,0,1,0,1,1
+2.6.7,small,desk/demo-chat,0,0,1,1,1
+2.6.7,small,desk/missing,1,1,0,0,0
+2.6.7,small,desk/demo-chat,1,0,1,0,0
+2.6.7,agent,desk/missing,0,1,0,1,1
+2.6.7,agent,desk/demo-chat,0,0,1,1,1
+2.6.7,agent,desk/missing,1,1,0,0,0
+2.6.7,agent,desk/demo-chat,1,0,1,0,0
+2.6.7,auto,desk/missing,0,1,0,0,0
+2.6.7,auto,desk/demo-chat,0,0,1,1,1
+2.6.7,auto,desk/missing,1,1,0,0,0
+2.6.7,auto,desk/demo-chat,1,0,1,0,0

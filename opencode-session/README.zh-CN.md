@@ -17,7 +17,9 @@ U 代表用户输入，A 代表模拟回复。四次延续会话请求里，除�
 
 ## 离线复现
 
-需要 macOS、Python 3.11 或更新版，以及 `@opencode/cli-darwin-arm64@2.6.6` 包里的 Apple 芯片可执行文件。在本目录执行下列命令，路径换成解包后的二进制文件。
+12 月 22 日用 2.6.7 重跑，两个四轮序列与 2.6.6 的 CSV 逐字节一致。
+
+需要 macOS、Python 3.11 或更新版，以及 `@opencode/cli-darwin-arm64@2.6.6` 或 `@opencode/cli-darwin-arm64@2.6.7` 包里的 Apple 芯片可执行文件。在本目录执行下列命令，路径换成解包后的二进制文件。
 
 ```sh
 python3 -IB replay.py /path/to/package/bin/opencode > trial.csv
