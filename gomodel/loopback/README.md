@@ -35,11 +35,18 @@ With a GoModel instance named `kunavo`, check its `GET /v1/models` response usin
 
 For one-shot CLI runs, explicit entries worked from a cold start. With just native OpenAI discovery, a separate `models --standalone` listed both IDs but `run --standalone` could fail with `provider.no-route`. Both worked after discovery completed on the same running OpenCode service.
 
+## What changed in OpenCode 2.6.6?
+
+On December 22 we ran the two explicit selector mappings at the top of this page with OpenCode 2.6.6 and the same GoModel v0.2.14 build. Both selected the expected upstream ID. The four rejection cases below still stopped before reaching the simulated model provider. We did not repeat the separate provider-name collision or automatic discovery experiments from 2.6.1.
+
+For the gateway configuration, see [Kunavo’s published GoModel guide](https://kunavo.com/docs/integrations/gomodel). It uses an OpenAI-compatible provider and an explicit allowlist.
+
 ## Prepare the two executables
 
 Use Apple silicon macOS with `/usr/bin/sandbox-exec`, Python 3.11+, Git and Go 1.27.5 on PATH. Only setup needs downloads. The replay creates its own configuration and random test keys. It does not require the client configuration above.
 
-1. From the [OpenCode 2.6.1 release](https://github.com/anomalyco/opencode/releases/tag/v2.6.1), download `opencode-darwin-arm64.zip`. Check its SHA-256 before extracting. The expected value is `9e7a7088b10584442031523d6881a105f9b8cf290ff2dab3bb1f28ee1876c7b9`.
+1. Use `package/bin/opencode` from [@opencode/cli-darwin-arm64 2.6.6](https://registry.npmjs.org/@opencode/cli-darwin-arm64/2.6.6), or use the earlier 2.6.1 release described below. The replay accepts only the two tested executable hashes.
+   - From the [OpenCode 2.6.1 release](https://github.com/anomalyco/opencode/releases/tag/v2.6.1), download `opencode-darwin-arm64.zip`. Check its SHA-256 before extracting. The expected value is `9e7a7088b10584442031523d6881a105f9b8cf290ff2dab3bb1f28ee1876c7b9`.
 2. From this directory, fetch the pinned [GoModel 0.2.14 source](https://github.com/ENTERPILOT/GoModel/tree/875099315df9c587d23a5f4b56df99b926af688d) and its Go dependencies, then run the build helper.
 
 ```sh
