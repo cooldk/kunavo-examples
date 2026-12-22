@@ -4,6 +4,7 @@ Runnable examples for [Kunavo](https://kunavo.com) — an independent, OpenAI-co
 
 Maintained by Kunavo's operator. Code and documentation are prepared with AI assistance. The offline examples below document their validation and limitations.
 
+- **Continuing an OpenCode session?** [Compare six turns with fresh requests](https://cooldk.github.io/kunavo-examples/opencode/session/) or [replay the history check locally](opencode-session/).
 - **Estimating long prompts?** [Move one token across two requests](https://cooldk.github.io/kunavo-examples/tiers/) and [replay the exact math with SQLite](tier-audit/).
 - **Checking a 404?** [Compare six SDK requests in your browser](https://cooldk.github.io/kunavo-examples/) or [reproduce them in Python](sonnet-404/). The examples show which client adds `/v1` and how to spot a model mismatch. No account or API key is needed.
 - [Why can a $5 job fail with $14 left?](https://cooldk.github.io/kunavo-examples/balance/) Compare holds, key budgets and shared limits in four local examples. [中文](https://cooldk.github.io/kunavo-examples/balance/?lang=zh) · [Bahasa Indonesia](https://cooldk.github.io/kunavo-examples/balance/?lang=id)

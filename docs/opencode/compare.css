@@ -45,3 +45,9 @@ footer{font-size:13px;padding:18px 0 32px;border-top:1px solid var(--line)}
 #files dd{margin:0;font-weight:650}
 #files .sent{color:var(--green)}
 #files .omitted{color:#924600}
+
+.sessionSteps{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:15px 19px;margin:0 0 19px;background:#e4f4ef;border-radius:12px;font-weight:600;font-size:15px}
+.sessionSteps a{color:#006658;text-decoration-thickness:1px;text-underline-offset:3px}
+.sessionSteps a:first-child{margin-right:auto}
+.sessionSteps a:last-child::after{content:' ↗'}
+.sessionSteps a:hover{color:#004b46}

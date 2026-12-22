@@ -4,6 +4,10 @@
 
 Kunavo's operator prepared the comparison with Codex. It is independent of OpenCode. The page reads no credentials. Its Content Security Policy blocks network requests from the script.
 
+## Continuing a conversation
+
+[Estimate the cost of carrying chat history](https://cooldk.github.io/kunavo-examples/opencode/session/) with the selected model. The companion page uses a frozen price sheet and your own token assumptions. It never reads your actual conversation. See the [four-turn replay](../../opencode-session/) and its assumptions.
+
 ## Evidence
 
 On December 18, 2026, we tested the official macOS arm64 executables for OpenCode [v2.6.0](https://github.com/anomalyco/opencode/releases/tag/v2.6.0), [v2.6.1](https://github.com/anomalyco/opencode/releases/tag/v2.6.1) and [v2.6.3](https://github.com/anomalyco/opencode/releases/tag/v2.6.3). On December 19 we repeated all 40 checks with `@opencode/cli-darwin-arm64@2.6.4`. On December 21 all 40 checks also passed for `@opencode/cli-darwin-arm64@2.6.6`. [Abrir a comparação em português](https://cooldk.github.io/kunavo-examples/opencode/?lang=pt-BR). We used a fresh profile, the bundled catalog and a placeholder credential for each run. The only host was a loopback server with a base URL ending in `/v1`.

@@ -1,5 +1,6 @@
 import {fileText,fileTrace} from './files.mjs';
 import {models} from './traces.mjs';
+import {outbound} from './session/estimate.mjs';
 const $=id=>document.getElementById(id);
 // Bundled Kunavo selectors in clean macOS arm64 profiles on 2026-12-18.
 // Keep the snapshot independent of future additions to the route picker.
@@ -131,6 +132,16 @@ function show(){
  const builtInGuide={en:'Built-in route',zh:'内置路径',ja:'標準ルート','pt-BR':'Rota padrão'};
  const label=brazil?'Guia de '+guideName:guideName+(lang==='zh'?' ':'')+t.guide;
  $('guide').textContent=m.alias&&!messages?builtInGuide[lang]+' · '+label:label;
+ const actions={
+  en:['Estimate the cost of chat history','OpenCode setup guide'],
+  zh:['估算多轮对话的历史费用','OpenCode 接入指南'],
+  ja:['履歴を含む費用の試算','OpenCode 設定ガイド'],
+  'pt-BR':['Estimar o custo do histórico','Guia de configuração do OpenCode']
+ };
+ $('sessionCost').textContent=actions[lang][0];
+ $('setupLink').textContent=actions[lang][1];
+ $('sessionCost').href='./session/?'+new URLSearchParams({model:m.id,lang});
+ $('setupLink').href=outbound(lang,m.id,'setup');
  $('view').hidden=false;
 }
 $('models').addEventListener('change',()=>{history.pushState(null,'',permalink($('models').value));show()});
