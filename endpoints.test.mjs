@@ -42,9 +42,19 @@ for (const requested of [...Object.keys(expected), '__proto__', 'unknown']) {
     const dest=new URL(dom.docs.href)
     assert.equal(dest.origin,'https://kunavo.com')
     assert.equal(dest.pathname,(lang==='en'?'':'/'+lang)+'/docs/chat')
-    assert.equal(dest.searchParams.get('utm_campaign'),'client_paths_1217')
+    assert.equal(dest.searchParams.get('utm_campaign'),client==='llama'?'llama_tools_2044':'client_paths_1217')
     assert.equal(dest.searchParams.get('utm_content'),client)
     assert.equal(new URL(dom.trace.href).hostname,'github.com')
+    if (client === 'llama') {
+      assert.match(dom.build.textContent,/v0\.0\.83/)
+      assert.ok(dom.tip.textContent.includes('Tools models...'))
+      assert.ok(dom.tip.textContent.includes('Add tools model from OpenAI compatible provider...'))
+      assert.ok(dom.tip.textContent.includes('Kunavo...'))
+      assert.ok(dom.note.textContent.includes('/v1/models'))
+      assert.ok(dom.note.textContent.includes('Embeddings'))
+      assert.equal(dom.trace.href,'https://github.com/ggml-org/llama.vscode/releases/tag/v0.0.83')
+      assert.doesNotMatch(dom.explain.textContent, /proposed|候选版本|提案中/)
+    }
     const check=mode=>{
       assert.equal(dom.base.textContent+dom.tail.textContent,prefix+(mode?'/v1/chat/completions':expected[client]))
       assert.equal(dom.receipt.classList.match,Boolean(mode))
