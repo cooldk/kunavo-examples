@@ -46,6 +46,7 @@ for (const requested of [...Object.keys(expected), '__proto__', 'unknown']) {
     assert.equal(dest.searchParams.get('utm_content'),client)
     assert.equal(new URL(dom.trace.href).hostname,'github.com')
     if (client === 'llama') {
+      assert.ok(dom.tip.textContent.includes('Add Model From Provider…'))
       assert.match(dom.build.textContent,/v0\.0\.83/)
       assert.ok(dom.tip.textContent.includes('Tools models...'))
       assert.ok(dom.tip.textContent.includes('Add tools model from OpenAI compatible provider...'))

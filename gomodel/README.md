@@ -2,11 +2,20 @@
 
 We operate Kunavo. We used Codex to prepare this guide and test the gateway against a local fixture.
 
-[GoModel v0.2.14](https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.14) can route Kunavo requests using its [custom OpenAI provider](https://github.com/ENTERPILOT/GoModel/blob/v0.2.14/config/config.example.yaml#L933-L937). Give the provider a local name, `kunavo`, and select the model IDs you want to expose. An unfiltered list can include image, video and music IDs.
+[GoModel v0.2.15](https://github.com/ENTERPILOT/GoModel/releases/tag/v0.2.15) can route Kunavo requests using its [custom OpenAI provider](https://github.com/ENTERPILOT/GoModel/blob/v0.2.15/config/config.example.yaml#L938-L942). Give the provider a local name, `kunavo`, and select the model IDs you want to expose. An unfiltered list can include image, video and music IDs.
 
 [Open the interactive configuration guide](https://cooldk.github.io/kunavo-examples/gomodel/) to select chat IDs, copy the YAML and preview the client names. The page never asks for either key.
 
 For a local experiment, see [OpenCode model aliases](loopback/README.md) and [two 404s from Codex CLI](loopback/responses.md). Both exercises use actual clients, a loopback-only gateway build and a synthetic upstream. Neither needs an account or live key.
+
+## Choose your build
+
+| GoModel build | Adapter | Model discovery |
+| --- | --- | --- |
+| v0.2.14 or v0.2.15 | `type: openai` | Use an explicit chat allowlist to exclude media IDs. |
+| [76fa784 on main](https://github.com/ENTERPILOT/GoModel/commit/76fa78453cd453ea14cc1d1efb43d802a695ca96) | `type: kunavo` | Skips media entries in the mixed catalog. You can still restrict the visible IDs with the same allowlist. |
+
+Version 0.2.15 predates [the adapter merge](https://github.com/ENTERPILOT/GoModel/pull/1779) by one commit. Check [your build](https://github.com/ENTERPILOT/GoModel/releases) before using the native type. To adapt the YAML below for commit 76fa784, change only the `type` line. Both examples use a server-side `KUNAVO_TOKEN` reference and the same two model IDs. The client key is issued by GoModel.
 
 ## Configure the gateway
 
@@ -51,6 +60,8 @@ If an image ID is absent from the two-model list, a local `model_not_found` is e
 
 ## What we tested
 
+On December 24, 2026 (Beijing time), we compared two local builds from `6441ef5` (v0.2.15, compatible) and `76fa784` (native). Both used the project's dashboard stub, a loopback-only listener and a mock upstream URL. OpenCode 2.6.7 sent the two expected streaming requests in each run. A missing local selector, an unknown model ID, an excluded media ID and a wrong gateway key sent zero requests to the mock. These tests did not contact a real inference service.
+
 We built the gateway from v0.2.14 and [main at 19e6863](https://github.com/ENTERPILOT/GoModel/commit/19e68632dc2854360fa383f49b4288433f2aeeaf) and used a loopback upstream with synthetic keys. Ordinary and streaming [Chat Completions and Responses](https://gomodel.enterpilot.io/docs/advanced/api-endpoints) reached the matching paths with `claude-haiku-4-5`. The chat stream preserved the usage frame before `[DONE]`.
 
-Our December 17, 2026 fixture used 47 public catalog entries. Generic discovery listed all 47. An allowlist generated from the chat filter listed 23 and rejected an image ID locally with `404 model_not_found`. The proposed [native adapter in PR #1779](https://github.com/ENTERPILOT/GoModel/pull/1779) also selected 23 automatically in a separate test. That PR was open at test time. The configuration above works independently of it. We did not run live inference.
+Our December 17, 2026 fixture used 47 public catalog entries. Generic discovery listed all 47. An allowlist generated from the chat filter listed 23 and rejected an image ID locally with `404 model_not_found`. The [native adapter in PR #1779](https://github.com/ENTERPILOT/GoModel/pull/1779) also selected 23 automatically in a separate test. The adapter is now on main. The configuration above works independently of it. We did not run live inference.

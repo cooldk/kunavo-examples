@@ -133,7 +133,7 @@ Choose the base URL by client. Each SDK appends its own path.
 
 ## Using it from a tool instead of from code
 
-[Route chat through GoModel v0.2.14](gomodel/) with two allowed model IDs. Keep the upstream key on the gateway and check the names visible to the client.
+[Compare GoModel v0.2.15 and its native Kunavo adapter on main](gomodel/) with two allowed model IDs. Keep the upstream key on the gateway and check the names visible to the client.
 
 [Check the installed ChunkHound or Gortex preset](code-search/) before adding a key. Compare published packages with source builds, detect a custom Gortex override and replay a three-turn agent search over local TLS.
 
