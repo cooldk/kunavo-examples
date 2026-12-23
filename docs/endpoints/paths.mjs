@@ -27,23 +27,23 @@ const cases = {
     link: source+'deepchat-routing/'
   },
   llama: {
-    build: 'llama.vscode  ·  PR #292  ·  445de5a',
-    field: t('Chat endpoint','Chat 端点','Chat の接続先'),
-    tip: t('Keep llama-vscode.ai_api_version at v1. Compare a manual endpoint with the proposed Kunavo preset.',
-      '保留 llama-vscode.ai_api_version 的 v1 设置。对比手填地址和提议中的 Kunavo 预设。',
-      'llama-vscode.ai_api_version は v1 のままです。手動入力と提案中の Kunavo プリセットを比較します。'),
+    build: 'llama.vscode  ·  v0.0.83  ·  29c3a0c',
+    field: t('Tools model endpoint','工具模型端点','ツールモデルの接続先'),
+    tip: t('Open Tools models... → Add tools model from OpenAI compatible provider... → Kunavo... and keep llama-vscode.ai_api_version at v1.',
+      '依次选择 Tools models... → Add tools model from OpenAI compatible provider... → Kunavo...。保留 llama-vscode.ai_api_version 的 v1 设置。',
+      'Tools models... → Add tools model from OpenAI compatible provider... → Kunavo... の順に選びます。llama-vscode.ai_api_version は v1 のままです。'),
     options: [
-      [v1,v1,'/v1'+suffix,t('The version appears twice. This manual setting also sent model discovery to /v1/v1/models.',
-        '版本号重复了。这种手填方式也会把模型发现请求发往 /v1/v1/models。',
-        'バージョンが重複します。この設定ではモデル一覧の取得先も /v1/v1/models になりました。')],
-      [host,host,'/v1'+suffix,t('The extension adds the version. This is the path we observed for Generate Commit Message in the proposed build.',
-        '扩展会添加版本号。这是候选版本在生成提交信息时使用的路径。',
-        '拡張機能がバージョンを加えます。提案中のビルドでコミットメッセージを生成した際の送信先です。')]
+      [v1,v1,'/v1'+suffix,t('A custom base ending in /v1 repeats the version. Use the preset or the host alone.',
+        '手填以 /v1 结尾的地址会重复版本号。请使用预设或仅填写主机地址。',
+        '接続先の末尾に /v1 を含めると重複します。プリセットかホストだけを指定してください。')],
+      [host,host,'/v1'+suffix,t('The preset uses the host alone. With no Chat model or Chat endpoint set, Generate Commit Message used the Tools model in our local test.',
+        '预设只带主机地址。未选择 Chat 模型且 Chat 端点为空时，生成提交信息在本地测试中使用了工具模型。',
+        'プリセットはホストのみです。Chat モデルも接続先も未設定の場合、ローカルテストでコミットメッセージ生成は Tools モデルを使いました。')]
     ],
-    note: t('Generate Commit Message can send staged or unstaged changes to the provider. Use synthetic edits in a disposable repository. Chat with AI opens a web view. Inline completion has separate settings.',
-      '生成提交信息可能把暂存或未暂存的改动发给服务商。请用临时仓库和虚构内容测试。Chat with AI 打开网页视图，行内补全另有设置。',
-      'コミットメッセージ生成はステージ済みまたは未ステージの差分を送信する場合があります。使い捨てのリポジトリで架空の差分を使ってください。Chat with AI は Web ビューを開きます。インライン補完には別の設定があります。'),
-    link:'https://github.com/ggml-org/llama.vscode/pull/292'
+    note: t('The Tools picker lists chat-capable entries from /v1/models. The Kunavo preset is absent from Chat, Embeddings and Completion. Commit generation can share staged or unstaged edits with the provider. Test with a synthetic diff.',
+      '工具模型菜单从 /v1/models 中筛选聊天模型。Chat、Embeddings 和 Completion 菜单中没有 Kunavo 预设。生成提交信息可能把已暂存或未暂存的改动发给服务商，建议用虚构改动测试。',
+      'Tools の一覧には /v1/models のチャット用モデルが表示されます。Chat、Embeddings、Completion に Kunavo はありません。コミット生成でステージ済みまたは未ステージの差分が送信されるため、架空の差分で試してください。'),
+    link:'https://github.com/ggml-org/llama.vscode/releases/tag/v0.0.83'
   },
   aiplug: {
     build: 'AIPlug 0.2.5  ·  openai-compatible',
@@ -91,9 +91,9 @@ for(const a of document.querySelectorAll('#choices a')) {
   if(a.dataset.id===client) a.setAttribute('aria-current','page')
 }
 el('ids').href='../routes/?lang='+lang+(client==='llama'?'':'&client='+client)
-el('docs').href='https://kunavo.com'+(lang==='en'?'':'/'+lang)+'/docs/chat?utm_source=github_pages&utm_medium=referral&utm_campaign=client_paths_1217&utm_content='+client
+el('docs').href='https://kunavo.com'+(lang==='en'?'':'/'+lang)+'/docs/chat?utm_source=github_pages&utm_medium=referral&utm_campaign='+(client==='llama'?'llama_tools_2044':'client_paths_1217')+'&utm_content='+client
 el('trace').href=item.link
-el('trace').textContent=client==='llama'?t('Inspect PR #292 ↗','查看 PR #292 ↗','PR #292 を確認 ↗'):t('Run the local example ↗','运行本地示例 ↗','ローカルで試す ↗')
+el('trace').textContent=client==='llama'?t('View v0.0.83 ↗','查看 v0.0.83 ↗','v0.0.83 を確認 ↗'):t('Run the local example ↗','运行本地示例 ↗','ローカルで試す ↗')
 const buttons=[el('opt1'),el('opt2')]
 function show(mode){
   const [,base,tail,explanation]=item.options[mode]
