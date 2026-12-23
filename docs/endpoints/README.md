@@ -18,6 +18,8 @@ The target in this exercise is a Chat Completions endpoint at `/v1/chat/completi
 
 ### Verify the llama.vscode setup
 
+The [maintainer’s shortcut](https://github.com/ggml-org/llama.vscode/pull/292#issuecomment-8007498566) starts in the agent chat. Open **… → Add Model From Provider… → Kunavo...**. The [shortcut handler](https://github.com/ggml-org/llama.vscode/blob/29c3a0c0f0f0b1354bde84b2657eb99bec888caa/src/llama-webview-provider.ts#L324-L331) opens the same Tools picker as the longer route above. This is separate from the Chat model settings.
+
 1. Confirm that the installed extension is 0.0.83. Keep `llama-vscode.ai_api_version` at `v1`. The preset sets `https://api.kunavo.com`. The extension adds `/v1/models` for discovery.
 2. Use the Tools menu for the preset, even though it [selects records marked as chat](https://github.com/ggml-org/llama.vscode/blob/29c3a0c0f0f0b1354bde84b2657eb99bec888caa/src/constants.ts#L530-L535). Enter the key only in the extension's masked prompt. The Chat, Embeddings and Completion menus omit the preset.
 3. [Generate Commit Message](https://github.com/ggml-org/llama.vscode/blob/29c3a0c0f0f0b1354bde84b2657eb99bec888caa/src/git.ts#L14-L27) can use the Tools model when no Chat model is selected and the Chat endpoint is empty. A separate Chat configuration can take precedence. Use a disposable project with invented changes. Live commit generation may send changes to the provider and incur charges.

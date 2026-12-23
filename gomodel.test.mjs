@@ -1,3 +1,4 @@
+import vm from 'node:vm';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -40,7 +41,64 @@ test('the OpenCode example hands off the allowlisted gateway ID',()=>{
   assert.match(guide,/href="#opencode"/);
   assert.ok(guide.includes('kunavo/claude-haiku-4-5'));
   const url=new URL(guide.match(/href="(https:\/\/kunavo\.com\/docs\/integrations\/gomodel[^"]+)"/)[1].replaceAll('&amp;','&'));
-  assert.equal(url.searchParams.get('utm_campaign'),'gm_cli_1522');
+  assert.equal(url.searchParams.get('utm_campaign'),'gm_route_2044');
   assert.equal(url.searchParams.get('utm_source'),'github_pages');
   assert.equal(url.searchParams.get('utm_medium'),'referral');
+});
+
+test('a new guide starts on the released adapter, even with script disabled', () => {
+  assert.match(block('yaml'), /^providers:\n  kunavo:\n    type: openai\n/);
+  assert.match(guide, /v0\.2\.15/);
+  assert.match(guide, /76fa78453cd453ea14cc1d1efb43d802a695ca96/);
+  assert.match(guide, /id="released" aria-pressed="true"/);
+  assert.match(guide, /id="native" aria-pressed="false"/);
+  assert.match(guide, /<div id="build" hidden>/);
+});
+
+test('changing build keeps the allowlist, client IDs, key reference and active model', () => {
+  const boxes = [];
+  function element() {
+    return {
+      append() {},
+      addEventListener(name, action) { this[name]=action },
+      setAttribute(name, value) { this[name]=value }
+    };
+  }
+  const elements = Object.fromEntries([...guide.matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],element()]));
+  elements.yaml.textContent = block('yaml');
+  const document = {
+    getElementById: id=>elements[id],
+    createTextNode: text=>text,
+    createElement: tag=>{
+      const el=element();
+      if(tag==='input') boxes.push(el);
+      return el;
+    },
+    querySelectorAll: ()=>[]
+  };
+  vm.runInNewContext(script, { document });
+  assert.equal(elements.build.hidden,false);
+  assert.equal(elements.yaml.textContent,block('yaml'));
+  assert.equal(boxes.length,23);
+  for (const choice of boxes) {
+    for (const b of boxes) b.checked=b===choice;
+    choice.change();
+    for(const build of ['native','released']) {
+      elements[build].click();
+      assert.equal(elements[build]['aria-pressed'],'true');
+      const type=build==='released'?'openai':'kunavo';
+      assert.equal(elements.yaml.textContent,
+        block('yaml').split('      - ')[0].replace('type: openai','type: '+type)+'      - '+choice.value);
+      assert.equal(elements.expected.textContent,'kunavo/'+choice.value);
+      assert.equal(elements['client-id'].textContent,'kunavo/'+choice.value);
+      assert.equal(elements['upstream-id'].textContent,choice.value);
+      assert.equal(choice.disabled,true);
+    }
+  }
+  elements.native.click();
+  elements.reset.click();
+  assert.equal(elements.yaml.textContent,block('yaml').replace('type: openai','type: kunavo'));
+  assert.equal(elements.expected.textContent,block('expected'));
+  elements.released.click();
+  assert.equal(elements.yaml.textContent,block('yaml'));
 });

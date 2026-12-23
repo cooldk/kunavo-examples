@@ -29,9 +29,9 @@ const cases = {
   llama: {
     build: 'llama.vscode  ·  v0.0.83  ·  29c3a0c',
     field: t('Tools model endpoint','工具模型端点','ツールモデルの接続先'),
-    tip: t('Open Tools models... → Add tools model from OpenAI compatible provider... → Kunavo... and keep llama-vscode.ai_api_version at v1.',
-      '依次选择 Tools models... → Add tools model from OpenAI compatible provider... → Kunavo...。保留 llama-vscode.ai_api_version 的 v1 设置。',
-      'Tools models... → Add tools model from OpenAI compatible provider... → Kunavo... の順に選びます。llama-vscode.ai_api_version は v1 のままです。'),
+    tip: t('In the agent chat, open … → Add Model From Provider… → Kunavo... or use Tools models... → Add tools model from OpenAI compatible provider... and keep the API version at v1.',
+      '在智能体对话中选择 … → Add Model From Provider… → Kunavo...。也可通过 Tools models... → Add tools model from OpenAI compatible provider... 进入。保留 v1。',
+      'エージェントのチャットで … → Add Model From Provider… → Kunavo... を選びます。Tools models... → Add tools model from OpenAI compatible provider... も利用できます。API バージョンは v1 のままにします。'),
     options: [
       [v1,v1,'/v1'+suffix,t('A custom base ending in /v1 repeats the version. Use the preset or the host alone.',
         '手填以 /v1 结尾的地址会重复版本号。请使用预设或仅填写主机地址。',
