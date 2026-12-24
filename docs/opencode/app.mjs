@@ -139,6 +139,8 @@ function show(){
   'pt-BR':['Estimar o custo do histórico','Guia de configuração do OpenCode']
  };
  $('sessionCost').textContent=actions[lang][0];
+ $('cacheCost').textContent={en:'Check cache read pricing',zh:'核对缓存读取的费用',ja:'キャッシュの読み取り料金を確認','pt-BR':'Conferir custos de cache'}[lang];
+ $('cacheCost').href='./cache/?'+new URLSearchParams({model:m.id,lang});
  $('setupLink').textContent=actions[lang][1];
  $('sessionCost').href='./session/?'+new URLSearchParams({model:m.id,lang});
  $('setupLink').href=outbound(lang,m.id,'setup');

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Cache reads and context tiers | OpenCode cost lab</title>
+<meta name="description" content="Move one cached token across a pricing boundary. Compare three OpenCode examples locally and export the exact calculation as CSV.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/cache/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./view.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../../"><img src="../../mark.svg" width="30" height="30" alt="">Kunavo <span>Examples</span></a>
+ <nav aria-label="Language"><a lang="en" href="./">EN</a><a lang="zh" href="?lang=zh">中文</a><a lang="ja" href="?lang=ja">日本語</a><a lang="pt-BR" href="?lang=pt-BR">PT-BR</a></nav>
+</div></header>
+<main class="wrap">
+ <div class="eyebrow">OpenCode &nbsp; / &nbsp; <span data-k="lab">Cost lab</span></div>
+ <h1 data-k="title">What changes when you read one more token?</h1>
+ <p class="lead" data-k="lead">Try three requests with the same output. Count both fresh and cached input before checking the price tier.</p>
+ <noscript>Use JavaScript to change the example, or <a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode/cache">run the offline calculation</a>.</noscript>
+ <section id="demo" hidden>
+  <div class="control">
+    <label><span data-k="model">Model</span><select id="model"></select></label>
+    <div class="choose"><label for="reads"><span data-k="reads">Cached input in A</span><output id="count" for="reads"></output></label>
+     <input type="range" id="reads" min="0" max="271999" step="1" value="100000"></div>
+    <button type="button" id="reset" data-k="reset">Reset</button>
+  </div>
+  <div class="overview">
+   <div class="plot">
+    <h2 data-k="compare">Cost per request</h2>
+    <p id="rule"></p>
+    <div id="legend"><span data-k="input">Fresh input</span><span data-k="cached">Cache reads</span><span data-k="output">Output</span></div>
+    <div id="chart" aria-hidden="true"></div>
+   </div>
+   <aside aria-live="polite">
+    <h2 data-k="change">Difference between B and A</h2>
+    <strong id="difference"></strong>
+    <p id="why"></p>
+    <p id="move"></p>
+   </aside>
+  </div>
+  <div class="row"><h2 data-k="detail">Inspect the counters</h2><button type="button" id="export" data-k="export">Save CSV</button></div>
+  <p class="more" data-k="more">Scroll sideways to see all token counts.</p>
+  <div class="scroll" tabindex="0"><table>
+   <thead><tr><th scope="col" data-k="step">Request</th><th scope="col">USD</th><th scope="col" data-k="input">Fresh input</th><th scope="col" data-k="cached">Cache reads</th><th scope="col" data-k="total">Total input</th><th scope="col" data-k="tier">Tier</th></tr></thead>
+   <tbody id="values"></tbody>
+  </table></div>
+  <p class="limit" data-k="limits">All cases have 1,900 output and 100 reasoning tokens, with no cache writes. Synthetic counts only. This tool makes no model requests.</p>
+  <div class="next">
+   <h2 data-k="again">Check your own session</h2>
+   <p data-k="guide">Open the plugin locally to inspect recorded counters. No transcript upload or key is needed. Actual generation uses paid API credit.</p>
+   <div class="links"><a class="primary" id="plugin" href="https://github.com/cooldk/opencode-kunavo-cost#install" data-k="plugin">Get the terminal plugin ↗</a><a id="setup" href="https://kunavo.com/docs/integrations/opencode" data-k="setup">Connect OpenCode to Kunavo ↗</a></div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><p data-k="foot">Maintained by Kunavo with Codex. Independent of OpenCode. Fixed rates from 23 December 2026. Check current prices before making calls.</p><div class="links"><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode/cache" data-k="code">Calculation and tests</a><a href="https://kunavo.com/pricing.json" data-k="rates">Current rates</a></div></div></footer>
+</body></html>
