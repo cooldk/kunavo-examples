@@ -1,5 +1,5 @@
 'use strict';
-// Chat IDs in the 2026-12-22 public pricing feed. Only these literal IDs enter the YAML.
+// Chat IDs in the 2026-12-26 public pricing feed. Only these literal IDs enter the YAML.
 const ids = [
   "claude-haiku-4-5",
   "claude-sonnet-4-6",
@@ -22,7 +22,6 @@ const ids = [
   "gpt-6-2-astra",
   "gpt-6-2-sol",
   "gpt-6-astra",
-  "gpt-6-luna",
   "gpt-6-sol"
 ];
 const get = id => document.getElementById(id);

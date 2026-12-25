@@ -8,6 +8,8 @@ We operate Kunavo. We used Codex to prepare this guide and test the gateway agai
 
 For a local experiment, see [OpenCode model aliases](loopback/README.md) and [two 404s from Codex CLI](loopback/responses.md). Both exercises use actual clients, a loopback-only gateway build and a synthetic upstream. Neither needs an account or live key.
 
+The picker uses a dated allowlist. On December 26, 2026 the [public feed](https://kunavo.com/pricing.json) showed 22 chat models and 22 media models. One ID in the earlier snapshot, `gpt-6-luna`, still appeared in a third-party catalog but was absent from that feed. We removed it from the picker. This observation does not establish why the catalogs differ. Check availability for your key before copying a configuration.
+
 ## Choose your build
 
 | GoModel build | Adapter | Model discovery |

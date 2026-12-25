@@ -79,7 +79,10 @@ test('changing build keeps the allowlist, client IDs, key reference and active m
   vm.runInNewContext(script, { document });
   assert.equal(elements.build.hidden,false);
   assert.equal(elements.yaml.textContent,block('yaml'));
-  assert.equal(boxes.length,23);
+  assert.equal(boxes.length,22);
+  assert.ok(guide.includes('These '+boxes.length+' chat IDs'));
+  assert.match(script, /2026-12-26 public pricing feed/);
+  assert.match(guide, /26 December 2026/);
   for (const choice of boxes) {
     for (const b of boxes) b.checked=b===choice;
     choice.change();
