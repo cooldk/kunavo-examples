@@ -44,6 +44,18 @@
 </div>
 <details><summary data-t="record">View the sample response fields</summary><pre tabindex="0" id="raw"></pre></details>
 </div>
+<section id="tidemark" class="help" aria-labelledby="desk-title">
+  <div class="desk-head"><h2 id="desk-title" data-t="deskTitle">Reading the Tidemark balance card</h2>
+    <a href="https://github.com/zbndev/tidemark/releases/tag/v0.6.7">Tidemark v0.6.7 ↗</a></div>
+  <p data-t="deskMeaning">Available already excludes pending holds. A key, group or account limit can still block the job. Check each remaining amount separately.</p>
+  <dl class="desk-grid" id="desk-numbers" hidden>
+    <div><dt data-t="deskWallet">Wallet</dt><dd id="desk-wallet"></dd></div>
+    <div><dt data-t="deskReserved">Reserved</dt><dd id="desk-reserved"></dd></div>
+    <div><dt data-t="deskAvailable">Available</dt><dd id="desk-available"></dd></div>
+  </dl>
+  <p data-t="deskSetup">In Tidemark on Linux or Windows, choose Add provider → Kunavo. Only enter your key in a trusted installation. Balance checks are free, but the key can also authorize paid requests. This example uses simulated values and never takes a key.</p>
+  <a id="desk-guide" href="https://kunavo.com/docs/authentication#api-keys" data-t="deskGuide">Create and restrict a separate key →</a>
+</section>
 <section class="help"><h2 data-t="next">When a field is missing</h2><p data-t="notes">An explicit null means no cap. Missing fields are unknown. Kunavo MCP 0.1.0 omits the shared group limit. Check the API response before relying on it.</p>
 <a id="guide" href="https://kunavo.com/docs/usage#balance" data-t="guide">Read the balance API documentation →</a></section>
 <footer><p data-t="disclosure">Kunavo's operator built this example with Codex. Synthetic USD amounts only. The simulator runs locally without an API key, model request or payment.</p>

@@ -66,3 +66,16 @@ footer p{max-width:700px}
 footer a{flex-shrink:0}
 @media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}.wrap{width:calc(100% - 32px)}header .wrap{height:61px}.overline{margin-top:25px}.inputs,.check,.help{padding:18px}.lead{font-size:16px}.hold{margin-top:12px}.formula{margin-top:14px}.formula strong{font-size:17px}.amount{margin-top:3px}#cost{font-size:33px}#scenarios{margin:20px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:7px}#scenarios button{padding:7px 10px;font-size:13px}footer{flex-direction:column;gap:12px}.metric .row{font-size:13px}}
 @media(max-width:430px){.brand span{display:none}nav a{padding:5px 8px}h1{font-size:31px}.overline{font-size:11px;gap:7px}.hold{font-size:16px}}
+#tidemark{margin-bottom:14px;scroll-margin-top:18px}
+.desk-head{display:flex;gap:6px 20px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.desk-head a{font-size:14px}
+.desk-grid:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0;gap:1px;border-radius:12px;overflow:hidden;background:var(--line)}
+.desk-grid div{padding:13px 16px;background:#f6f8fd}
+.desk-grid div:last-child{color:var(--jade);background:#eff9f6}
+.desk-grid dt{font-size:14px}
+.desk-grid dd{margin:1px 0 0;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:510px){
+  .desk-grid:not([hidden]){grid-template-columns:1fr}
+  .desk-grid div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px}
+  .desk-grid dd{font-size:17px}
+}

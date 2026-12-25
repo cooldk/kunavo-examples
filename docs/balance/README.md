@@ -17,3 +17,9 @@ The lab displays **selected fields** from a [balance response](https://kunavo.co
 Run `node --test balance.test.mjs` at the repository root. The [tests](../../balance.test.mjs) include the 900 combinations offered by the four examples, all fifteen estimate values and all fifteen hold values. There are separate cases for equal amounts, zero limits, missing fields and unreadable values.
 
 To try the sliders locally, serve the `docs` directory with `python3 -m http.server 8090 --bind 127.0.0.1 --directory docs` and open the `/balance/` path in a browser. This does not need a real response body. Never share a live API key or a customer's balance.
+
+## Seeing these fields in Tidemark
+
+[Tidemark v0.6.7](https://github.com/zbndev/tidemark/releases/tag/v0.6.7) includes the Kunavo provider. In [the simulator](https://cooldk.github.io/kunavo-examples/balance/?example=group#tidemark), change the amount held. The wallet stays at $14 while Available falls. The remaining group limit stays at $2 throughout that example. A top-up alone cannot increase a monthly spending limit.
+
+Use **Add provider → Kunavo** in a trusted Linux or Windows installation. The balance request is free. A normal API key can also authorize paid calls, so use a separate restricted key. The wallet is shared across the account. Avoid posting the results. This page uses synthetic data only. It neither connects to the desktop app nor accepts a key.
