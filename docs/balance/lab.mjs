@@ -13,6 +13,13 @@ const strings={
     caveat:'A live request can still be declined.'
   },
   zh:{
+    deskTitle:"读懂 Tidemark 余额卡片",
+    deskMeaning:"可用余额已经扣除任务预留款。即使余额充足，密钥、密钥组或账户的月度限额也可能阻止这笔请求。请逐项核对剩余额度。",
+    deskWallet:"钱包余额",
+    deskReserved:"任务预留",
+    deskAvailable:"可用余额",
+    deskSetup:"在 Linux 或 Windows 上打开 Tidemark，选择 Add provider → Kunavo。只在可信的安装版本中填写密钥。查询余额免费，但同一密钥也能发起付费请求。此页仅使用模拟金额，不接收密钥。",
+    deskGuide:"创建独立密钥并设置限制 →",
     topic:'API 费用',title:'钱包有 14 美元，5 美元的任务为何超限？',
     lead:'未结束的任务会占用余额。密钥、共享组和账户还可能各有月度限额。切换示例，查看哪一项会限制这次请求。',
     keyCase:'密钥限额',groupCase:'共享组限额',holdsCase:'任务占款',missingCase:'字段缺失',
@@ -28,6 +35,13 @@ const strings={
     gap:'相差',tight:'最小可用金额',margin:'最低的一项已经没有余量。',caveat:'实际执行仍取决于服务端检查。'
   },
   id:{
+    deskTitle:"Membaca kartu saldo Tidemark",
+    deskMeaning:"Saldo tersedia sudah dikurangi dana yang ditahan. Batas bulanan kunci, grup atau akun masih bisa menghalangi permintaan. Periksa sisa setiap batas secara terpisah.",
+    deskWallet:"Saldo dompet",
+    deskReserved:"Dana ditahan",
+    deskAvailable:"Tersedia",
+    deskSetup:"Di Tidemark untuk Linux atau Windows, pilih Add provider → Kunavo. Masukkan kunci hanya pada instalasi tepercaya. Pemeriksaan saldo gratis, tetapi kunci juga dapat dipakai untuk permintaan berbayar. Halaman ini hanya memakai data simulasi dan tidak menerima kunci.",
+    deskGuide:"Buat kunci terpisah dan tetapkan batas →",
     topic:'Biaya API',title:'Saldo $14, mengapa tugas $5 bisa melewati batas?',
     lead:'Tugas yang sedang berjalan menahan sebagian saldo. Kunci, grup, dan akun bisa memiliki batas bulanan masing-masing. Coba contoh berikut.',
     keyCase:'Batas kunci',groupCase:'Grup bersama',holdsCase:'Dana tertahan',missingCase:'Data tidak ada',
@@ -58,6 +72,10 @@ const guide=new URL((lang==='en'?'':'/'+lang)+'/docs/usage','https://kunavo.com/
 guide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'balance_lab_0038',utm_content:lang});
 guide.hash='balance';
 $('guide').href=guide.href;
+const deskGuide=new URL((lang==='en'?'':'/'+lang)+'/docs/authentication','https://kunavo.com/');
+deskGuide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'tidemark_balance_0027',utm_content:lang});
+deskGuide.hash='api-keys';
+$('desk-guide').href=deskGuide.href;
 let mode='key';
 const buttons=[...document.querySelectorAll('[data-mode]')];
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
@@ -67,6 +85,10 @@ function render(){
   const held=Number($('held').value)*100;
   const data=snapshot(mode,held);
   const check=compare(data,estimate);
+  $('desk-wallet').textContent=money(wallet);
+  $('desk-reserved').textContent=money(held);
+  $('desk-available').textContent=money(check.values.available);
+  $('desk-numbers').hidden=false;
   $('hold').textContent=money(held);
   $('cost').textContent=money(estimate);
   $('math').textContent=money(wallet)+' − '+money(held)+' = '+money(wallet-held);
