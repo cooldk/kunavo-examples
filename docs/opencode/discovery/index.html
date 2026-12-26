@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Why is my OpenCode model missing? · Kunavo Examples</title>
+<meta name="description" content="Compare model discovery in OpenCode 1.19.6 and 2.6.7. In six local gateway traces, even a 404 can leave a zero exit status. No key needed.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/discovery/">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg">
+<link rel="stylesheet" href="layout.css">
+<script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+<header><div class="wrap header"><a class="brand" href="../"><img src="../../mark.svg" alt="" height="25" width="25">Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a href="./" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ko" lang="ko">한국어</a><a href="?lang=pt-BR" lang="pt-BR">PT-BR</a></nav>
+</div></header>
+<main class="wrap">
+<p class="label">OPENCODE &nbsp; / &nbsp; MODEL DISCOVERY &nbsp; · &nbsp; 2026-12-27</p>
+<h1 data-t="heading">Why is my model missing?</h1>
+<p class="intro" data-t="intro">A gateway returned 404, yet OpenCode exited with code 0. See how a manual model can make the list look healthy.</p>
+<p class="credit" data-t="credit">I operate Kunavo. I ran these checks with Codex using mock data. No key or model call is needed here.</p>
+<noscript>The 2.6.7 CLI rejects --refresh. Use opencode models --standalone and check actual IDs. See the linked source for the six recorded examples.</noscript>
+<section id="replay">
+<h2><span>01</span><b data-t="replay">Replay a gateway response</b></h2>
+<div id="modes" role="group" aria-label="Gateway scenario"></div>
+<div class="panel">
+<div class="run">
+<div class="terminal"><strong>opencode models --standalone</strong><span id="exit">exit 0</span></div>
+<div class="metrics" aria-live="polite" aria-atomic="true">
+<div><small data-t="endpoint">List request</small><code id="http"></code></div>
+<div><small data-t="active">Discovered</small><em id="dynamic"></em></div>
+<div><small data-t="manual">Manual</small><em id="fixed"></em></div>
+</div>
+<p id="result" role="status"></p>
+<div id="models"></div>
+</div>
+<div class="code">
+<div class="row"><strong>opencode.json</strong><button type="button" id="copy" data-t="copy">Copy JSON</button></div>
+<pre tabindex="0"><code id="config"></code></pre>
+</div>
+</div>
+<p class="note" data-t="note">Local fixture only. Port 8080 is an example. Replace it with the port of a gateway you control. Merge the provider into your config and keep any existing entries. This page never sends the request.</p>
+</section>
+<section>
+<h2><span>02</span><b data-t="compare">Check the version before refreshing</b></h2>
+<p data-t="step">Run opencode --version and opencode models --help first. The built-in Kunavo catalog and a custom gateway are separate.</p>
+<div class="pair" id="versions"></div>
+<p class="note" data-t="evidence">macOS arm64, isolated profiles, built-in catalogs and a dummy key. The live price feed listed 22 chat models. A catalog entry cannot prove access for your key.</p>
+</section>
+<aside>
+<h2 data-t="next">Before spending credit</h2>
+<p data-t="how">Check the exact model ID, endpoint and account limits. The OpenCode list does not verify which requests will succeed. Real generation uses prepaid funds.</p>
+<div class="links"><a id="rates" href="https://kunavo.com/models/gpt-6-2-sol" data-t="rates">GPT-6.2 Sol rates &amp; API example →</a>
+<a href="../cache/" id="lab" data-t="lab">Try the local cache cost lab →</a></div>
+</aside>
+<footer><a data-t="source" href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode/discovery">Source and replay notes</a>
+<a data-t="docs" href="https://github.com/anomalyco/opencode/blob/v2.6.7/services/site/src/docs/content/providers.mdx#L959-L1005">OpenCode provider reference</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-27",
+  "platform": "macOS arm64",
+  "versions": [
+    {
+      "version": "1.19.6",
+      "count": 16,
+      "found": false
+    },
+    {
+      "version": "2.6.7",
+      "count": 23,
+      "found": true
+    }
+  ],
+  "observations": [
+    {
+      "test": "default",
+      "rc": 0,
+      "rows": [
+        "gatewaylab/lab-extra",
+        "gatewaylab/lab-model"
+      ],
+      "gets": [
+        [
+          "/openai/v1/models",
+          false
+        ]
+      ],
+      "posts": 0
+    },
+    {
+      "test": "override",
+      "rc": 0,
+      "rows": [
+        "gatewaylab/lab-extra",
+        "gatewaylab/lab-model"
+      ],
+      "gets": [
+        [
+          "/models",
+          false
+        ]
+      ],
+      "posts": 0
+    },
+    {
+      "test": "static",
+      "rc": 0,
+      "rows": [
+        "gatewaylab/custom",
+        "gatewaylab/lab-extra",
+        "gatewaylab/lab-model"
+      ],
+      "gets": [
+        [
+          "/openai/v1/models",
+          false
+        ]
+      ],
+      "posts": 0
+    },
+    {
+      "test": "custom-404",
+      "rc": 0,
+      "rows": [
+        "gatewaylab/custom"
+      ],
+      "gets": [
+        [
+          "/openai/v1/models",
+          false
+        ]
+      ],
+      "posts": 0
+    },
+    {
+      "test": "off",
+      "rc": 0,
+      "rows": [
+        "gatewaylab/custom"
+      ],
+      "gets": [],
+      "posts": 0
+    },
+    {
+      "test": "badpath",
+      "rc": 0,
+      "rows": [],
+      "gets": [
+        [
+          "/openai/v1/models",
+          false
+        ]
+      ],
+      "posts": 0
+    }
+  ]
+}

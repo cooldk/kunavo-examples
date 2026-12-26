@@ -74,6 +74,12 @@ const params=new URLSearchParams(location.search);
 const lang=['zh','ja','pt-BR'].includes(params.get('lang'))?params.get('lang'):'en';
 const t={...translations[lang],...catalogText[lang],...fileText[lang]};
 document.documentElement.lang=lang;
+const discoveryLink=document.getElementById('discoveryGuide');
+if(discoveryLink){
+ const label={zh:'为什么返回 404 后列表里仍有模型？',ja:'404 が返ってもモデルが一覧に残る理由（英語）','pt-BR':'Por que um modelo ainda aparece após o erro 404?'};
+ if(label[lang])discoveryLink.textContent=label[lang];
+ if(lang==='zh'||lang==='pt-BR')discoveryLink.href='discovery/?lang='+lang;
+}
 for(const e of document.querySelectorAll('[data-k]')) if(t[e.dataset.k])e.textContent=t[e.dataset.k];
 for(const m of models)$('models').add(new Option(m.name,m.id));
 function permalink(id,l=lang) {
