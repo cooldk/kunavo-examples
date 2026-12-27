@@ -129,7 +129,7 @@ function render(){
   $('raw').textContent=JSON.stringify(data,null,2);
   for(const n of buttons)n.setAttribute('aria-pressed',String(n.dataset.mode===mode));
   for(const a of document.querySelectorAll('nav a')){
-    a.href='?'+new URLSearchParams({lang:a.lang,example:mode});
+    a.href=linkTo(a.lang);
     if(a.lang===lang)a.setAttribute('aria-current','page');
   }
   $('verdict').textContent=t[check.result];
@@ -161,13 +161,20 @@ function render(){
     return item;
   }));
 }
+function linkTo(language){
+  const part=['#claudebar','#tidemark'].includes(location.hash)?location.hash:'';
+  return '?'+new URLSearchParams({lang:language,example:mode})+part;
+}
 function select(value){
   mode=Object.hasOwn(presets,value)?value:'key';
   $('amount').value='5';
   $('held').value=String(presets[mode].held/100);
   render();
 }
-for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.mode));
+for(const b of buttons)b.addEventListener('click',()=>{
+  select(b.dataset.mode);
+  if(location.protocol==='http:'||location.protocol==='https:')history.replaceState(null,'',linkTo(lang));
+});
 for(const id of ['amount','held'])$(id).addEventListener('input',render);
 $('reset').addEventListener('click',()=>select(mode));
 select(new URLSearchParams(location.search).get('example'));
