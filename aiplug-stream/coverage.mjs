@@ -1,6 +1,8 @@
-// Offline diagnostic for AIPlug 0.2.5 and the parser candidate. Every response ends normally.
+// Offline diagnostic for AIPlug 0.2.5 and 0.3.2. Every response ends normally.
 import assert from 'node:assert/strict';
-import { AIPlug, createLLMAdapter } from 'aiplug';
+const baseline = process.argv.includes('--expect-025');
+const { AIPlug, createLLMAdapter } = baseline ? await import('aiplug-baseline') : await import('aiplug');
+console.log('Coverage on AIPlug', baseline ? '0.2.5' : '0.3.2');
 
 const model = 'fixture';
 const messages = [{ role: 'user', content: 'hi' }];

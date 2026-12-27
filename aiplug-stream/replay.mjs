@@ -1,12 +1,17 @@
 // Local fixture. Run next to a pinned installation of AIPlug using node replay.mjs.
 // The program performs no live requests and reads no API key.
 import assert from 'node:assert/strict';
-import { AIPlug } from 'aiplug';
+import { AIPlug as Current } from 'aiplug';
+import { AIPlug as Previous } from 'aiplug-baseline';
 
 const model = 'fixture';
 const args = process.argv.slice(2);
+const baseline = args.includes('--expect-025');
+const AIPlug = baseline ? Previous : Current;
+assert.ok(!baseline || !args.includes('--check'), 'Choose one release at a time');
+console.log('AIPlug', baseline ? '0.2.5' : '0.3.2');
 const transport = args.find(s => !s.startsWith('--')) || 'openai-compatible';
-assert.ok(['openai', 'openai-compatible', 'kunavo'].includes(transport));
+assert.ok(['openai', 'openai-compatible'].includes(transport));
 const client = new AIPlug({
   transport,
   baseURL: 'https://local.invalid/v1',
