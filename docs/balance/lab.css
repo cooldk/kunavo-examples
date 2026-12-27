@@ -79,3 +79,12 @@ footer a{flex-shrink:0}
   .desk-grid div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px}
   .desk-grid dd{font-size:17px}
 }
+
+#claudebar,#tidemark{scroll-margin-top:20px;margin-bottom:16px}
+.mac-grid{display:grid;grid-template-columns:minmax(225px,.93fr) 1.1fr;gap:24px;align-items:center;margin-top:16px}
+.mac-grid figure{margin:0}
+.mac-grid img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.mac-grid figcaption{font-size:13px;color:var(--muted);margin:8px 2px}
+html:lang(ko) :is(h1,h2,p,button,label,figcaption){word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:720px){.mac-grid{grid-template-columns:1fr;gap:8px}.mac-grid figure{max-width:392px}}
+@media(max-width:470px){header .brand span{display:none}nav a{padding:5px 6px}header .wrap{gap:6px;flex-wrap:wrap;height:auto;min-height:64px;padding:10px 0}}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Wallet balance and API limits · Kunavo Examples</title>
-<meta name="description" content="Compare a job estimate with funds after holds and the remaining key, group and account limits. Explore four local examples without a key.">
+<meta name="description" content="Compare a job estimate with funds after holds and the remaining key, group and account limits. Explore five local examples without a key.">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="canonical" href="https://cooldk.github.io/kunavo-examples/balance/">
 <link rel="stylesheet" href="lab.css">
@@ -13,7 +13,7 @@
 </head>
 <body>
 <header><div class="wrap"><a href="../" class="brand"><img src="../mark.svg" alt="" width="29" height="29"> Kunavo <span>Examples</span></a>
-<nav aria-label="Language"><a href="?lang=en" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=id" lang="id">ID</a></nav></div></header>
+<nav aria-label="Language"><a href="?lang=en" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=id" lang="id">ID</a><a href="?lang=ko" lang="ko">한국어</a></nav></div></header>
 <main class="wrap">
 <div class="overline"><span></span><b data-t="topic">API BILLING</b><i></i>GET /v1/balance</div>
 <h1 data-t="title">Why can a $5 job fail with $14 left?</h1>
@@ -24,6 +24,7 @@
 <button type="button" data-mode="key" data-t="keyCase">Key limit</button>
 <button type="button" data-mode="group" data-t="groupCase">Shared group</button>
 <button type="button" data-mode="holds" data-t="holdsCase">Pending jobs</button>
+<button type="button" data-mode="paused" data-t="pausedCase">Zero key limit</button>
 <button type="button" data-mode="missing" data-t="missingCase">Missing field</button>
 </div>
 <div class="grid">
@@ -44,6 +45,17 @@
 </div>
 <details><summary data-t="record">View the sample response fields</summary><pre tabindex="0" id="raw"></pre></details>
 </div>
+<section class="help" id="claudebar" aria-labelledby="mac-title">
+  <div class="desk-head"><h2 id="mac-title" data-t="macTitle">Why does my OpenCode key say EMPTY when the wallet has funds?</h2>
+    <a href="https://github.com/tddworks/ClaudeBar/releases/tag/v0.5.43">ClaudeBar v0.5.43 ↗</a></div>
+  <div class="mac-grid">
+    <figure><img src="claudebar-zero.png" width="784" height="392" alt="" loading="lazy">
+      <figcaption data-t="macCaption">Separate test account · $100 available · $0 key limit</figcaption></figure>
+    <div><p data-t="macReading">Available shows wallet funds after holds. Key monthly shows spending against a limit. Here $0.00 of $0 means spending is paused. A top-up cannot change that ceiling.</p>
+    <p data-t="macAction">Try Zero key limit above. On macOS, enable Kunavo under Settings → Providers in ClaudeBar. Compare the same key you use in OpenCode. Only enter keys in trusted apps. This page never asks for one.</p>
+    <a id="opencode-guide" href="https://kunavo.com/docs/integrations/opencode" data-t="macGuide">Check your OpenCode setup →</a></div>
+  </div>
+</section>
 <section id="tidemark" class="help" aria-labelledby="desk-title">
   <div class="desk-head"><h2 id="desk-title" data-t="deskTitle">Reading the Tidemark balance card</h2>
     <a href="https://github.com/zbndev/tidemark/releases/tag/v0.6.7">Tidemark v0.6.7 ↗</a></div>
