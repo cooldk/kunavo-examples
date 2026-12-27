@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.19.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
-    "test": "node replay.mjs --expect-025"
+    "test": "node replay.mjs --expect-025 && node replay.mjs openai --expect-025 && node replay.mjs --check && node replay.mjs openai --check && node coverage.mjs --expect-025 && node coverage.mjs && node paths.mjs"
   },
   "dependencies": {
-    "aiplug": "0.2.5"
+    "aiplug": "0.3.2",
+    "aiplug-baseline": "npm:aiplug@0.2.5"
   }
 }
