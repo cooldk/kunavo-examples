@@ -3,6 +3,7 @@ export const presets = Object.freeze({
   key: {held:400,key:300,group:800,account:null},
   group: {held:400,key:800,group:200,account:1100},
   holds: {held:1200,key:800,group:null,account:900},
+  paused: {held:400,key:0,group:null,account:null},
   missing: {held:400,key:800,account:null}
 });
 export const fields = ['available','key','group','account'];
@@ -14,6 +15,7 @@ export function snapshot(preset,held) {
   const pick = presets[preset];
   const cap = value => value===null ? null : {remaining_usd:value/100};
   const api_key = {monthly_limit:cap(pick.key)};
+  if(preset==='paused')api_key.monthly_limit.limit_usd=0;
   if(Object.hasOwn(pick,'group'))api_key.group_monthly_limit=cap(pick.group);
   return {object:'balance',balance_usd:wallet/100,reserved_usd:held/100,
     available_usd:(wallet-held)/100,api_key,account:{monthly_cap:cap(pick.account)}};

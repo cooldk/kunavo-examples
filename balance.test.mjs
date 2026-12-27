@@ -69,3 +69,10 @@ test('the browser example cannot make background requests or submit a form',()=>
   assert.equal((html.match(/type="range"/g)||[]).length,2);
   assert.doesNotMatch(html,/<form\b|<textarea\b/i);
 });
+
+test('a paused key stays blocked even when the wallet has no holds',()=>{
+  const flow=snapshot('paused',0);
+  assert.deepEqual(flow.api_key.monthly_limit,{remaining_usd:0,limit_usd:0});
+  assert.equal(flow.available_usd,14);
+  for(const amount of [1,100,500,1400])assert.deepEqual(compare(flow,amount).short,['key']);
+});

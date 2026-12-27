@@ -1,7 +1,7 @@
 import {compare,fields,presets,snapshot,wallet} from './limits.mjs';
 
 const locale=new URLSearchParams(location.search).get('lang');
-const lang=['zh','id'].includes(locale)?locale:'en';
+const lang=['zh','id','ko'].includes(locale)?locale:'en';
 const strings={
   en:{
     names:['Available after holds','Key remaining','Group remaining','Account remaining'],
@@ -12,7 +12,33 @@ const strings={
     gap:'Short by',tight:'Smallest reported amount',margin:'No margin remains on the smallest amount.',
     caveat:'A live request can still be declined.'
   },
+  ko:{
+    pausedCase:"키 한도 0달러",macTitle:"잔액이 있는데 왜 키에 EMPTY가 뜨나요?",
+    macCaption:"별도 테스트 계정 · 사용 가능 금액 100달러 · 키 한도 0달러",
+    macReading:"Available은 보류 금액을 제외한 잔액입니다. Key monthly에는 월 한도와 사용액이 표시됩니다. $0.00 of $0는 키의 지출 한도가 0달러라는 뜻입니다. 충전해도 한도는 그대로입니다.",
+    macAction:"위에서 ‘키 한도 0달러’를 눌러 보세요. macOS에서 ClaudeBar의 Settings → Providers에서 Kunavo를 켜고 OpenCode에서 쓰는 키의 한도를 확인하세요. 키는 신뢰하는 앱에만 입력하세요. 이 페이지는 키를 요구하지 않습니다.",
+    macGuide:"OpenCode 연결 설정 확인하기 →",deskTitle:"Tidemark 잔액 카드 읽는 법",
+    deskMeaning:"Available은 보류 금액을 이미 뺀 값입니다. 키, 그룹, 계정에 설정된 월 한도별로 남은 금액을 확인하세요.",
+    deskWallet:"지갑 잔액",deskReserved:"보류 금액",deskAvailable:"사용 가능 금액",
+    deskSetup:"Linux 또는 Windows용 Tidemark에서 Add provider → Kunavo를 선택하세요. 잔액 조회는 무료지만 키로 유료 요청을 보낼 수도 있습니다. 신뢰하는 앱에만 키를 입력하세요.",
+    deskGuide:"별도 키를 만들고 한도 설정하기 →",topic:"API 요금",title:"14달러가 남았는데 왜 5달러짜리 작업이 거절될까요?",
+    lead:"처리 중인 작업 때문에 일부 금액이 보류될 수 있습니다. 키, 그룹, 계정별 월 한도도 확인해야 합니다. 예시를 바꿔 어느 금액이 부족한지 확인해 보세요.",
+    keyCase:"키 한도",groupCase:"그룹 한도",holdsCase:"처리 중인 작업",missingCase:"누락된 항목",
+    job:"예상 비용",held:"보류 금액",reset:"초기화",calc:"잔액 − 보류 금액 = 사용 가능 금액",
+    record:"응답 예시에서 관련 항목 보기",next:"응답에 항목이 없다면?",
+    notes:"null은 한도를 설정하지 않았다는 뜻입니다. 항목 자체가 없으면 한도 적용 여부를 알 수 없습니다. Kunavo MCP 0.1.0은 그룹 한도를 표시하지 않으므로 잔액 API에서 확인하세요.",
+    guide:"잔액 API 문서 보기 →",source:"소스 코드와 테스트",disclosure:"Kunavo 운영팀이 Codex와 함께 만든 예시입니다. 가상의 금액만 사용하며 계좌 조회, 모델 호출, 결제를 하지 않습니다.",
+    names:["보류 금액을 제외한 잔액","키의 남은 월 한도","그룹의 남은 월 한도","계정의 남은 월 한도"],
+    choose:"예시 선택",amount:"예상 비용(미국 달러)",missing:"확인 불가",uncapped:"한도 없음",line:"예상 비용",
+    short:"남은 금액을 초과합니다",equal:"남은 금액과 같습니다",within:"표시된 금액 이내입니다",uncertain:"확인할 항목이 남았습니다",
+    unclear:"그룹 한도가 응답에 없습니다. 먼저 그룹 한도를 확인하세요.",gap:"부족한 금액",tight:"가장 적게 남은 금액",margin:"가장 낮은 한도를 전부 사용합니다.",caveat:"실제 요청은 거절될 수 있습니다."
+  },
   zh:{
+    pausedCase:"密钥限额为零",macTitle:"钱包有余额，为什么密钥显示 EMPTY？",
+    macCaption:"另一组测试数据 · 可用 100 美元 · 密钥月限 0 美元",
+    macReading:"Available 显示扣除占款后还能用多少钱。Key monthly 显示本月已用金额和上限。$0.00 of $0 表示这把密钥不能消费，给钱包充值也不会改变限额。",
+    macAction:"在上方选择“密钥限额为零”。如使用 macOS，在 ClaudeBar 的 Settings → Providers 启用 Kunavo，核对 OpenCode 使用的同一把密钥。请只在可信应用内输入密钥，本页不收集密钥。",
+    macGuide:"核对 OpenCode 接入设置 →",
     deskTitle:"读懂 Tidemark 余额卡片",
     deskMeaning:"可用余额已经扣除任务预留款。即使余额充足，密钥、密钥组或账户的月度限额也可能阻止这笔请求。请逐项核对剩余额度。",
     deskWallet:"钱包余额",
@@ -35,6 +61,11 @@ const strings={
     gap:'相差',tight:'最小可用金额',margin:'最低的一项已经没有余量。',caveat:'实际执行仍取决于服务端检查。'
   },
   id:{
+    pausedCase:"Batas kunci nol",macTitle:"Mengapa kunci berstatus EMPTY padahal saldo masih ada?",
+    macCaption:"Contoh terpisah · Saldo tersedia USD 100 · Batas kunci USD 0",
+    macReading:"Available adalah saldo setelah dana yang ditahan dikurangi. Key monthly menunjukkan pemakaian dan batas bulanan. Jika tertulis $0.00 of $0, kunci tidak bisa digunakan untuk belanja. Isi ulang saldo tidak mengubah batas ini.",
+    macAction:"Pilih Batas kunci nol di atas. Di macOS, aktifkan Kunavo di Settings → Providers pada ClaudeBar. Periksa kunci yang sama dengan yang dipakai di OpenCode. Masukkan kunci hanya di aplikasi tepercaya. Halaman ini tidak meminta kunci.",
+    macGuide:"Periksa pengaturan OpenCode →",
     deskTitle:"Membaca kartu saldo Tidemark",
     deskMeaning:"Saldo tersedia sudah dikurangi dana yang ditahan. Batas bulanan kunci, grup atau akun masih bisa menghalangi permintaan. Periksa sisa setiap batas secara terpisah.",
     deskWallet:"Saldo dompet",
@@ -69,13 +100,16 @@ if(t.title)document.title=t.title+' · Kunavo Examples';
 $('scenarios').setAttribute('aria-label',t.choose);
 $('amount').setAttribute('aria-label',t.amount);
 const guide=new URL((lang==='en'?'':'/'+lang)+'/docs/usage','https://kunavo.com/');
-guide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'balance_lab_0038',utm_content:lang});
+if(lang!=='ko')guide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'balance_lab_0038',utm_content:lang});
 guide.hash='balance';
 $('guide').href=guide.href;
 const deskGuide=new URL((lang==='en'?'':'/'+lang)+'/docs/authentication','https://kunavo.com/');
-deskGuide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'tidemark_balance_0027',utm_content:lang});
+if(lang!=='ko')deskGuide.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'tidemark_balance_0027',utm_content:lang});
 deskGuide.hash='api-keys';
 $('desk-guide').href=deskGuide.href;
+const setup=new URL((lang==='en'?'':'/'+lang)+'/docs/integrations/opencode','https://kunavo.com/');
+setup.search=new URLSearchParams({utm_source:'github_pages',utm_medium:'referral',utm_campaign:'oc_claudebar_0409',utm_content:lang});
+$('opencode-guide').href=setup.href;
 let mode='key';
 const buttons=[...document.querySelectorAll('[data-mode]')];
 const el=(tag,text)=>{const n=document.createElement(tag);if(text)n.textContent=text;return n};
@@ -95,7 +129,7 @@ function render(){
   $('raw').textContent=JSON.stringify(data,null,2);
   for(const n of buttons)n.setAttribute('aria-pressed',String(n.dataset.mode===mode));
   for(const a of document.querySelectorAll('nav a')){
-    a.href='?'+new URLSearchParams({lang:a.lang,example:mode});
+    a.href=linkTo(a.lang);
     if(a.lang===lang)a.setAttribute('aria-current','page');
   }
   $('verdict').textContent=t[check.result];
@@ -127,13 +161,20 @@ function render(){
     return item;
   }));
 }
+function linkTo(language){
+  const part=['#claudebar','#tidemark'].includes(location.hash)?location.hash:'';
+  return '?'+new URLSearchParams({lang:language,example:mode})+part;
+}
 function select(value){
   mode=Object.hasOwn(presets,value)?value:'key';
   $('amount').value='5';
   $('held').value=String(presets[mode].held/100);
   render();
 }
-for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.mode));
+for(const b of buttons)b.addEventListener('click',()=>{
+  select(b.dataset.mode);
+  if(location.protocol==='http:'||location.protocol==='https:')history.replaceState(null,'',linkTo(lang));
+});
 for(const id of ['amount','held'])$(id).addEventListener('input',render);
 $('reset').addEventListener('click',()=>select(mode));
 select(new URLSearchParams(location.search).get('example'));
