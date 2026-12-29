@@ -1,6 +1,6 @@
 # Why the same 300,000 input tokens produced two estimates in Tokscale
 
-[简体中文](README.zh-CN.md)
+[4.29.0 update: visible and reasoning output](reasoning/) · [简体中文](README.zh-CN.md)
 
 We operate Kunavo and used Codex to prepare and test this example. Tokscale [4.27.0](https://github.com/junhoyeo/tokscale/releases/tag/v4.27.0) includes our [fix for ten Kunavo GPT routes](https://github.com/junhoyeo/tokscale/pull/1828).
 

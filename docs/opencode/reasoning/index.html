@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Reading Tokscale output and reasoning totals | Kunavo Examples</title>
+<meta name="description" content="Explore why OpenCode token totals can stay the same while long-context rates change. A local comparison checked with Tokscale 4.29.0.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/reasoning/">
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="../discovery/layout.css">
+<link rel="stylesheet" href="reasoning.css">
+<script type="module" src="run.mjs"></script>
+</head>
+<body>
+<header><div class="wrap header">
+<a class="brand" href="../"><img src="../../mark.svg" width="26" height="26" alt="">Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a lang="en" href="./">EN</a><a lang="zh" href="?lang=zh">中文</a><a lang="ko" href="?lang=ko">한국어</a><a lang="pt-BR" href="?lang=pt-BR">PT-BR</a></nav>
+</div></header>
+<main class="wrap">
+<p class="label">OPENCODE &nbsp; / &nbsp; TOKSCALE 4.29.0 &nbsp; · &nbsp; GPT-6.2 SOL</p>
+<h1 data-i="0">Where did the other 600 tokens go?</h1>
+<p class="intro" data-i="1">In this OpenCode record, Tokscale counts 1,400 visible tokens and 600 reasoning tokens separately. Move the slider while keeping the total at 2,000.</p>
+<p class="credit" data-i="2">I operate Kunavo and used Codex to verify six cases offline with the published CLI. The slider calculates new examples locally. No key, logs or model calls.</p>
+<noscript>The visible and reasoning counts sum to 2,000. At 272,001 input tokens the estimate is $0.2952016 for one step and $0.1496008 across two smaller steps. This depends on the selected rate card.</noscript>
+<section id="control" hidden>
+  <div class="bar"><b data-i="3">Reasoning tokens</b><button type="button" data-i="4" id="reset">Reset</button></div>
+  <div class="read"><code>totalOutput</code><b id="output"></b><code>totalReasoning</code><b id="reason"></b></div>
+  <input id="slider" type="range" min="0" max="2000" step="2" value="600" aria-label="Reasoning tokens">
+  <div class="bar"><span data-i="5">All visible</span><span data-i="6">All reasoning</span></div>
+  <p class="caption" data-i="7">Total input including 100,000 cache reads</p>
+  <div id="modes"><button type="button" value="272000">272,000</button><button type="button" value="272001">272,001</button></div>
+  <div class="pair" role="status">
+    <article><h2 data-i="8">One step</h2><output id="one"></output><p id="one-count"></p></article>
+    <article><h2 data-i="9">Two smaller steps</h2><output id="two"></output><p id="two-count"></p></article>
+  </div>
+  <p class="note" data-i="10">The two smaller steps split the same inputs, reads and outputs. They do not repeat conversation history. Splitting a real prompt can change the result and cost.</p>
+</section>
+<aside>
+<h2 data-i="11">Count once, then check the tier</h2>
+<p data-i="12">A step above 272,000 input tokens uses the higher rates for the entire step here. Moving tokens between the two output fields changes neither the input nor the total output. If a raw provider already includes reasoning in completion_tokens, adding it again overcounts.</p>
+<div class="links"><a id="rates" data-i="13" href="https://kunavo.com/models/gpt-6-2-sol">Check current GPT-6.2 Sol rates →</a><a data-i="14" href="https://github.com/cooldk/kunavo-examples/tree/main/tokscale-opencode/reasoning">Reproduce with Python →</a></div>
+</aside>
+<footer><a href="https://github.com/junhoyeo/tokscale/releases/tag/v4.29.0">Tokscale 4.29.0</a><span data-i="15">USD estimate · 30 Dec 2026 rate check · No invoice data</span></footer>
+</main>
+</body>
+</html>
