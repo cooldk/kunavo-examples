@@ -1,0 +1,155 @@
+{
+  "gpt-6-2-astra": {
+    "unit": "per_1m_tokens",
+    "input": 3.2,
+    "output": 16,
+    "cache_read": 0.16,
+    "cache_write": 4,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 6.4,
+      "output": 24,
+      "cache_read": 0.32,
+      "cache_write": 8
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-6-2-sol": {
+    "unit": "per_1m_tokens",
+    "input": 0.8,
+    "output": 4,
+    "cache_read": 0.04,
+    "cache_write": 1,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 1.6,
+      "output": 6,
+      "cache_read": 0.08,
+      "cache_write": 2
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-6-1-sol": {
+    "unit": "per_1m_tokens",
+    "input": 0.8,
+    "output": 4,
+    "cache_read": 0.04,
+    "cache_write": 1,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 1.6,
+      "output": 6,
+      "cache_read": 0.08,
+      "cache_write": 2
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-6-1-terra": {
+    "unit": "per_1m_tokens",
+    "input": 0.4,
+    "output": 2,
+    "cache_read": 0.02,
+    "cache_write": 0.5,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 0.8,
+      "output": 3,
+      "cache_read": 0.04,
+      "cache_write": 1
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-6-astra": {
+    "unit": "per_1m_tokens",
+    "input": 4,
+    "output": 20,
+    "cache_read": 0.4,
+    "cache_write": 5,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 8,
+      "output": 30,
+      "cache_read": 0.8,
+      "cache_write": 10
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-6-sol": {
+    "unit": "per_1m_tokens",
+    "input": 0.8,
+    "output": 4,
+    "cache_read": 0.08,
+    "cache_write": 1,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 1.6,
+      "output": 6,
+      "cache_read": 0.16,
+      "cache_write": 2
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-5-6-sol": {
+    "unit": "per_1m_tokens",
+    "input": 2,
+    "output": 12,
+    "cache_read": 0.2,
+    "cache_write": 2.5,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 4,
+      "output": 18,
+      "cache_read": 0.4,
+      "cache_write": 5
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-5-6-terra": {
+    "unit": "per_1m_tokens",
+    "input": 0.7,
+    "output": 4.2,
+    "cache_read": 0.07,
+    "cache_write": 0.875,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 1.4,
+      "output": 6.3,
+      "cache_read": 0.14,
+      "cache_write": 1.75
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  },
+  "gpt-5-5": {
+    "unit": "per_1m_tokens",
+    "input": 2,
+    "output": 12,
+    "cache_read": 0.2,
+    "cache_write": 2,
+    "long_context": {
+      "above_input_tokens": 272000,
+      "input": 4,
+      "output": 18,
+      "cache_read": 0.4,
+      "cache_write": 4
+    },
+    "per_unit": null,
+    "tiers": null,
+    "duration_seconds": null
+  }
+}

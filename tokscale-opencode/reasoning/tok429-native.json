@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-30T00:46:22+08:00",
+  "version": "4.29.0",
+  "package": "https://registry.npmjs.org/@tokscale/cli-darwin-arm64/-/cli-darwin-arm64-4.29.0.tgz",
+  "sha512": "sha512-pFTKnnCiwYdOM5NOi0r9HJX8DPu4uH21NxAxoE7zrEOuAIUvvDHPprHGo4NjjUQHnMCfa6XoN7FhQzsq/p2sbw==",
+  "git_head": "d064ed4edef8e305ada9086ffc8725a115051971",
+  "sha256_binary": "606edaf8a158329ba3e362f0e330a5e9b5afd120655e05b2b35ff84c90af5815",
+  "member": "package/bin/tokscale",
+  "bytes": 24059784
+}
