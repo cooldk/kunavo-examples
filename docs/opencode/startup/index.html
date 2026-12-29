@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>OpenCode models · Plugin timeout or gateway failure?</title>
+<meta name="description" content="Compare OpenCode 2.6.7 and 2.7.0 over 24 offline runs. See why plugin startup and gateway discovery produce different exit codes.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/startup/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../discovery/layout.css">
+<link rel="stylesheet" href="compare.css">
+<script type="module" src="compare.mjs"></script>
+</head>
+<body>
+<header><div class="wrap header">
+<a class="brand" href="../"><img src="../../mark.svg" width="27" height="27" alt="">Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a href="./" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ko" lang="ko">한국어</a><a href="?lang=pt-BR" lang="pt-BR">PT-BR</a></nav>
+</div></header>
+<main class="wrap">
+<p class="label">OPENCODE &nbsp; / &nbsp; 2.7.0 &nbsp; · &nbsp; 2026-12-30</p>
+<h1 data-t="title">Did the plugin load before the model check?</h1>
+<p class="intro" data-t="intro">A slow plugin now makes the list command fail. A gateway returning 404 can still leave a manual alias on screen. Compare both situations.</p>
+<p class="credit" data-t="by">I operate Kunavo. I used Codex for 24 isolated runs on macOS arm64. All responses were local. No real key or generation was used.</p>
+<noscript>For a plugin with an 8 second delay, OpenCode 2.6.7 exited 0 with no matching IDs, while 2.7.0 exited 1. Both exited 0 with an alias after a gateway 404. See the linked source for all four cases.</noscript>
+<section id="exam" hidden>
+<div class="terminal"><strong>opencode models --standalone</strong><span class="count" data-t="times">3 runs per version and case</span></div>
+<div id="modes" role="group"></div>
+<div id="views" aria-live="polite" aria-atomic="true">
+<p id="scenario"></p>
+<div id="pair" class="pair"></div>
+<h2 data-t="action">What to check</h2>
+<p id="advice"></p>
+</div>
+</section>
+<section class="catalog">
+<h2 data-t="list">Why did Kunavo go from 23 IDs to 22?</h2>
+<p data-t="explain">With a placeholder key, 2.6.7 bundled 23 Kunavo IDs and 2.7.0 bundled 22. Given the same saved public catalog, both listed 22. GPT-6 Luna is marked deprecated for this provider. Without a key, neither showed Kunavo in these runs.</p>
+<p class="note" data-t="limits">These are catalog observations. Access, limits and actual charges depend on the account. This page does not test a live service.</p>
+<div class="links"><a id="setup" href="https://kunavo.com/docs/integrations/opencode" data-t="setup">Check your OpenCode configuration →</a><a id="more" href="../discovery/" data-t="more">Compare gateway paths →</a></div>
+</section>
+<footer><a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/opencode/startup" data-t="source">Method and test data</a><a href="https://github.com/anomalyco/opencode/pull/67954" data-t="upstream">Upstream change</a></footer>
+</main>
+</body></html>

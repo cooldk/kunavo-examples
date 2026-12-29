@@ -8,6 +8,7 @@ const element=(tag,text)=>{const e=document.createElement(tag);e.textContent=tex
 document.documentElement.lang=lang
 document.title=t.heading+' · OpenCode | Kunavo Examples'
 for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t]
+$('newcheck').href='../startup/?lang='+lang
 $('rates').href=target(lang)
 $('lab').href='../cache/?lang='+(lang==='ko'?'en':lang)
 $('modes').setAttribute('aria-label',t.replay)

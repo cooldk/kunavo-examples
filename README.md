@@ -4,6 +4,7 @@ Runnable examples for [Kunavo](https://kunavo.com) — an independent, OpenAI-co
 
 Maintained by Kunavo's operator. Code and documentation are prepared with AI assistance. The offline examples below document their validation and limitations.
 
+- **OpenCode 2.7.0 reports no active plugins?** [Compare a slow startup with a gateway 404](https://cooldk.github.io/kunavo-examples/opencode/startup/) using 24 local runs and a [replay script](opencode-startup/replay.py).
 - **OpenCode exits with code 0 but a model is missing?** [Replay six gateway responses](https://cooldk.github.io/kunavo-examples/opencode/discovery/). Compare the actual prefix in the output with a manually configured alias and check which CLI flags your version accepts.
 - **Do cache hits count toward context tiers?** [Compare a cache read with a replacement](https://cooldk.github.io/kunavo-examples/opencode/cache/) or [run the same three samples offline](docs/opencode/cache/).
 - **Continuing an OpenCode session?** [Compare six turns with fresh requests](https://cooldk.github.io/kunavo-examples/opencode/session/) or [replay the history check locally](opencode-session/).
