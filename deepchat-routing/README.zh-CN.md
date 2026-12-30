@@ -4,9 +4,20 @@
 
 | 你看到的情况 | 建议操作 |
 | --- | --- |
+| [正式版 v1.2.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1) | 在 **浏览全部服务商** 里搜索 **Kunavo**。新预设默认停用，密钥为空。原连接能用就先保留，按需启用新预设。 |
 | [正式版 v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | 这个版本需要手动添加。要用 Chat Completions，选 **OpenAI Completions**。 |
 | [预发布版 v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1)、[v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2)、[v1.2.1-beta.3](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.3) | 进入「服务商中心」→「浏览全部服务商」，搜索 Kunavo。[内置预设](https://github.com/ThinkInAIXYZ/deepchat/pull/2703)初始停用，密钥为空。首次使用时再配置。 |
 | 升级后搜到两个同名条目 | 保留原来能用、标有「已配置」的条目。可以给它改名，无需再填一次密钥。 |
+
+## 如何检查 v1.2.1 正式版的预设
+
+[默认地址](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981)已经是 `https://api.kunavo.com/v1`。需要新建连接时，在应用里填写独立的限额密钥，检查服务商是否启用，再选用聊天模型。确认可以使用后再改默认连接。不要在排障记录中粘贴密钥。
+
+代理返回 HTTP 200，列表也可能为空。可在本地按[正式版筛选条件](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/providers/aiSdkProvider.ts#L732-L744)核对目录。我们用 2026 年 12 月 30 日的公开价格表构造 44 条模拟记录，正式版列出 22 个聊天型号。只返回两个带标记的聊天型号时显示 2 个，去掉所有 `kunavo.endpoint` 标记后显示 0 个。下文预发布版使用的是另一批样本。
+
+自定义地址以代理要求为准。模拟地址结尾为 `/prefix/v1/` 时请求 `/prefix/v1/models`，结尾为 `/prefix/` 时请求 `/prefix/models`。测试使用正式版源码和模拟网络响应。另对 Mac arm64 正式安装包做了静态检查，没有安装应用。实际生成按量计费，可先查阅[聊天请求格式](https://kunavo.com/zh/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_121_0030&utm_content=zh)。
+
+### 早期预发布版测试
 
 预设[按聊天能力筛选模型](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431)。如果之前通过 GoModel 限制某把客户端密钥只能用两个模型，请保留网关上的白名单。切换到预设不会继承这项限制。连接真实服务前可以先核对[聊天请求与流式响应格式](https://kunavo.com/zh/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=zh)。
 

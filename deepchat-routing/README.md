@@ -6,9 +6,20 @@ We operate Kunavo and tested these configurations with AI assistance.
 
 | Your installation | What to do |
 | --- | --- |
+| [v1.2.1 stable](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1) | **Browse all providers → Kunavo**. The new preset is off and has no key. Keep a working custom connection. Only set up the preset if you need it. |
 | [v1.2.0](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.0) | Choose **Add Custom Provider** and **OpenAI Completions** for a Chat Completions endpoint. The preset is absent in this release. |
 | [v1.2.1-beta.1](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.1), [v1.2.1-beta.2](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.2) and [v1.2.1-beta.3](https://github.com/ThinkInAIXYZ/deepchat/releases/tag/v1.2.1-beta.3) · prerelease | Open **Browse all providers** and search for **Kunavo**. The built-in entry starts disabled with no key. Configure it only if you want a new connection. |
 | Two entries after an upgrade | Keep the working one marked **Configured**. [Check how the two entries differ](#which-kunavo-entry-should-i-use) before changing anything. |
+
+## How to check the v1.2.1 preset
+
+The [default connection](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981) already includes `https://api.kunavo.com/v1`. For a new connection, enter a separate limited key in the app and check that the provider is enabled. Choose a chat model before changing your default. Never copy a key into a report.
+
+A proxy can return HTTP 200 and still produce an empty list. Check the [provider filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/providers/aiSdkProvider.ts#L732-L744) and the JSON in a saved list locally. In a 30 December 2026 fixture derived from 44 public pricing rows, the stable provider showed 22 chat IDs. It showed two when only two marked chat IDs were returned, and zero when all `kunavo.endpoint` fields were removed. The older beta sample below used a different catalog.
+
+Use the API root expected by your proxy. In the same test, a root ending in `/prefix/v1/` produced `/prefix/v1/models`, and `/prefix/` produced `/prefix/models`. The test used tagged source and simulated HTTP. We checked the arm64 Mac release archive without installing it. Review [the chat request format](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_121_0030&utm_content=en) before making a paid request.
+
+### Earlier beta tests
 
 The [built-in filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1-beta.1/src/main/provider/providers/aiSdkProvider.ts#L420-L431) lists only models marked as chat. If you use GoModel to restrict a client to two specific models, keep that allowlist. The preset filters by capability and cannot enforce a per-client policy. See the [request format and streaming example](https://kunavo.com/docs/chat?utm_source=github.com&utm_medium=referral&utm_campaign=deepchat_beta_1416&utm_content=en) before sending live traffic. Requests can incur charges.
 
