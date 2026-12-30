@@ -1,0 +1,36 @@
+display_name: { zh: Kunavo, zh-Hant: Kunavo, en: Kunavo, ja: Kunavo }
+description:
+  zh: "Claude 模型的原生 Messages 接口。请使用完整的 Kunavo 模型 ID。"
+  zh-Hant: "Claude 模型的原生 Messages 介面。請使用完整的 Kunavo 模型 ID。"
+  en: "Native Messages for Claude models. Enter the exact Kunavo model ID."
+  ja: "Claude 向けの Messages API です。Kunavo のモデル ID をそのまま指定してください。"
+category: aggregator
+compatibility: untested
+homepage: https://kunavo.com/docs/messages
+auth:
+  type: api_key
+  header_name: Authorization
+  header_format: bearer
+endpoints:
+  - id: messages
+    label: { zh: 按量计费, zh-Hant: 按量計費, en: Pay as you go, ja: 従量課金 }
+    base_url: https://api.kunavo.com
+    messages_path: /v1/messages
+    region: global
+    billing: pay_as_you_go
+default_endpoint: messages
+required_headers:
+  anthropic-version: "2023-06-01"
+forward_headers: []
+# The general catalog also contains GPT and media IDs that cannot route to Messages.
+model_discovery:
+  enabled: false
+  example_models: [claude-haiku-4-5, claude-sonnet-4-6, claude-opus-4-8]
+balance_discovery:
+  url: https://api.kunavo.com/v1/balance
+  parser: json
+  json:
+    remaining: "$.available_usd"
+    divisor: 1
+    unit: USD
+    low_below: 0.01
