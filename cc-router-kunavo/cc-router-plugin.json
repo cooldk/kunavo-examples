@@ -1,0 +1,18 @@
+{
+  "manifest": 1,
+  "id": "kunavo-messages",
+  "type": "provider",
+  "version": "1.0.0",
+  "name": { "zh": "Kunavo 消息接口", "zh-Hant": "Kunavo 訊息介面", "en": "Kunavo Messages", "ja": "Kunavo Messages" },
+  "description": {
+    "zh": "使用原生 Messages 接口连接 Claude 模型，查询扣除预留后的美元余额。生成按量计费。",
+    "zh-Hant": "使用原生 Messages 介面連接 Claude 模型，查詢扣除預留後的美元餘額。生成按量計費。",
+    "en": "Use Claude models through the native Messages endpoint and read available USD after holds. Generation is metered.",
+    "ja": "Messages API で Claude モデルを利用し、保留分を引いた利用可能残高を米ドルで確認します。生成は従量課金です。"
+  },
+  "author": "cooldk",
+  "license": "MIT",
+  "homepage": "https://kunavo.com/docs/messages",
+  "entry": "provider.yaml",
+  "assets": []
+}
