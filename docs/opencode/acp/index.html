@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>OpenCode ACP · A model appeared after session/new</title>
+<meta name="description" content="Inspect the first model snapshot and later updates from OpenCode 2.7.0 ACP with a local, delayed /v1/models response. Replay each trace without an API key.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/opencode/acp/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../discovery/layout.css">
+<link rel="stylesheet" href="trace.css">
+<script type="module" src="trace.mjs"></script>
+</head>
+<body>
+<header><div class="wrap header">
+<a class="brand" href="../"><img src="../../mark.svg" width="27" height="27" alt="">Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a href="./" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ko" lang="ko">한국어</a><a href="?lang=pt-BR" lang="pt-BR">PT-BR</a></nav>
+</div></header>
+<main class="wrap">
+<p class="label">OPENCODE 2.7.0 / ACP · 2026-12-30</p>
+<h1 data-t="title">Why did the model list grow from 9 to 10?</h1>
+<p class="intro" data-t="intro">A healthy endpoint can return a model too late for the first snapshot. Compare the initial list with later updates from the same session.</p>
+<p class="credit" data-t="by">I operate Kunavo. I used Codex to test the official macOS arm64 build with a local endpoint. No real key, prompt or paid generation.</p>
+<noscript>Inspect the replay script and recorded events below. In the delayed trials the custom model appeared in a later config_option_update.</noscript>
+<section id="panel" hidden>
+<div class="toolbar">
+<div><h2 data-t="delay">Added delay on GET /v1/models</h2><div id="modes" role="group"></div></div>
+<div><h2 data-t="trial">Run</h2><div id="runs" role="group"></div></div>
+</div>
+<div class="trace" aria-live="polite" aria-atomic="true">
+<div class="row"><code>gatewaylab/probe-id</code><strong id="resultText"></strong></div>
+<ol id="steps"></ol>
+</div>
+<p class="note" data-t="clock">Elapsed time from session/new, measured on one machine. GET times come from the mock server. A server write can precede a client update.</p>
+</section>
+<section>
+<h2 data-t="check">What should a client check?</h2>
+<p data-t="tip">Record the session ID and the model values in configOptions. Compare later config_option_update events for that session before treating a missing ID as removed. If an update never arrives, recheck within a time limit and let the user choose a fallback.</p>
+<p class="note" data-t="limit">This isolates ACP discovery. It does not test a particular editor, prove permanent removal, or show that a listed model accepts requests.</p>
+<div class="links"><a id="startup" href="../startup/" data-t="other">Check CLI startup →</a><a id="setup" href="https://kunavo.com/docs/integrations/opencode" data-t="setup">Kunavo setup guide →</a></div>
+</section>
+<footer><a href="https://github.com/cooldk/kunavo-examples/tree/main/opencode-acp" data-t="source">Replay script and data</a><a href="https://github.com/anomalyco/opencode/blob/v2.7.0/packages/cli/src/acp/catalog.ts#L139-L173" data-t="upstream">OpenCode source</a></footer>
+</main>
+</body>
+</html>
