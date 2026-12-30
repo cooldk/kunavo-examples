@@ -4,6 +4,7 @@ Runnable examples for [Kunavo](https://kunavo.com) — an independent, OpenAI-co
 
 Maintained by Kunavo's operator. Code and documentation are prepared with AI assistance. The offline examples below document their validation and limitations.
 
+- **A model is missing from the first ACP list?** [Replay the arrival of a tenth model](https://cooldk.github.io/kunavo-examples/opencode/acp/) across 12 OpenCode 2.7.0 sessions with a [local fixture](opencode-acp/).
 - [Kunavo Messages for cc-router](cc-router-kunavo/) adds a data-only provider with a manual Claude model selection and an available wallet balance.
 - **OpenCode 2.7.0 reports no active plugins?** [Compare a slow startup with a gateway 404](https://cooldk.github.io/kunavo-examples/opencode/startup/) using 24 local runs and a [replay script](opencode-startup/replay.py).
 - **Where did the reasoning tokens go?** [Move the split between visible and reasoning output](https://cooldk.github.io/kunavo-examples/opencode/reasoning/) and [verify six examples with Tokscale 4.29.0](tokscale-opencode/reasoning/).
