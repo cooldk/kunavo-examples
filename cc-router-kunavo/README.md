@@ -4,6 +4,8 @@ I operate Kunavo and used Codex to prepare this independent, MIT-licensed [provi
 
 **Before pressing Test connection** you can [preview the probe model offline](tools/README.md). The preview runs separately from the plugin. The app can make a billable request when testing.
 
+[Plan your first conversation](https://cooldk.github.io/kunavo-examples/first-chat/?app=cc-router) with one of the three example model IDs before choosing a slot. The estimate itself sends no prompts.
+
 ## Before installing
 
 1. Review [the manifest](cc-router-plugin.json) and [the provider descriptor](provider.yaml). In cc-router, look for **Kunavo Messages** in the [Sparrow Bakery community catalog](https://github.com/finch-xu/cc-router-community/blob/main/PLUGINS.en.md). The v1.0.0 catalog package contains only the manifest and descriptor. The optional tools in this repository are separate.

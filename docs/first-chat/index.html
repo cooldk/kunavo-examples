@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>First chat costs and setup for DeepChat and cc-router | Kunavo</title>
+<meta name="description" content="Estimate the cost of a conversation on DeepChat or the Kunavo Messages plugin for cc-router. Compare separate prompts with replayed history and check the right endpoint.">
+<link rel="canonical" href="https://cooldk.github.io/kunavo-examples/first-chat/">
+<link rel="stylesheet" href="page.css">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<script type="module" src="page.mjs"></script>
+</head>
+<body>
+<header><div class="frame bar">
+<a class="brand" href="../"><img src="../mark.svg" width="28" height="28" alt=""> Kunavo <span>Examples</span></a>
+<nav aria-label="Language"><a href="./" lang="en">EN</a><a href="?lang=zh" lang="zh">中文</a><a href="?lang=ja" lang="ja">日本語</a><a href="?lang=ko" lang="ko">한국어</a></nav>
+</div></header>
+<main class="frame">
+<p class="over">DEEPCHAT 1.2.1 &nbsp; / &nbsp; CC-ROUTER 7.3.0</p>
+<h1 data-t="title">What will the next turn cost?</h1>
+<p class="lead" data-t="intro">Choose a client and compare one conversation with separate requests. All calculations stay in this browser.</p>
+<p class="note" data-t="credit">I operate Kunavo. Built with Codex. No key, prompt, account or live model call is needed here.</p>
+<noscript>For DeepChat 1.2.1, choose Browse all providers and search for Kunavo. On cc-router desktop, open Plugins and install Kunavo Messages from the community catalog. Live calls use prepaid credit. Enable JavaScript for offline estimates.</noscript>
+<div id="lab" hidden>
+<div class="cols">
+<section class="controls">
+<h2 data-t="plan">Plan a chat</h2>
+<div class="choice" role="group" aria-label="Client"><button type="button" data-app="deepchat">DeepChat</button><button type="button" data-app="cc-router">cc-router</button></div>
+<label for="model" data-t="choose">Example model</label>
+<select id="model"></select>
+<div class="two"><label><span data-t="user">Input per turn</span><input id="user" inputmode="numeric" type="number" min="1" max="8000" value="1000" required></label>
+<label><span data-t="answer">Output per turn</span><input id="reply" inputmode="numeric" type="number" min="1" max="4000" value="250" required></label></div>
+<div class="head"><label for="turns" data-t="turns">Turns</label><output id="number" for="turns">4</output></div>
+<input id="turns" type="range" min="1" max="10" value="4" step="1">
+<label class="toggle"><input type="checkbox" checked id="history"><span data-t="replay">Resend all prior turns</span></label>
+<p id="error" role="alert" hidden data-t="error">Use whole token counts from 1 to 8,000 for input and 1 to 4,000 for output.</p>
+<button type="button" id="reset" data-t="reset">Reset example</button>
+</section>
+<section class="bill">
+<h2 data-t="estimate">Estimated total in USD</h2>
+<output id="total" aria-live="polite"></output>
+<div id="bars" aria-hidden="true"></div>
+<dl><div><dt data-t="input">All input tokens</dt><dd id="nIn"></dd></div>
+<div><dt data-t="again">Included history</dt><dd id="past"></dd></div>
+<div><dt data-t="output">All output tokens</dt><dd id="nOut"></dd></div>
+<div><dt data-t="separate">Separate requests</dt><dd id="separate"></dd></div></dl>
+<p id="unit"></p>
+</section>
+</div>
+<details id="detail"><summary data-t="details">See the cost of each turn</summary>
+<table><thead><tr><th data-t="turn">Turn</th><th data-t="i">Input</th><th data-t="o">Output</th><th>USD</th></tr></thead><tbody id="rows"></tbody></table>
+</details>
+<p data-t="limits" class="note"></p>
+<section class="guide">
+<h2 id="topic"></h2>
+<ol id="steps"></ol>
+<dl class="fields"><div><dt data-t="address">Upstream base URL</dt><dd id="base"></dd></div>
+<div><dt data-t="route">Final request path</dt><dd id="path"></dd></div>
+<div><dt data-t="modelId">Model ID</dt><dd id="slug"></dd></div></dl>
+<p id="caution"></p>
+<div class="next"><a id="signup" data-t="signup">Create a Kunavo account</a><a id="docs" data-t="docs">Check API details</a><a id="billing" data-t="billing">Read billing terms</a></div>
+<p class="note" data-t="charges"></p>
+</section>
+<footer><a id="upstream" data-t="upstream">Client source</a>
+<a id="example" data-t="trouble">Troubleshooting</a>
+<a href="https://github.com/cooldk/kunavo-examples/tree/main/docs/first-chat" data-t="method">Method and tests</a>
+<a href="https://kunavo.com/pricing.json" data-t="prices">Live rates (JSON)</a></footer>
+</div>
+</main>
+</body></html>

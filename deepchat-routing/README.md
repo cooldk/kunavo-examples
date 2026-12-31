@@ -13,6 +13,8 @@ We operate Kunavo and tested these configurations with AI assistance.
 
 ## How to check the v1.2.1 preset
 
+[Estimate a first conversation](https://cooldk.github.io/kunavo-examples/first-chat/?app=deepchat) before entering a key. Toggle history to see what gets billed again.
+
 The [default connection](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981) already includes `https://api.kunavo.com/v1`. For a new connection, enter a separate limited key in the app and check that the provider is enabled. Choose a chat model before changing your default. Never copy a key into a report.
 
 A proxy can return HTTP 200 and still produce an empty list. Check the [provider filter](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/providers/aiSdkProvider.ts#L732-L744) and the JSON in a saved list locally. In a 30 December 2026 fixture derived from 44 public pricing rows, the stable provider showed 22 chat IDs. It showed two when only two marked chat IDs were returned, and zero when all `kunavo.endpoint` fields were removed. The older beta sample below used a different catalog.

@@ -11,6 +11,8 @@
 
 ## 如何检查 v1.2.1 正式版的预设
 
+使用密钥前，先[估算一段对话的费用](https://cooldk.github.io/kunavo-examples/first-chat/?app=deepchat&lang=zh)。切换是否重发历史，可以看出每轮增加了多少输入。
+
 [默认地址](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981)已经是 `https://api.kunavo.com/v1`。需要新建连接时，在应用里填写独立的限额密钥，检查服务商是否启用，再选用聊天模型。确认可以使用后再改默认连接。不要在排障记录中粘贴密钥。
 
 代理返回 HTTP 200，列表也可能为空。可在本地按[正式版筛选条件](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/providers/aiSdkProvider.ts#L732-L744)核对目录。我们用 2026 年 12 月 30 日的公开价格表构造 44 条模拟记录，正式版列出 22 个聊天型号。只返回两个带标记的聊天型号时显示 2 个，去掉所有 `kunavo.endpoint` 标记后显示 0 个。下文预发布版使用的是另一批样本。
