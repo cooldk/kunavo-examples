@@ -13,6 +13,8 @@ We operate Kunavo and tested these configurations with AI assistance.
 
 ## How to check the v1.2.1 preset
 
+Connecting through GoModel 0.2.16? Use a separate OpenAI Completions entry and a GoModel client key. [See why a two-ID list can look empty in the preset](../gomodel/native/).
+
 [Estimate a first conversation](https://cooldk.github.io/kunavo-examples/first-chat/?app=deepchat) before entering a key. Toggle history to see what gets billed again.
 
 The [default connection](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981) already includes `https://api.kunavo.com/v1`. For a new connection, enter a separate limited key in the app and check that the provider is enabled. Choose a chat model before changing your default. Never copy a key into a report.

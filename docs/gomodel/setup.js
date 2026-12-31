@@ -1,5 +1,5 @@
 'use strict';
-// Chat IDs in the 2026-12-26 public pricing feed. Only these literal IDs enter the YAML.
+// Chat IDs in the 2026-12-31 public pricing feed. Only these literal IDs enter the YAML.
 const ids = [
   "claude-haiku-4-5",
   "claude-sonnet-4-6",
@@ -26,7 +26,7 @@ const ids = [
 ];
 const get = id => document.getElementById(id);
 const prefix = get('yaml').textContent.split('      - ')[0];
-let nativeMode = false;
+let nativeMode = true;
 const choices = ids.map((id, index) => {
   const label = document.createElement('label');
   const box = document.createElement('input');
@@ -46,7 +46,7 @@ function update() {
   }
   for (const c of choices) c.disabled = c.checked && selected.length === 1;
   get('count').textContent = selected.length + ' selected';
-  const config = nativeMode ? prefix.replace('type: openai', 'type: kunavo') : prefix;
+  const config = nativeMode ? prefix : prefix.replace('type: kunavo', 'type: openai');
   get('yaml').textContent = config + selected.map(id => '      - ' + id).join('\n');
   get('expected').textContent = selected.map(id => 'kunavo/' + id).join('\n');
   get('client-id').textContent = get('model').textContent = 'kunavo/' + selected[0];
@@ -57,13 +57,13 @@ function selectBuild(native) {
   get('released').setAttribute('aria-pressed', String(!native));
   get('native').setAttribute('aria-pressed', String(native));
   get('selection').textContent = native
-    ? 'Native build only. The Kunavo adapter filters media during discovery. The allowlist keeps this example limited to your selected IDs.'
-    : 'Released v0.2.15 uses the OpenAI adapter. The provider name still supplies the kunavo/ prefix in the client.';
+    ? 'v0.2.16 filters marked media IDs during discovery. The allowlist keeps this example limited to your selected IDs.'
+    : 'v0.2.15 uses the OpenAI adapter. The provider name still supplies the kunavo/ prefix in the client.';
   update();
 }
 get('released').addEventListener('click', () => selectBuild(false));
 get('native').addEventListener('click', () => selectBuild(true));
-selectBuild(false);
+selectBuild(true);
 get('build').hidden = false;
 get('reset').addEventListener('click', () => {
   choices.forEach((choice, i) => { choice.checked = i < 2; });

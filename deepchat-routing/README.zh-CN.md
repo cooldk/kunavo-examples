@@ -11,6 +11,8 @@
 
 ## 如何检查 v1.2.1 正式版的预设
 
+若通过 GoModel 0.2.16 连接，请另建 OpenAI Completions 条目，填入网关签发的客户端密钥。网关返回两个型号时，内置预设仍可能显示空列表。[查看六组对照](../gomodel/native/)。
+
 使用密钥前，先[估算一段对话的费用](https://cooldk.github.io/kunavo-examples/first-chat/?app=deepchat&lang=zh)。切换是否重发历史，可以看出每轮增加了多少输入。
 
 [默认地址](https://github.com/ThinkInAIXYZ/deepchat/blob/v1.2.1/src/main/provider/defaults.ts#L971-L981)已经是 `https://api.kunavo.com/v1`。需要新建连接时，在应用里填写独立的限额密钥，检查服务商是否启用，再选用聊天模型。确认可以使用后再改默认连接。不要在排障记录中粘贴密钥。

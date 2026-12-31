@@ -1,0 +1,357 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "claude-sonnet-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-fable-5-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-fable-5-1",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-fable-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-opus-5-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-opus-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-opus-4-8",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-opus-4-7",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-opus-4-6",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-2-astra",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-2-sol",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-1-sol",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-1-terra",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-astra",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-6-sol",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-5-6-sol",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-5-6-terra",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "gpt-5-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "chat"
+      }
+    },
+    {
+      "id": "nano-banana",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "nano-banana-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "nano-banana-2-1",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "nano-banana-2-lite",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "nano-banana-pro",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "gpt-image-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "ideogram-v3",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "grok-imagine-image-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image"
+      }
+    },
+    {
+      "id": "nano-banana-edit",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image_edit"
+      }
+    },
+    {
+      "id": "gpt-image-2-edit",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image_edit"
+      }
+    },
+    {
+      "id": "ideogram-v3-edit",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "image_edit"
+      }
+    },
+    {
+      "id": "veo-3-lite",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "seedance-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "seedance-2-fast",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "seedance-2-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "seedance-2-mini",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "wan-2-7",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "gemini-omni-flash-1-2",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "minimax-h3",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "grok-imagine-video-1-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "video"
+      }
+    },
+    {
+      "id": "suno-v5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "audio_music"
+      }
+    },
+    {
+      "id": "suno-v5-5",
+      "object": "model",
+      "owned_by": "kunavo",
+      "kunavo": {
+        "endpoint": "audio_music"
+      }
+    }
+  ]
+}

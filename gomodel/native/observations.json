@@ -1,0 +1,166 @@
+[
+  {
+    "adapter": "kunavo",
+    "mode": "list",
+    "listed": 2,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 2
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [
+      {
+        "id": "claude-haiku-4-5",
+        "stream": false,
+        "status": 200,
+        "forwarded": 1
+      },
+      {
+        "id": "claude-sonnet-4-6",
+        "stream": true,
+        "status": 200,
+        "forwarded": 1
+      },
+      {
+        "id": "nano-banana",
+        "stream": false,
+        "status": 404,
+        "forwarded": 0
+      },
+      {
+        "id": "missing-id",
+        "stream": true,
+        "status": 404,
+        "forwarded": 0
+      }
+    ],
+    "checkedUpstream": 2
+  },
+  {
+    "adapter": "kunavo",
+    "mode": "mixed",
+    "listed": 22,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 22
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [],
+    "checkedUpstream": 1
+  },
+  {
+    "adapter": "kunavo",
+    "mode": "plain",
+    "listed": 44,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 44
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [],
+    "checkedUpstream": 1
+  },
+  {
+    "adapter": "openai",
+    "mode": "list",
+    "listed": 2,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 2
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [
+      {
+        "id": "claude-haiku-4-5",
+        "stream": false,
+        "status": 200,
+        "forwarded": 1
+      },
+      {
+        "id": "claude-sonnet-4-6",
+        "stream": true,
+        "status": 200,
+        "forwarded": 1
+      },
+      {
+        "id": "nano-banana",
+        "stream": false,
+        "status": 404,
+        "forwarded": 0
+      },
+      {
+        "id": "missing-id",
+        "stream": true,
+        "status": 404,
+        "forwarded": 0
+      }
+    ],
+    "checkedUpstream": 2
+  },
+  {
+    "adapter": "openai",
+    "mode": "mixed",
+    "listed": 44,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 44
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [],
+    "checkedUpstream": 1
+  },
+  {
+    "adapter": "openai",
+    "mode": "plain",
+    "listed": 44,
+    "markers": 0,
+    "clientIds": [
+      {
+        "connection": "custom-remote-id",
+        "count": 44
+      },
+      {
+        "connection": "kunavo",
+        "count": 0
+      }
+    ],
+    "badKey": 401,
+    "probes": [],
+    "checkedUpstream": 1
+  }
+]
