@@ -61,7 +61,7 @@ These examples can be inspected and tested with synthetic data, without an accou
 
 - [Django transaction callbacks](django-on-commit/) follows a single callback through a test helper and a real commit. See two HTTP attempts with retries disabled, then run the one-request control.
 - [Who adds /v1?](https://cooldk.github.io/kunavo-examples/endpoints/) compares six request paths in DeepChat, AIPlug and [llama.vscode v0.0.83](https://cooldk.github.io/kunavo-examples/endpoints/?client=llama&mode=1). No API key required.
-- [GoModel setup guide](https://cooldk.github.io/kunavo-examples/gomodel/) builds an allowlist from 23 chat models and shows which model IDs the client should see. No credentials are needed to build the YAML.
+- [GoModel setup guide](https://cooldk.github.io/kunavo-examples/gomodel/) builds an allowlist from 22 chat models and shows which model IDs the client should see. No credentials are needed to build the YAML.
 - [OpenCode session headers](opencode-session-headers/) captures parent and child IDs on 1.18.10, 1.19.6 and 2.6.3 with one synthetic delegation.
 - [Tokscale 4.27.0 with OpenCode records](tokscale-opencode/) ([简体中文](tokscale-opencode/README.zh-CN.md)). Compare 80 offline cases across two releases to see why a 300,000-token request can cost more than two smaller requests.
 - [OpenCode compaction after a model switch](opencode-compaction/) ([简体中文](opencode-compaction/README.zh-CN.md)) replays two turns locally. Check where a fixed reserve crosses a long-input price tier.
@@ -140,7 +140,7 @@ Choose the base URL by client. Each SDK appends its own path.
 
 ## Using it from a tool instead of from code
 
-[Compare GoModel v0.2.15 and its native Kunavo adapter on main](gomodel/) with two allowed model IDs. Keep the upstream key on the gateway and check the names visible to the client.
+[Compare native GoModel v0.2.16 and the compatible v0.2.15 setup](gomodel/) with two allowed model IDs. Keep the upstream key on the gateway and check the names visible to the client.
 
 [Check the installed ChunkHound or Gortex preset](code-search/) before adding a key. Compare published packages with source builds, detect a custom Gortex override and replay a three-turn agent search over local TLS.
 

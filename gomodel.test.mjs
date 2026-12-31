@@ -47,11 +47,11 @@ test('the OpenCode example hands off the allowlisted gateway ID',()=>{
 });
 
 test('a new guide starts on the released adapter, even with script disabled', () => {
-  assert.match(block('yaml'), /^providers:\n  kunavo:\n    type: openai\n/);
+  assert.match(block('yaml'), /^providers:\n  kunavo:\n    type: kunavo\n/);
   assert.match(guide, /v0\.2\.15/);
   assert.match(guide, /76fa78453cd453ea14cc1d1efb43d802a695ca96/);
-  assert.match(guide, /id="released" aria-pressed="true"/);
-  assert.match(guide, /id="native" aria-pressed="false"/);
+  assert.match(guide, /id="released" aria-pressed="false"/);
+  assert.match(guide, /id="native" aria-pressed="true"/);
   assert.match(guide, /<div id="build" hidden>/);
 });
 
@@ -81,8 +81,8 @@ test('changing build keeps the allowlist, client IDs, key reference and active m
   assert.equal(elements.yaml.textContent,block('yaml'));
   assert.equal(boxes.length,22);
   assert.ok(guide.includes('These '+boxes.length+' chat IDs'));
-  assert.match(script, /2026-12-26 public pricing feed/);
-  assert.match(guide, /26 December 2026/);
+  assert.match(script, /2026-12-31 public pricing feed/);
+  assert.match(guide, /31 December 2026/);
   for (const choice of boxes) {
     for (const b of boxes) b.checked=b===choice;
     choice.change();
@@ -91,7 +91,7 @@ test('changing build keeps the allowlist, client IDs, key reference and active m
       assert.equal(elements[build]['aria-pressed'],'true');
       const type=build==='released'?'openai':'kunavo';
       assert.equal(elements.yaml.textContent,
-        block('yaml').split('      - ')[0].replace('type: openai','type: '+type)+'      - '+choice.value);
+        block('yaml').split('      - ')[0].replace('type: kunavo','type: '+type)+'      - '+choice.value);
       assert.equal(elements.expected.textContent,'kunavo/'+choice.value);
       assert.equal(elements['client-id'].textContent,'kunavo/'+choice.value);
       assert.equal(elements['upstream-id'].textContent,choice.value);
@@ -100,8 +100,22 @@ test('changing build keeps the allowlist, client IDs, key reference and active m
   }
   elements.native.click();
   elements.reset.click();
-  assert.equal(elements.yaml.textContent,block('yaml').replace('type: openai','type: kunavo'));
+  assert.equal(elements.yaml.textContent,block('yaml'));
   assert.equal(elements.expected.textContent,block('expected'));
   elements.released.click();
-  assert.equal(elements.yaml.textContent,block('yaml'));
+  assert.equal(elements.yaml.textContent,block('yaml').replace('type: kunavo','type: openai'));
 });
+
+test('the native release guide differentiates a client filter from a gateway allowlist',()=>{
+  assert.match(guide,/v0\.2\.16/)
+  assert.match(guide,/id="deepchat"/)
+  const runs=JSON.parse(read('gomodel/native/observations.json'))
+  assert.equal(runs.length,6)
+  for(const r of runs){
+    assert.equal(r.listed,r.mode==='list'?2:r.adapter==='kunavo'&&r.mode==='mixed'?22:44)
+    assert.equal(r.clientIds[0].count,r.listed)
+    assert.equal(r.clientIds[1].count,0)
+    assert.equal(r.badKey,401)
+    if(r.mode==='list')assert.deepEqual(r.probes.map(p=>[p.status,p.forwarded]),[[200,1],[200,1],[404,0],[404,0]])
+  }
+})
