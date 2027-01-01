@@ -1,0 +1,23 @@
+{
+  "manifest": 1,
+  "id": "kunavo-message-rates",
+  "type": "pricing",
+  "version": "1.0.0",
+  "name": {
+    "zh": "Kunavo 消息接口计价",
+    "zh-Hant": "Kunavo 訊息介面計價",
+    "en": "Kunavo Messages rates",
+    "ja": "Kunavo Messages 料金表"
+  },
+  "description": {
+    "zh": "仅供 Kunavo 消息接口插件估算 14 个 Claude 型号的美元费用。2027-01-01 公开价格。未含分档计费的 Haiku 5.5。",
+    "zh-Hant": "僅供 Kunavo 訊息介面外掛估算 14 個 Claude 型號的美元費用。2027-01-01 公開價格。未含分級計費的 Haiku 5.5。",
+    "en": "USD estimates for 14 Claude IDs on Kunavo Messages only. Public rates on 2027-01-01. Excludes tiered Haiku 5.5.",
+    "ja": "Kunavo Messages 専用。2027-01-01 の公開単価で Claude 14 モデルの料金を米ドルで試算します。段階料金の Haiku 5.5 は対象外です。"
+  },
+  "author": "cooldk",
+  "license": "MIT",
+  "homepage": "https://kunavo.com/pricing.json",
+  "entry": "pricing.json",
+  "assets": []
+}

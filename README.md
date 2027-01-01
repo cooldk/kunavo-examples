@@ -6,7 +6,7 @@ Maintained by Kunavo's operator. Code and documentation are prepared with AI ass
 
 - **How much does a four-turn chat cost?** [Choose DeepChat](https://cooldk.github.io/kunavo-examples/first-chat/?app=deepchat) or [cc-router](https://cooldk.github.io/kunavo-examples/first-chat/?app=cc-router) to compare repeated history and independent requests, then check the setup steps. No API key required.
 - **A model is missing from the first ACP list?** [Replay the arrival of a tenth model](https://cooldk.github.io/kunavo-examples/opencode/acp/) across 12 OpenCode 2.7.0 sessions with a [local fixture](opencode-acp/).
-- [Kunavo Messages for cc-router](cc-router-kunavo/) adds a data-only provider with a manual Claude model selection and an available wallet balance.
+- [Kunavo Messages for cc-router](cc-router-kunavo/) adds a data-only provider with a manual Claude model selection and an available wallet balance. An optional [provider-specific pricing table](cc-router-rates/) estimates 14 fixed-rate models.
 - **OpenCode 2.7.0 reports no active plugins?** [Compare a slow startup with a gateway 404](https://cooldk.github.io/kunavo-examples/opencode/startup/) using 24 local runs and a [replay script](opencode-startup/replay.py).
 - **Where did the reasoning tokens go?** [Move the split between visible and reasoning output](https://cooldk.github.io/kunavo-examples/opencode/reasoning/) and [verify six examples with Tokscale 4.29.0](tokscale-opencode/reasoning/).
 - **OpenCode exits with code 0 but a model is missing?** [Replay six gateway responses](https://cooldk.github.io/kunavo-examples/opencode/discovery/). Compare the actual prefix in the output with a manually configured alias and check which CLI flags your version accepts.
