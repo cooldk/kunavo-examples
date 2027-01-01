@@ -46,21 +46,30 @@
 <div><dt data-t="output">All output tokens</dt><dd id="nOut"></dd></div>
 <div><dt data-t="separate">Separate requests</dt><dd id="separate"></dd></div></dl>
 <p id="unit"></p>
+<a id="toSetup" href="#setup" data-t="next">Review setup and prepaid credit ↓</a>
 </section>
 </div>
 <details id="detail"><summary data-t="details">See the cost of each turn</summary>
 <table><thead><tr><th data-t="turn">Turn</th><th data-t="i">Input</th><th data-t="o">Output</th><th>USD</th></tr></thead><tbody id="rows"></tbody></table>
 </details>
 <p data-t="limits" class="note"></p>
+<section id="setup" class="pay" aria-labelledby="startTitle">
+<div><h2 id="startTitle" data-t="ready">Before you spend</h2>
+<p data-t="min"></p><a id="start" data-t="quick">Review first-call steps</a></div>
+<div class="go"><span data-t="selected">Selected model</span><code id="picked"></code>
+<a id="signup" data-t="signup">Create a Kunavo account</a>
+<a id="login" data-t="login">Already have an account?</a></div>
+</section>
 <section class="guide">
 <h2 id="topic"></h2>
 <ol id="steps"></ol>
 <dl class="fields"><div><dt data-t="address">Upstream base URL</dt><dd id="base"></dd></div>
 <div><dt data-t="route">Final request path</dt><dd id="path"></dd></div>
-<div><dt data-t="modelId">Model ID</dt><dd id="slug"></dd></div></dl>
+<div><dt data-t="modelId">Model ID</dt><dd id="slug"></dd></div><div class="copyline"><dt><button type="button" id="copy"></button></dt><dd id="copyNote" role="status"></dd></div></dl>
 <p id="caution"></p>
-<div class="next"><a id="signup" data-t="signup">Create a Kunavo account</a><a id="docs" data-t="docs">Check API details</a><a id="billing" data-t="billing">Read billing terms</a></div>
+<div class="next"><a id="docs" data-t="docs">Check API details</a><a id="billing" data-t="billing">Read billing terms</a></div>
 <p class="note" data-t="charges"></p>
+<details id="labels"><summary data-t="privacy"></summary><p class="note" data-t="notice"></p></details>
 </section>
 <footer><a id="upstream" data-t="upstream">Client source</a>
 <a id="example" data-t="trouble">Troubleshooting</a>

@@ -1,4 +1,4 @@
-// Per 1M tokens in USD. https://kunavo.com/pricing.json, 2026-12-31.
+// USD per million tokens. https://kunavo.com/pricing.json, 2027-01-01 UTC.
 export const rates = [
   {
     "id": "claude-haiku-4-5",
@@ -19,5 +19,20 @@ export const rates = [
     "id": "gpt-6-2-sol",
     "input": 0.8,
     "output": 4
+  },
+  {
+    "id": "claude-sonnet-5-6",
+    "input": 1.4,
+    "output": 7
+  },
+  {
+    "id": "claude-opus-5-6",
+    "input": 2.8,
+    "output": 14
+  },
+  {
+    "id": "gpt-6-3-astra",
+    "input": 3.2,
+    "output": 16
   }
 ]
