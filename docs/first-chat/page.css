@@ -79,3 +79,16 @@ footer{gap:10px 24px;font-size:.89rem;padding:22px 0 52px}
 :lang(ko){word-break:keep-all}
 @media(max-width:790px){.frame{width:min(100% - 36px,600px)}.cols,.guide{grid-template-columns:minmax(0,1fr)}.over{margin:26px 0 11px}.bill{padding:22px}#bars{height:45px}.cols{margin-top:20px}section{padding:20px}.two label{display:flex;flex-direction:column;justify-content:space-between}}
 @media(max-width:480px){.bar{gap:6px;padding:12px 0}nav a{padding:5px 6px;font-size:.81rem}.brand span{display:none}.brand{font-size:.98rem;gap:5px}.over{font-size:.75rem}.lead{font-size:1rem}button{padding:8px 3px;font-size:.92rem}td,th{padding:8px 4px;font-size:.82rem}.bill dl div{font-size:.9rem}.fields{padding:14px}.fields dd{font-size:.85rem}.next{font-size:.93rem}.guide{gap:16px}#signup{text-align:center;width:100%}section{padding:16px}}
+#toSetup{margin-top:13px;color:#a3f3d8;font-size:.94rem}
+.pay{background:#edfaf5;border-color:#aadccc;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:26px;scroll-margin:12px}
+.pay h2{color:#035648}
+.pay p{margin:10px 0 12px}
+.pay .go{display:grid;align-content:center;text-align:center;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;gap:6px}
+.go code{font-weight:650;font-family:var(--mono);font-size:1rem}
+.pay #signup{padding:11px 7px;font-size:1rem;margin:6px 0}
+#labels{grid-column:1/-1;font-size:.89rem;margin:0}
+#labels .note{margin-top:7px}
+.fields .copyline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px}
+#copy{padding:5px 9px;font-size:.82rem;color:var(--teal);font-weight:680}
+#copyNote{font:560 .81rem/1.4 system-ui;color:var(--teal)}
+@media(max-width:790px){.pay{grid-template-columns:minmax(0,1fr);gap:15px}.pay .go{padding:14px}.go code{font-size:.92rem}}

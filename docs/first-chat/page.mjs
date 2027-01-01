@@ -1,9 +1,11 @@
-import {options,selection,project,display,money} from './model.mjs'
+import {options,selection,project,display,money,fromReview} from './model.mjs'
 import {words} from './words.mjs'
 
 const $=id=>document.getElementById(id)
 const params=new URLSearchParams(location.search)
-let state=selection(params.get('app'),params.get('lang'),params.get('model'))
+const review=fromReview(document.referrer)
+const choose=(app,lang,id)=>selection(app,lang,id,review)
+let state=choose(params.get('app'),params.get('lang'),params.get('model'))
 const lang=state.locale,t=words[lang]
 const format=n=>n.toLocaleString(lang)
 const make=(tag,txt)=>{
@@ -55,22 +57,39 @@ function render(next,change){
  $('base').textContent=state.base
  $('path').textContent=state.path
  $('slug').textContent=rate.id
+ $('picked').textContent=rate.id
+ $('copy').textContent=t.copy
+ $('copyNote').textContent=''
  $('unit').textContent=t.unit+' · '+t.i+' $'+rate.input+' / '+t.o+' $'+rate.output
  $('caution').textContent=app==='deepchat'?t.deepWarn:t.ccWarn
- for(const id of ['docs','signup','billing','example'])$(id).href=state[id]
+ for(const id of ['docs','signup','billing','example','start','login'])$(id).href=state[id]
  $('upstream').href=state.source
  document.title=t.title+' · '+label+' · Kunavo'
  bill()
 }
 document.documentElement.lang=lang
 for(const el of document.querySelectorAll('[data-t]'))el.textContent=t[el.dataset.t]
-for(const b of document.querySelectorAll('[data-app]'))b.addEventListener('click',()=>render(selection(b.dataset.app,lang,state.rate.id),true))
-$('model').addEventListener('change',()=>render(selection(state.app,lang,$('model').value),true))
+for(const b of document.querySelectorAll('[data-app]'))b.addEventListener('click',()=>render(choose(b.dataset.app,lang,state.rate.id),true))
+$('model').addEventListener('change',()=>render(choose(state.app,lang,$('model').value),true))
 for(const id of ['user','reply','turns','history'])$(id).addEventListener('input',bill)
 $('reset').addEventListener('click',()=>{
  for(const id of ['user','reply','turns'])$(id).value=$(id).defaultValue
  $('history').checked=true
- render(selection(state.app,lang),true)
+ render(choose(state.app,lang),true)
+})
+$('copy').addEventListener('click',async()=>{
+ const value=state.rate.id
+ try{
+  await navigator.clipboard.writeText(value)
+  if(state.rate.id===value)$('copyNote').textContent=t.copied
+ }catch{
+  if(state.rate.id!==value)return
+  const range=document.createRange()
+  range.selectNodeContents($('slug'))
+  window.getSelection()?.removeAllRanges()
+  window.getSelection()?.addRange(range)
+  $('copyNote').textContent=t.manual
+ }
 })
 render(state,false)
 $('lab').hidden=false

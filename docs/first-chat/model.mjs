@@ -3,19 +3,30 @@ export const clients=['deepchat','cc-router']
 export const languages=['en','zh','ja','ko']
 export const display={deepchat:'DeepChat', 'cc-router':'cc-router'}
 export const options=client=>rates.filter(r=> client==='deepchat'||r.id.startsWith('claude-'))
-export function selection(client,lang,id){
+// No referrer text is retained or sent. Only recognize an exact editorial origin.
+export function fromReview(value){
+  try{
+    const u=new URL(value)
+    return !u.username&&!u.password&&['https://tsukuttayo.com','https://www.tsukuttayo.com'].includes(u.origin)
+  }catch{return false}
+}
+export function selection(client,lang,id,review=false){
   const app=clients.includes(client)?client:'deepchat'
   const locale=languages.includes(lang)?lang:'en'
   const rate=options(app).find(r=>r.id===id)??rates[0]
   const deep=app==='deepchat'
-  const campaign=deep?'dc_start_1839':'cc_start_1839'
+  const suffix=review===true?'jp':'first'
+  const campaign=(deep?'dc_':'cc_')+suffix+'_2136'
+  const origin=review===true?'tsukuttayo.com':'github_pages'
   function destination(path,tag,extra={}){
     const u=new URL('https://kunavo.com'+(locale==='en'?'':'/'+locale)+path)
-    u.search=new URLSearchParams({...extra,utm_source:'github_pages',utm_medium:'referral',utm_campaign:campaign,utm_content:locale+'_'+tag})
+    u.search=new URLSearchParams({...extra,utm_source:origin,utm_medium:'referral',utm_campaign:campaign,utm_content:locale+'_'+tag})
     return u.href
   }
   return {app,locale,rate,campaign,
     signup:destination('/app/signup','start',{intent:'tool',model:rate.id}),
+    start:destination('/docs/quickstart','check'),
+    login:destination('/app/login','existing'),
     docs:destination(deep?'/docs/chat':'/docs/messages','api'),
     billing:destination('/docs/billing','terms'),
     path:deep?'/v1/chat/completions':'/v1/messages',
