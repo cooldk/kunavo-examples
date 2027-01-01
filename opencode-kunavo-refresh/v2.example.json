@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "kunavo-local": {
+      "name": "Kunavo local",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.kunavo.com/v1",
+        "apiKey": "{env:KUNAVO_API_KEY}"
+      },
+      "models": {
+        "claude-opus-5-6": {
+          "modelID": "claude-opus-5-6"
+        },
+        "claude-sonnet-5-6": {
+          "modelID": "claude-sonnet-5-6"
+        },
+        "gpt-6-3-astra": {
+          "modelID": "gpt-6-3-astra"
+        }
+      }
+    }
+  }
+}
