@@ -52,6 +52,13 @@ function render(){
   b.setAttribute('aria-pressed',String(i===index));
   b.querySelector('b').textContent=entries[i][pos];
  }
+ const language=cn?'zh':'en';
+ el('chatClient').href='./first-chat/?app=deepchat&lang='+language;
+ el('routerClient').href='./first-chat/?app=cc-router&lang='+language;
+ el('clientsTitle').textContent=cn?'正在配置桌面客户端？':'Setting up a desktop client?';
+ el('clientInfo').textContent=cn?'同一个 Claude 型号，在这两种配置中使用的基础地址不同。无需密钥，就能核对路径和估算首次调用费用。':'The same Claude model uses different base URLs in these two setups. Check the path and estimate the first request without a key.';
+ el('chatLabel').textContent=cn?'核对聊天补全接口 →':'Chat Completions setup →';
+ el('routerLabel').textContent=cn?'核对消息接口插件 →':'Messages plugin setup →';
  el('caseNum').textContent=label(index)+' / 06';
  el('sdk').textContent=client+' '+(client==='Anthropic'?'2.20.0':'3.68.0');
  el('base').textContent=r.base_url;el('model').textContent=r.sent_model;

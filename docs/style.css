@@ -95,3 +95,12 @@ html[lang=zh-Hans] h1,html[lang=zh-Hans] h2{letter-spacing:-.01em}
  .buttons{gap:9px}.buttons button{font-size:13px;padding:10px}
  h2{font-size:20px}.guide{margin-top:4px}.lights{display:none}
 }
+
+.clients{border-top:1px solid var(--rule);padding:28px 0 46px}
+.clients p{margin:8px 0 16px;color:var(--gray)}
+.clientCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.clientCards a{background:white;display:grid;gap:10px;border-radius:12px;border:1px solid var(--rule);padding:20px}
+.clientCards a:hover{border-color:var(--blue);text-decoration:none}
+.clientCards span{color:var(--blue);font-weight:620;font-size:15px}
+.clientCards code{font:14px var(--mono);overflow-wrap:anywhere}
+@media(max-width:690px){.clientCards{grid-template-columns:minmax(0,1fr)}.clientCards a{padding:16px}}

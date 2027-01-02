@@ -83,6 +83,14 @@ for (const [k,v] of Object.entries(copy)) el(k).textContent=v
 document.documentElement.lang=lang
 document.title=copy.title+' · Kunavo Examples'
 const client=Object.hasOwn(cases,query.get('client'))?query.get('client'):'deepchat'
+if(client==='deepchat'){
+ el('newPreset').hidden=false
+ el('presetLabel').textContent=t('Using DeepChat 1.2.1?', '使用的是 DeepChat 1.2.1？', 'DeepChat 1.2.1 をお使いですか？')
+ el('presetTip').textContent=t('Keep the built-in Kunavo preset for direct access. For a separate GoModel gateway, use a custom OpenAI Completions entry. A preset may hide entries without the original model metadata.', '直连时使用内置 Kunavo 预设。经 GoModel 网关时另建 OpenAI Completions 连接。网关缺少原始型号标记时，预设可能会隐藏这些型号。', '直接接続では Kunavo のプリセットを使います。GoModel 経由では OpenAI Completions を別に追加します。モデルの属性がない場合、プリセットの一覧が空になることがあります。')
+ el('directPreset').textContent=t('Check direct setup and costs →','核对直连与费用 →','直接接続と費用 →')
+ el('directPreset').href='../first-chat/?app=deepchat&lang='+lang
+ el('viaGateway').textContent=t('GoModel setup (EN) →','GoModel 网关配置（英文）→','GoModel 設定（英語）→')
+}
 const item=cases[client]
 for (const k of ['build','field','tip','note']) el(k).textContent=item[k]
 const route=(id,l,mode)=>'?lang='+l+'&client='+id+'&mode='+mode
