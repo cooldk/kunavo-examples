@@ -4,6 +4,8 @@
 
 I operate Kunavo. I used Codex to check OpenCode's published Linux arm64 builds without a real key, prompt or inference request. These are catalog tests. Kunavo API calls use prepaid credit.
 
+If the local cost plugin skips a newer ID, [compare its rates with a bundled card](https://cooldk.github.io/kunavo-examples/opencode/cache/?model=gpt-6-3-astra). The example runs locally. Leave the actual request ID unchanged.
+
 ## Check your version first
 
 Run `opencode --version` and `opencode models --help`. Use the command that your binary supports, from the same project where you need the model. An old catalog can survive an upgrade.

@@ -4,6 +4,8 @@
 
 我是 Kunavo 运营者，使用 Codex 在 Linux arm64 正式版上复测了模型列表。全程只用占位密钥，没有向模型发送提示词或发起付费推理。实际调用 Kunavo API 会使用预付余额。
 
+本地费用插件漏算新型号时，可以[对照旧版内置价表](https://cooldk.github.io/kunavo-examples/opencode/cache/?lang=zh&model=gpt-6-3-astra)。页面只在本地试算。请保留实际请求中的原型号。
+
 ## 先看版本，再看完整 ID
 
 在实际使用的项目目录执行 `opencode --version` 和 `opencode models --help`，按当前版本支持的方式操作。

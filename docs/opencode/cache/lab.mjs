@@ -2,9 +2,27 @@
  * An offline fixture for OpenCode 2 token counters. The pinned calculator
  * and rate cards are identical to opencode-kunavo-cost v0.1.0.
  */
-import { cards, asOf } from "./rates.js"
+import { cards as original, asOf } from "./rates.js"
 import { price, usd } from "./cost.js"
-export { asOf, cards, usd }
+export { asOf, usd }
+
+// Only the numerical rates and limits coincide. Never translate a request ID.
+const matches = new Map([
+  ["claude-opus-5-6", "claude-opus-5-5"],
+  ["claude-sonnet-5-6", "claude-sonnet-5-5"],
+  ["gpt-6-3-astra", "gpt-6-2-astra"]
+])
+export const cards = { ...original }
+for (const [model, source] of matches) cards[model] = original[source]
+
+export function selectionInfo(model) {
+  if (typeof model !== "string" || !Object.hasOwn(cards, model)) throw RangeError("model")
+  return {
+    rateID: matches.get(model) ?? model,
+    date: matches.has(model) ? "2027-01-02" : asOf,
+    kind: matches.has(model) ? "equivalent" : model === "gpt-6-luna" ? "historical" : "bundled"
+  }
+}
 
 export const example = "gpt-6-sol"
 export const models = Object.keys(cards)
@@ -25,7 +43,7 @@ export function experiment(model = example, reads = bounds(model).initial) {
   const fresh = base - reads
   return [[fresh, reads], [fresh, reads + 1], [fresh - 1, reads + 1]].map(([input, read], i) => {
     const tokens = { input, output: 1900, reasoning: 100, cache: { read, write: 0 } }
-    const result = price(model, tokens)
+    const result = price(selectionInfo(model).rateID, tokens)
     if (result.skip) throw RangeError(result.skip)
     return { sample: "ABC"[i], model, tokens, ...result }
   })
@@ -45,7 +63,7 @@ export function report(model, reads) {
   for (const v of experiment(model, reads)) {
     const t = v.tokens
     const amount = (v.cost/100000000n).toString()+"."+(v.cost%100000000n).toString().padStart(8,"0")
-    csv.push([asOf,model,v.sample,t.input,t.cache.read,t.cache.write,t.output,t.reasoning,v.prompt,v.high?"long":"standard",amount].join(","))
+    csv.push([selectionInfo(model).date,model,v.sample,t.input,t.cache.read,t.cache.write,t.output,t.reasoning,v.prompt,v.high?"long":"standard",amount].join(","))
   }
   return csv.join("\n")+"\n"
 }

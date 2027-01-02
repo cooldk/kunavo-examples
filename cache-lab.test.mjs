@@ -2,7 +2,7 @@ import {test} from "node:test"
 import assert from "node:assert/strict"
 import {readFileSync} from "node:fs"
 import {createHash} from "node:crypto"
-import {models, cards, experiment, selected, report, bounds, guide, languages, example, usd} from "./docs/opencode/cache/lab.mjs"
+import {selectionInfo, models, cards, experiment, selected, report, bounds, guide, languages, example, usd} from "./docs/opencode/cache/lab.mjs"
 import {words} from "./docs/opencode/cache/copy.mjs"
 
 const read = file => readFileSync(new URL("./docs/opencode/cache/"+file,import.meta.url),"utf8")
@@ -19,7 +19,7 @@ test("the boundary moves only when total input changes",()=>{
   assert.equal(c.cost-a.cost,-72n)
 })
 test("all model choices preserve the three request definitions",()=>{
-  assert.equal(models.length,23)
+  assert.equal(models.length,26)
   for(const m of models){
     const {base,max,initial}=bounds(m)
     for(const read of [0,1,initial,max-1,max]){
@@ -71,4 +71,23 @@ test("unknown models, signed counts, and arbitrary text never enter CSV or model
   }
   assert.throws(()=>report(example,-1))
   assert.throws(()=>report(example,272000))
+})
+
+test("matched cards retain the selected model in export and link",()=>{
+  for(const [id,source] of [["gpt-6-3-astra","gpt-6-2-astra"],["claude-sonnet-5-6","claude-sonnet-5-5"],["claude-opus-5-6","claude-opus-5-5"]]){
+    assert.deepEqual(selectionInfo(id),{rateID:source,date:"2027-01-02",kind:"equivalent"})
+    assert.deepEqual(experiment(id).map(x=>x.cost),experiment(source).map(x=>x.cost))
+    for (const line of report(id,100000).trim().split("\n").slice(1)) {
+      assert.deepEqual(line.split(",").slice(0,2),["2027-01-02",id])
+    }
+    assert.equal(new URL(guide("en",id)).searchParams.get("utm_content"),"en_"+id)
+  }
+  assert.equal(selectionInfo("gpt-6-luna").kind,"historical")
+  assert.equal(selectionInfo("gpt-6-sol").date,"2026-12-23")
+  for (const lang of languages) for (const model of models) {
+    const {kind}=selectionInfo(model)
+    assert.ok(words(lang)[kind])
+    assert.equal(words(lang)[kind].includes("{id}"),kind==="equivalent")
+  }
+  for (const bad of ["__proto__","constructor",null,["gpt-6-3-astra"]]) assert.throws(()=>selectionInfo(bad))
 })

@@ -1,4 +1,4 @@
-import {bounds, cards, example, experiment, guide, models, report, selected, usd} from "./lab.mjs"
+import {selectionInfo, bounds, cards, example, experiment, guide, models, report, selected, usd} from "./lab.mjs"
 import {words} from "./copy.mjs"
 
 const state = selected(location.search)
@@ -30,6 +30,8 @@ for (const id of models) {
 function draw() {
   const {model,reads} = state
   const {base,max} = bounds(model)
+  const info = selectionInfo(model)
+  byId("scope").textContent = t[info.kind].replace("{id}",info.rateID)
   picker.value = model
   slider.max = String(max)
   slider.value = String(reads)

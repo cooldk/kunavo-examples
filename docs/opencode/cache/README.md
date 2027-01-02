@@ -6,6 +6,22 @@ I operate Kunavo and prepared this example with Codex. The tool uses invented to
 
 ![Three estimates for a prompt at the price threshold, with one extra cache read, and with a cache read replacing fresh input](cache-read.png)
 
+## Why can the plugin skip a model that the gateway lists?
+
+The plugin and the provider catalog are separate snapshots. A skipped step has no estimate. It can still have a real cost. On 2 January 2027 we checked the [public chat prices](https://kunavo.com/pricing.json). Three newer IDs matched older cards for fresh input, output, cache reads and standard writes, including the thresholds, upper rates and context and output limits.
+
+| New ID in the lab | Card to select in the v0.1.0 command palette |
+| --- | --- |
+| [claude-opus-5-6](https://cooldk.github.io/kunavo-examples/opencode/cache/?model=claude-opus-5-6) | claude-opus-5-5 |
+| [claude-sonnet-5-6](https://cooldk.github.io/kunavo-examples/opencode/cache/?model=claude-sonnet-5-6) | claude-sonnet-5-5 |
+| [gpt-6-3-astra](https://cooldk.github.io/kunavo-examples/opencode/cache/?model=gpt-6-3-astra) | gpt-6-2-astra |
+
+To simulate one price across **all** eligible loaded steps, choose **Reprice loaded steps with one Kunavo model** and select the matching card. The automatic total in v0.1.0 still skips the new ID. A mixed session needs separate per-step reconciliation. Never replace the ID in a live request based on these price matches. For a missing entry in OpenCode itself, [check the model list](../../../opencode-kunavo-refresh/).
+
+With GPT-6.3 Astra, 172,000 fresh tokens, 100,000 cache reads and 2,000 generated tokens give $0.59840000. One more cache read changes the whole step to $1.18080032. Replacing one fresh token with a read keeps the total at the boundary and gives $0.59839696. Both the URL and CSV retain the newer model ID. In the CSV, the snapshot column for those three rows of the table above records the date of the price comparison.
+
+GPT-6 Luna is retained for historical calculations. It was absent from the public chat price list on 2 January. Confirm availability before funding a new task.
+
 ## Repeat the calculation
 
 Use Node.js 22.22 or later in this repository. No package installation is required.
