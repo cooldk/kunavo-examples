@@ -28,3 +28,7 @@ button:focus-visible{outline:3px solid #18779a;outline-offset:3px}
 @media(max-width:800px){#card{grid-template-columns:1fr}.inside,#receipt{padding:20px}.links{gap:15px}.bar{height:auto;padding:15px 0;flex-wrap:wrap}.client a{padding:9px 12px}}
 @media(max-width:490px){#options button{width:100%}.brand{font-size:14px;gap:5px}header nav{gap:2px}header nav a{padding:5px}.links{align-items:flex-start;flex-direction:column}footer div{flex-wrap:wrap}}
 .intro{max-width:950px;text-wrap:pretty}#note{font-size:15px}
+
+#newPreset{margin:16px 0;border-left:3px solid #00755d;background:#eef8f4;color:#143e36;padding:15px 18px}
+#newPreset p{margin:6px 0;color:inherit;font-size:.95rem}
+#newPreset a{display:inline-block;padding:4px 0;margin-right:16px;font-size:.95rem;text-underline-offset:4px}
